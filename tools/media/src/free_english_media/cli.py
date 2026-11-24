@@ -1,4 +1,4 @@
-"""`uv run open-english-tts content/lessons/a1/greetings.md` prints the clips a lesson needs (dry run)."""
+"""`uv run free-english-tts content/lessons/a1/greetings.md` prints the clips a lesson needs (dry run)."""
 
 from __future__ import annotations
 
@@ -6,7 +6,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from open_english_media.tts import VOICE_DEFAULT, DryRunProvider, plan, render
+from free_english_media.tts import VOICE_DEFAULT, DryRunProvider, plan, render
 
 PROVIDERS = {"dry-run": DryRunProvider}
 

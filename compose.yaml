@@ -3,8 +3,8 @@ services:
   postgres:
     image: postgres:17
     environment:
-      POSTGRES_USER: open_english
-      POSTGRES_DB: open_english
+      POSTGRES_USER: free_english
+      POSTGRES_DB: free_english
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
     ports:
       - "127.0.0.1:5432:5432"

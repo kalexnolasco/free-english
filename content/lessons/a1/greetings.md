@@ -84,7 +84,7 @@ exercises:
     answer: Nice to meet you.
     accept: [Nice to meet you., Nice to meet you, Pleased to meet you.]
 license: CC-BY-SA-4.0
-authors: [open-english contributors]
+authors: [free-english contributors]
 ---
 
 # Greetings

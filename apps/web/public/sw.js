@@ -1,7 +1,7 @@
 // Offline support: pre-cache the shell, then cache every page and asset on first visit (stale-while-revalidate).
 // Bump VERSION to drop old caches after a release.
 const VERSION = "v3";
-const CACHE = `open-english-${VERSION}`;
+const CACHE = `free-english-${VERSION}`;
 const SHELL = ["/", "/manifest.webmanifest", "/icon.svg"];
 
 self.addEventListener("install", (event) => {

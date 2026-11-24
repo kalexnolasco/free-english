@@ -1,5 +1,5 @@
 {
-  "name": "open-english",
+  "name": "free-english",
   "private": true,
   "license": "MIT",
   "packageManager": "pnpm@10.15.0",
@@ -7,8 +7,8 @@
     "node": ">=22"
   },
   "scripts": {
-    "dev": "pnpm --filter @open-english/web dev",
-    "build": "pnpm --filter @open-english/web build",
-    "check": "pnpm --filter @open-english/web check"
+    "dev": "pnpm --filter @free-english/web dev",
+    "build": "pnpm --filter @free-english/web build",
+    "check": "pnpm --filter @free-english/web check"
   }
 }

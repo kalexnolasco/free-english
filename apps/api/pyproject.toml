@@ -1,5 +1,5 @@
 [project]
-name = "open-english-api"
+name = "free-english-api"
 version = "0.1.0"
 description = "FastAPI backend: progress, spaced repetition and voice"
 requires-python = ">=3.12"
@@ -9,7 +9,7 @@ dependencies = [
   "uvicorn>=0.32",
   "pydantic>=2.9",
   "pyyaml>=6.0",
-  "open-english-srs",
+  "free-english-srs",
 ]
 
 [build-system]
@@ -17,5 +17,5 @@ requires = ["uv_build>=0.11.7,<0.12"]
 build-backend = "uv_build"
 
 [tool.uv.sources]
-open-english-srs = { workspace = true }
+free-english-srs = { workspace = true }
 

@@ -1,5 +1,5 @@
 // The lessons live in the repo's content/ directory. This Zod schema mirrors the Pydantic one in
-// apps/api/src/open_english_api/content.py (which the Python tests enforce): keep both in step.
+// apps/api/src/free_english_api/content.py (which the Python tests enforce): keep both in step.
 import { defineCollection, z } from "astro:content";
 import { file, glob } from "astro/loaders";
 

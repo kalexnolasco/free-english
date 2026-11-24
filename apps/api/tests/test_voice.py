@@ -1,6 +1,6 @@
 import pytest
 
-from open_english_api.voice import ConversationPartner, NotConfigured, SpeechRecognizer, Turn, UnconfiguredPartner, UnconfiguredRecognizer
+from free_english_api.voice import ConversationPartner, NotConfigured, SpeechRecognizer, Turn, UnconfiguredPartner, UnconfiguredRecognizer
 
 
 def test_stubs_implement_the_protocols():

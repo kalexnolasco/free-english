@@ -1,4 +1,4 @@
-# AGENTS.md · open-english
+# AGENTS.md · free-english
 
 > **Owner:** maintainer · **Last reviewed:** 2026-11-24
 

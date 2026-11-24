@@ -1,7 +1,7 @@
 from pathlib import Path
 
-from open_english_media.cli import main
-from open_english_media.tts import Clip, DryRunProvider, plan, render
+from free_english_media.cli import main
+from free_english_media.tts import Clip, DryRunProvider, plan, render
 
 GREETINGS = Path(__file__).resolve().parents[3] / "content" / "lessons" / "a1" / "greetings.md"
 

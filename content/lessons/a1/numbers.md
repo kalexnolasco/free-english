@@ -126,7 +126,7 @@ exercises:
     answer: "I'm twenty years old."
     accept: ["I'm twenty years old", "I am twenty years old.", "I am twenty years old", "I'm twenty.", "I'm twenty", "I am twenty.", "I am twenty"]
 license: CC-BY-SA-4.0
-authors: [open-english contributors]
+authors: [free-english contributors]
 ---
 
 # Numbers 0–20

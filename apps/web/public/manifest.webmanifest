@@ -1,6 +1,6 @@
 {
-  "name": "open-english",
-  "short_name": "English",
+  "name": "free english",
+  "short_name": "free english",
   "description": "Inglés desde cero, gratis y abierto. Funciona sin conexión.",
   "start_url": "/",
   "display": "standalone",

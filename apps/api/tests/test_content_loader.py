@@ -3,7 +3,7 @@ from pathlib import Path
 import pytest
 from pydantic import ValidationError
 
-from open_english_api.content import LessonFormatError, load_lesson, load_lessons, split_frontmatter
+from free_english_api.content import LessonFormatError, load_lesson, load_lessons, split_frontmatter
 
 VALID = """---
 id: a1-numbers

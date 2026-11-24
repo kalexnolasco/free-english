@@ -1,6 +1,6 @@
 import pytest
 
-from open_english_infra.stack import StackConfig, StorageProvider, build
+from free_english_infra.stack import StackConfig, StorageProvider, build
 
 
 class FakeConfig(dict):
@@ -11,7 +11,7 @@ class FakeConfig(dict):
 def test_defaults_to_no_storage():
     config = StackConfig.from_pulumi(FakeConfig())
     assert config.storage_provider is StorageProvider.NONE
-    assert config.media_bucket == "open-english-media"
+    assert config.media_bucket == "free-english-media"
 
 
 def test_reads_provider_and_bucket():

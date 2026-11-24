@@ -122,7 +122,7 @@ exercises:
     answer: "I'm tired."
     accept: ["I'm tired", "I am tired.", "I am tired"]
 license: CC-BY-SA-4.0
-authors: [open-english contributors]
+authors: [free-english contributors]
 ---
 
 # The verb to be

@@ -1,14 +1,14 @@
 # The uv workspace root. It is not a package: it pins the members together and holds the dev tools.
 [project]
-name = "open-english"
+name = "free-english"
 version = "0.1.0"
 description = "An open, free web app to learn English (monorepo root)"
 requires-python = ">=3.12"
 dependencies = [
-  "open-english-api",
-  "open-english-srs",
-  "open-english-media",
-  "open-english-infra",
+  "free-english-api",
+  "free-english-srs",
+  "free-english-media",
+  "free-english-infra",
 ]
 
 [dependency-groups]
@@ -25,7 +25,7 @@ package = false
 members = ["apps/api", "packages/srs", "tools/media", "infra"]
 
 [tool.uv.sources]
-open-english-api = { workspace = true }
-open-english-srs = { workspace = true }
-open-english-media = { workspace = true }
-open-english-infra = { workspace = true }
+free-english-api = { workspace = true }
+free-english-srs = { workspace = true }
+free-english-media = { workspace = true }
+free-english-infra = { workspace = true }

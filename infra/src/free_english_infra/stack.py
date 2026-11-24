@@ -13,7 +13,7 @@ from typing import Protocol
 
 import pulumi
 
-DEFAULT_BUCKET = "open-english-media"
+DEFAULT_BUCKET = "free-english-media"
 
 
 class StorageProvider(StrEnum):

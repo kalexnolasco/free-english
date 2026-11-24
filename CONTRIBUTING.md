@@ -1,6 +1,6 @@
 # Contributing
 
-How to work on open-english: branches, commits, checks, documentation and licences.
+How to work on free-english: branches, commits, checks, documentation and licences.
 
 > **Owner:** maintainer · **Last reviewed:** 2026-11-24
 

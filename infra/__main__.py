@@ -2,6 +2,6 @@
 
 import pulumi
 
-from open_english_infra.stack import StackConfig, build
+from free_english_infra.stack import StackConfig, build
 
-build(StackConfig.from_pulumi(pulumi.Config("open-english")))
+build(StackConfig.from_pulumi(pulumi.Config("free-english")))

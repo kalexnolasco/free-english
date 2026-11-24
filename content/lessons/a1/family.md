@@ -125,7 +125,7 @@ exercises:
     answer: "I have two brothers."
     accept: ["I have two brothers", "I've got two brothers.", "I've got two brothers", "I have got two brothers.", "I have got two brothers"]
 license: CC-BY-SA-4.0
-authors: [open-english contributors]
+authors: [free-english contributors]
 ---
 
 # My family

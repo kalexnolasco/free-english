@@ -1,4 +1,4 @@
-from open_english_api import __version__
+from free_english_api import __version__
 
 
 def test_health(client):

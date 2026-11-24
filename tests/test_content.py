@@ -1,10 +1,10 @@
-"""Every lesson under content/ follows the lesson schema (apps/api/src/open_english_api/content.py)."""
+"""Every lesson under content/ follows the lesson schema (apps/api/src/free_english_api/content.py)."""
 
 from pathlib import Path
 
 import pytest
 
-from open_english_api.content import Level, lesson_files, load_lesson, load_lessons
+from free_english_api.content import Level, lesson_files, load_lesson, load_lessons
 
 CONTENT = Path(__file__).resolve().parents[1] / "content"
 

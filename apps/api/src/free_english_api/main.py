@@ -1,4 +1,4 @@
-"""The FastAPI application: `uv run uvicorn open_english_api.main:app --reload`."""
+"""The FastAPI application: `uv run uvicorn free_english_api.main:app --reload`."""
 
 from __future__ import annotations
 
@@ -8,12 +8,12 @@ from functools import lru_cache
 from fastapi import Depends, FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from open_english_api import __version__
-from open_english_api.content import Lesson, LessonSummary, Level, load_lessons
-from open_english_api.settings import Settings
-from open_english_srs import Card, Rating, Scheduler
+from free_english_api import __version__
+from free_english_api.content import Lesson, LessonSummary, Level, load_lessons
+from free_english_api.settings import Settings
+from free_english_srs import Card, Rating, Scheduler
 
-app = FastAPI(title="open-english API", version=__version__)
+app = FastAPI(title="free-english API", version=__version__)
 
 
 @lru_cache

@@ -1,5 +1,5 @@
 [project]
-name = "open-english-srs"
+name = "free-english-srs"
 version = "0.1.0"
 description = "FSRS spaced-repetition scheduler, dependency-free"
 requires-python = ">=3.12"

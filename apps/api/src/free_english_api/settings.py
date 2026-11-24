@@ -13,7 +13,7 @@ def _find_content_dir(start: Path) -> Path:
         candidate = parent / "content" / "lessons"
         if candidate.is_dir():
             return parent / "content"
-    raise FileNotFoundError("content/ not found; set OPEN_ENGLISH_CONTENT_DIR")
+    raise FileNotFoundError("content/ not found; set FREE_ENGLISH_CONTENT_DIR")
 
 
 @dataclass(frozen=True, slots=True)
@@ -23,6 +23,6 @@ class Settings:
 
     @classmethod
     def from_env(cls) -> Settings:
-        raw = os.environ.get("OPEN_ENGLISH_CONTENT_DIR")
+        raw = os.environ.get("FREE_ENGLISH_CONTENT_DIR")
         content_dir = Path(raw) if raw else _find_content_dir(Path(__file__).resolve().parent)
-        return cls(content_dir=content_dir, database_url=os.environ.get("OPEN_ENGLISH_DATABASE_URL") or None)
+        return cls(content_dir=content_dir, database_url=os.environ.get("FREE_ENGLISH_DATABASE_URL") or None)

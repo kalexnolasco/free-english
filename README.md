@@ -1,4 +1,4 @@
-# open-english
+# free-english
 
 A free, open web app to learn English, from A1 to B2. Lessons, exercises and spaced repetition that work offline,
 with a course anyone can read, improve and reuse.
@@ -6,7 +6,7 @@ with a course anyone can read, improve and reuse.
 > **Owner:** maintainer · **Last reviewed:** 2026-11-24
 
 > [!NOTE]
-> Early skeleton. "open-english" is a provisional name, and the code licence is provisionally MIT.
+> Early skeleton. "free-english" is a provisional name, and the code licence is provisionally MIT.
 
 ## What it is
 
@@ -33,8 +33,8 @@ uv sync                               # Python 3.12+ workspace: api, srs, media,
 uv run ruff check && uv run ruff format --check
 uv run pytest
 
-uv run uvicorn open_english_api.main:app --reload   # API on http://127.0.0.1:8000 (docs at /docs)
-uv run open-english-tts content/lessons/a1/greetings.md   # list the audio clips a lesson needs
+uv run uvicorn free_english_api.main:app --reload   # API on http://127.0.0.1:8000 (docs at /docs)
+uv run free-english-tts content/lessons/a1/greetings.md   # list the audio clips a lesson needs
 uv run python tools/pictograms/build.py   # redraw content/pictograms after adding a picture
 
 pnpm install && pnpm dev              # web app on http://localhost:4321 (no pnpm? run `corepack enable` once)
@@ -46,13 +46,13 @@ A local PostgreSQL (not used by the API yet): copy `.env.example` to `.env`, set
 ## Layout
 
 ```text
-apps/api/        FastAPI app (src/open_english_api) and its tests
+apps/api/        FastAPI app (src/free_english_api) and its tests
 apps/web/        Astro app; reads ../../content/lessons
 content/         lessons/<level>/<slug>.md and the content LICENSE
 packages/srs/    FSRS-5 scheduler and its tests
 packages/ui/     tokens.css
 tools/media/     TTS planner/renderer and its tests
-infra/           Pulumi.yaml, __main__.py, src/open_english_infra
+infra/           Pulumi.yaml, __main__.py, src/free_english_infra
 tests/           repo-wide tests: every lesson validates, the secret hook works
 ```
 

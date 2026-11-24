@@ -1,13 +1,13 @@
 # Architecture
 
-How open-english fits together: the pieces of the monorepo, what each one owns and depends on, and how a lesson
+How free-english fits together: the pieces of the monorepo, what each one owns and depends on, and how a lesson
 travels from a Markdown file to a learner's phone. For whoever needs the whole picture before touching one part.
 
 > **Owner:** maintainer · **Last reviewed:** 2026-11-24
 
 ## Context and scope
 
-open-english is a free, open web app to learn English from A1 to B2. It is one monorepo: a static, offline-first web
+free-english is a free, open web app to learn English from A1 to B2. It is one monorepo: a static, offline-first web
 app (Astro, a PWA), a small API (FastAPI) for what must live on a server (progress, spaced repetition, voice), and
 the course itself as plain Markdown files that anyone can read, fix and reuse under CC BY-SA 4.0. The code is MIT for
 now (see [Pending decisions](#pending-decisions)).
@@ -72,7 +72,7 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 | `packages/ui` | Design tokens as CSS custom properties, light and dark (system preference or `data-theme`). | CSS | `packages/ui/tokens.css` |
 | `tools/media` | Plans the audio clips of each lesson (terms and examples) with content-addressed keys and renders them through a `TTSProvider`. Ships only a dry-run provider. | Python | `tools/media/` |
 | Object store | Audio and video, served to the web app. S3 or Cloudflare R2 (pending). | — | `infra/` |
-| Voice and AI | Speech recognition (Whisper) to score pronunciation; Claude as a conversation partner. Today: `SpeechRecognizer` and `ConversationPartner` protocols with stubs that refuse. | — | `apps/api/src/open_english_api/voice.py` |
+| Voice and AI | Speech recognition (Whisper) to score pronunciation; Claude as a conversation partner. Today: `SpeechRecognizer` and `ConversationPartner` protocols with stubs that refuse. | — | `apps/api/src/free_english_api/voice.py` |
 | `infra/` | Pulumi program (Python) for the cloud resources. Skeleton: it reads the config and exports it; resources arrive with the hosting decision. Never Terraform. | Pulumi | `infra/` |
 | CI | ruff, pytest and the Astro build on every push and pull request. | GitHub Actions | `.github/workflows/ci.yml` |
 
@@ -103,7 +103,7 @@ authors: [ … ]
 ```
 
 The body below the frontmatter is the lesson text in Markdown. The schema is defined twice and kept in step: Pydantic
-in `apps/api/src/open_english_api/content.py` (enforced by `tests/test_content.py` on every lesson) and Zod in
+in `apps/api/src/free_english_api/content.py` (enforced by `tests/test_content.py` on every lesson) and Zod in
 `apps/web/src/content.config.ts` (enforced by `astro build`).
 
 ## Flows
@@ -152,7 +152,7 @@ the object store, all declared in `infra/` with Pulumi and previewed (`pulumi pr
 
 | Decision | Options | Today |
 |---|---|---|
-| Project name | "open-english" is provisional | provisional |
+| Project name | "free-english" is provisional | provisional |
 | Code licence | MIT or AGPL-3.0 (AGPL keeps hosted forks open) | `LICENSE` is MIT, provisionally |
 | Content licence | CC BY-SA 4.0 | `content/LICENSE` |
 | TTS provider | a local engine (Piper, Coqui) or a hosted API | dry run only |

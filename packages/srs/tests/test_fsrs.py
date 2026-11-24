@@ -2,8 +2,8 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 
-from open_english_srs import DEFAULT_WEIGHTS, Card, Rating, Scheduler, forgetting_curve
-from open_english_srs.fsrs import FACTOR, MAX_DIFFICULTY, MIN_DIFFICULTY, RELEARNING_STEP
+from free_english_srs import DEFAULT_WEIGHTS, Card, Rating, Scheduler, forgetting_curve
+from free_english_srs.fsrs import FACTOR, MAX_DIFFICULTY, MIN_DIFFICULTY, RELEARNING_STEP
 
 NOW = datetime(2026, 1, 1, 9, 0, tzinfo=UTC)
 

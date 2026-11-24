@@ -1,5 +1,5 @@
 // Progress lives in this browser only (localStorage) until the API stores it. Storage can be blocked: never throw.
-const KEY = "open-english:progress:v1";
+const KEY = "free-english:progress:v1";
 
 export type Kind = "heard" | "passed";
 type Progress = Record<Kind, Record<string, string[]>>;
@@ -32,5 +32,5 @@ export function mark(kind: Kind, lesson: string, id: string): void {
   } catch {
     // Private window or blocked storage: the session still works, it just is not remembered.
   }
-  document.dispatchEvent(new CustomEvent("open-english:progress"));
+  document.dispatchEvent(new CustomEvent("free-english:progress"));
 }
