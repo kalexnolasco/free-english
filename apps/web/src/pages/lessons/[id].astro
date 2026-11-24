@@ -5,11 +5,11 @@ import Bench from "../../components/Bench.astro";
 import Exercise from "../../components/Exercise.astro";
 
 export async function getStaticPaths() {
-  const lessons = await getCollection("lessons");
-  return lessons.map((lesson) => ({ params: { id: lesson.id }, props: { lesson } }));
+  const lessons = (await getCollection("lessons")).sort((a, b) => a.data.level.localeCompare(b.data.level) || a.data.order - b.data.order);
+  return lessons.map((lesson, index) => ({ params: { id: lesson.id }, props: { lesson, next: lessons[index + 1] } }));
 }
 
-const { lesson } = Astro.props;
+const { lesson, next } = Astro.props;
 const { Content } = await render(lesson);
 const { data } = lesson;
 ---
@@ -36,6 +36,16 @@ const { data } = lesson;
     )
   }
 
+  {
+    next && (
+      <p class="next">
+        <a class="pill primary" href={`/lessons/${next.id}/`}>
+          Siguiente: Fig. {String(next.data.order).padStart(2, "0")} · {next.data.title}
+        </a>
+      </p>
+    )
+  }
+
   <p class="label license">Nivel {data.level} · {data.license} · {data.authors.join(", ")}</p>
 </Base>
 
@@ -47,8 +57,9 @@ const { data } = lesson;
   .notes :global(table) { border-collapse: collapse; width: 100%; margin: var(--space-4) 0; font-variant-numeric: tabular-nums; }
   .notes :global(th) { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
   .notes :global(th), .notes :global(td) { border-bottom: 1px solid var(--border); padding: var(--space-2) var(--space-4) var(--space-2) 0; text-align: left; vertical-align: top; }
-  .notes :global(td:last-child) { font-weight: 600; }
+  .notes :global(td:not(:first-child)) { font-weight: 600; }
   .notes :global(blockquote) { margin: var(--space-6) 0; padding: var(--space-3) var(--space-4); background: var(--accent-soft); border-radius: var(--radius); }
   .notes :global(blockquote p) { margin: 0; }
+  .next { margin: var(--space-8) 0 0; }
   .license { margin: var(--space-12) 0 0; }
 </style>

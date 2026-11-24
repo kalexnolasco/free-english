@@ -68,7 +68,7 @@ const kinds = { multiple_choice: "Elige", fill_in: "Completa", translate: "Tradu
     form.addEventListener("submit", (event) => {
       event.preventDefault();
       const accepted: string[] = JSON.parse(form.dataset.accept ?? "[]");
-      const value = String(new FormData(form).get(id) ?? "").toLowerCase().trim().replace(/\s+/g, " ");
+      const value = String(new FormData(form).get(id) ?? "").toLowerCase().trim().replace(/\s+/g, " ").replace(/[’‘`´]/g, "'");
       if (accepted.includes(value)) {
         say("Correcto.", "pass");
         if (reveal) reveal.hidden = true;
