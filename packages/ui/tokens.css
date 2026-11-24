@@ -1,10 +1,10 @@
 /*
- * open-english design tokens: "the bench". Drafting film, ink, one cobalt and one amber signal.
- * Every colour has a light and a dark value. The theme follows the system;
- * `<html data-theme="light|dark">` forces one. Components use only these variables, never raw colours.
+ * open-english design tokens, kalexnolasco brand: black ink on a light sheet, green first, and a small
+ * family of colours so pictures and exploded sentences never look flat. One appearance only (no dark theme).
+ * Components use only these variables, never raw colours.
  */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
   /* Type: Bricolage Grotesque for reading and display, Martian Mono for labels, counts and states. */
   --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
@@ -14,7 +14,7 @@
   --text-md: 1.0625rem;
   --text-lg: 1.375rem;
   --text-xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
-  --text-display: clamp(2.75rem, 1.4rem + 7vw, 5.75rem);
+  --text-display: clamp(2.75rem, 1.2rem + 5vw, 5.25rem);
   --leading: 1.55;
 
   /* Space and shape */
@@ -32,58 +32,43 @@
   --sidebar: 17.5rem;
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Colour: light (drafting film under daylight) */
-  --bg: #e7ebed;
-  --surface: #f2f4f5;
-  --grid: #c3ccd1;
-  --border: #b4bfc6;
-  --ink: #0f1f2a;
-  --text: #0f1f2a;
-  --text-muted: #44545f;
-  --accent: #1c47c9;
+  /* Sheet and ink */
+  --bg: #f3f4f1;
+  --surface: #fbfbf9;
+  --grid: #d2d6cf;
+  --border: #bfc5bc;
+  --ink: #0b0f0c;
+  --text: #0b0f0c;
+  --text-muted: #4a524c;
+
+  /* Green: the brand colour, the primary action and "this is what the word names". */
+  --accent: #0b7a3e;
   --accent-contrast: #ffffff;
-  --accent-soft: #d6defa;
-  --signal: #f0a400;
-  --signal-ink: #0f1f2a;
-  --success: #0b6e3d;
+  --accent-soft: #d5efdf;
+  --focus: #0b7a3e;
+  --success: #0b7a3e;
   --danger: #b62c18;
-  --focus: #1c47c9;
-}
 
-:root[data-theme="dark"] {
-  --bg: #0a151e;
-  --surface: #101e29;
-  --grid: #1e303d;
-  --border: #2c404e;
-  --ink: #e4ecf1;
-  --text: #e4ecf1;
-  --text-muted: #96a8b4;
-  --accent: #86a8ff;
-  --accent-contrast: #0a151e;
-  --accent-soft: #1a2b52;
-  --signal: #ffbd38;
-  --signal-ink: #0a151e;
-  --success: #55d391;
-  --danger: #ff806c;
-  --focus: #86a8ff;
-}
+  /* Signal: something is sounding or asking. Always with ink text on top. */
+  --signal: #f7c948;
+  --signal-ink: #0b0f0c;
 
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #0a151e;
-    --surface: #101e29;
-    --grid: #1e303d;
-    --border: #2c404e;
-    --ink: #e4ecf1;
-    --text: #e4ecf1;
-    --text-muted: #96a8b4;
-    --accent: #86a8ff;
-    --accent-contrast: #0a151e;
-    --accent-soft: #1a2b52;
-    --signal: #ffbd38;
-    --signal-ink: #0a151e;
-    --success: #55d391;
-    --danger: #ff806c;
-    --focus: #86a8ff;
-  }
+  /* The colour family. `--hue-*` are dark enough for text on the sheet (4.5:1); `-soft` is their tint. */
+  --hue-green: #0b7a3e;
+  --hue-green-soft: #d5efdf;
+  --hue-blue: #1f55c4;
+  --hue-blue-soft: #dbe6fb;
+  --hue-violet: #6a41b8;
+  --hue-violet-soft: #e7defa;
+  --hue-coral: #b8402a;
+  --hue-coral-soft: #fbdfd8;
+  --hue-orange: #9a5200;
+  --hue-orange-soft: #fde6c8;
+
+  /* Bright fills for pictograms (never for text). */
+  --pg-yellow: #f7c948;
+  --pg-coral: #ef6a4c;
+  --pg-blue: #3a78f2;
+  --pg-violet: #8a63d2;
+  --pg-orange: #f28c28;
 }

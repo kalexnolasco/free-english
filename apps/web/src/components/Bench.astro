@@ -246,14 +246,20 @@ const items = data.vocabulary;
     background-size: 18px 18px;
     background-position: 9px 9px;
   }
-  .top { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-4); margin-bottom: var(--space-6); }
-  .top :global(.picto) { width: clamp(6.5rem, 24vw, 13rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+  .top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--space-4); margin-bottom: var(--space-6); }
+  .top > div { flex: 1 1 auto; }
+  .top :global(.picto) { flex: none; width: clamp(6.5rem, 18vw, 13rem); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
   .top .label { margin: 0 0 var(--space-3); }
-  .term { font-size: var(--text-display); font-weight: 700; letter-spacing: -0.04em; line-height: 0.98; margin: 0; overflow-wrap: anywhere; }
+  .term { font-size: var(--text-display); font-weight: 700; letter-spacing: -0.04em; line-height: 0.98; margin: 0; overflow-wrap: break-word; }
   .term-es { color: var(--text-muted); font-size: var(--text-lg); margin: var(--space-2) 0 0; }
 
   .sentence { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0.6rem 0.32em; margin: 0; font-size: clamp(1.375rem, 1rem + 1.8vw, 2rem); font-weight: 550; letter-spacing: -0.02em; line-height: 1.2; transition: gap 520ms var(--ease-out); }
-  .part { display: inline-grid; justify-items: center; }
+  /* Each part of an exploded sentence takes the next colour of the family, so a word and its gloss pair by colour. */
+  .part { display: inline-grid; justify-items: center; --hue: var(--hue-green); --hue-soft: var(--hue-green-soft); }
+  .part:nth-child(5n + 2) { --hue: var(--hue-blue); --hue-soft: var(--hue-blue-soft); }
+  .part:nth-child(5n + 3) { --hue: var(--hue-coral); --hue-soft: var(--hue-coral-soft); }
+  .part:nth-child(5n + 4) { --hue: var(--hue-violet); --hue-soft: var(--hue-violet-soft); }
+  .part:nth-child(5n + 5) { --hue: var(--hue-orange); --hue-soft: var(--hue-orange-soft); }
   .en { border: 1px solid transparent; border-radius: var(--radius-pill); padding: 0.05em 0; transition: padding 520ms var(--ease-out), border-color 300ms var(--ease-out), background-color 200ms var(--ease-out), color 200ms var(--ease-out); }
   .part.on .en { background: var(--signal); color: var(--signal-ink); border-color: var(--signal); padding-inline: 0.3em; }
   .gloss {
@@ -266,14 +272,14 @@ const items = data.vocabulary;
     font-size: 0.75rem;
     font-weight: 400;
     letter-spacing: 0;
-    color: var(--accent);
+    color: var(--hue);
     transition: max-height 520ms var(--ease-out), opacity 320ms var(--ease-out);
   }
-  .gloss::before { content: ""; width: 1px; height: 1.1rem; background: var(--accent); }
+  .gloss::before { content: ""; width: 1px; height: 1.1rem; background: var(--hue); }
   .sentence-es { color: var(--text-muted); margin: var(--space-3) 0 0; }
 
   .bench.is-exploded .sentence { gap: 0.9rem 0.7em; }
-  .bench.is-exploded .en { border-color: var(--accent); background: var(--accent-soft); padding-inline: 0.5em; }
+  .bench.is-exploded .en { border-color: var(--hue); background: var(--hue-soft); padding-inline: 0.5em; }
   .bench.is-exploded .part.on .en { background: var(--signal); border-color: var(--signal); }
   .bench.is-exploded .gloss { max-height: 3.5rem; opacity: 1; }
 

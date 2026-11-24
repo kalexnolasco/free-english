@@ -18,17 +18,11 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#e7ebed" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0a151e" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f3f4f1" />
+    <meta name="color-scheme" content="light" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>{title} · open-english</title>
-    <script is:inline>
-      try {
-        const theme = localStorage.getItem("open-english:theme");
-        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
-      } catch {}
-    </script>
   </head>
   <body>
     <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -39,11 +33,11 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
           <path d="M6 15.5h12M6 8.5h5M14 8.5h4M6 12h3M11.5 12h6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
         </svg>
         <span>open-english</span>
+        <span class="label by">por kalexnolasco</span>
       </a>
       <nav class="topnav" aria-label="Principal">
         <a href="#temario" class="only-narrow">Temario</a>
         <a href="/pictograms/">Dibujos</a>
-        <button type="button" class="pill" id="theme" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
       </nav>
     </header>
     <div class="shell">
@@ -56,22 +50,13 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
     </div>
     <footer class="foot">
       <p class="motto">Compartir es vivir.</p>
+      <p class="label">open-english · un proyecto de kalexnolasco</p>
       <p>
         Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Sin cuenta,
         sin anuncios y sin conexión una vez abierta.
       </p>
     </footer>
     <script>
-      const root = document.documentElement;
-      document.getElementById("theme")?.addEventListener("click", () => {
-        const dark = root.dataset.theme
-          ? root.dataset.theme === "dark"
-          : window.matchMedia("(prefers-color-scheme: dark)").matches;
-        root.dataset.theme = dark ? "light" : "dark";
-        try {
-          localStorage.setItem("open-english:theme", root.dataset.theme);
-        } catch {}
-      });
       if ("serviceWorker" in navigator && import.meta.env.PROD) {
         window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
       }
@@ -142,7 +127,11 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
   .picto { display: block; color: var(--ink); }
   .picto svg { display: block; width: 100%; height: auto; }
   .pg-a { fill: var(--accent); }
-  .pg-s { fill: var(--signal); }
+  .pg-s { fill: var(--pg-yellow); }
+  .pg-r { fill: var(--pg-coral); }
+  .pg-b { fill: var(--pg-blue); }
+  .pg-v { fill: var(--pg-violet); }
+  .pg-o { fill: var(--pg-orange); }
   .pg-p { fill: var(--surface); }
   .pg-k { fill: currentColor; stroke: none; }
   .pg-lo { opacity: 0.42; }
@@ -169,7 +158,8 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
   .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.125rem; min-height: 2.75rem; }
   .topnav { display: flex; align-items: center; gap: var(--space-3); }
   .topnav a { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); }
-  .topnav .pill { min-height: 2.25rem; }
+  .brand .by { display: none; margin-left: var(--space-2); }
+  @media (min-width: 30rem) { .brand .by { display: inline; } }
 
   .shell { display: grid; grid-template-columns: minmax(0, 1fr); }
   main { min-width: 0; padding: var(--space-6) var(--space-4) var(--space-12); }
