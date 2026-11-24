@@ -35,7 +35,7 @@ uv run pytest
 uv run uvicorn open_english_api.main:app --reload   # API on http://127.0.0.1:8000 (docs at /docs)
 uv run open-english-tts content/lessons/a1/greetings.md   # list the audio clips a lesson needs
 
-pnpm install && pnpm dev              # web app on http://localhost:4321
+pnpm install && pnpm dev              # web app on http://localhost:4321 (no pnpm? run `corepack enable` once)
 ```
 
 A local PostgreSQL (not used by the API yet): copy `.env.example` to `.env`, set a password, then

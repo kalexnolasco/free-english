@@ -1,7 +1,7 @@
 // The lessons live in the repo's content/ directory. This Zod schema mirrors the Pydantic one in
 // apps/api/src/open_english_api/content.py (which the Python tests enforce): keep both in step.
 import { defineCollection, z } from "astro:content";
-import { glob } from "astro/loaders";
+import { file, glob } from "astro/loaders";
 
 const text = z.string().trim().min(1);
 
@@ -41,6 +41,8 @@ const lessons = defineCollection({
           term: text,
           translations: z.record(z.string().regex(/^[a-z]{2}$/), text),
           example: text.optional(),
+          example_translations: z.record(z.string().regex(/^[a-z]{2}$/), text).default({}),
+          breakdown: z.array(z.object({ en: text, es: text })).default([]),
         }),
       )
       .default([]),
@@ -50,4 +52,17 @@ const lessons = defineCollection({
   }),
 });
 
-export const collections = { lessons };
+// The planned course, lesson by lesson. An entry is "written" only when its `lesson` id exists in content/lessons.
+const curriculum = defineCollection({
+  loader: file("../../content/curriculum.json"),
+  schema: z.object({
+    id: z.string().regex(/^[0-9]{2}$/),
+    month: z.number().int().min(1),
+    month_title: text,
+    title: text,
+    title_es: text,
+    lesson: z.string().optional(),
+  }),
+});
+
+export const collections = { lessons, curriculum };

@@ -1,36 +1,77 @@
 ---
+import "@fontsource-variable/bricolage-grotesque";
+import "@fontsource-variable/martian-mono";
 import "@open-english/ui/tokens.css";
+import Syllabus from "../components/Syllabus.astro";
 
 interface Props {
   title: string;
   description?: string;
+  current?: string;
 }
-const { title, description = "Learn English, free and open." } = Astro.props;
+const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin conexión.", current } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#017a96" />
+    <meta name="theme-color" content="#e7ebed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0a151e" media="(prefers-color-scheme: dark)" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <title>{title} · open-english</title>
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("open-english:theme");
+        if (theme === "light" || theme === "dark") document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
-    <header class="bar">
-      <a href="/" class="brand">open-english</a>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="open-english, inicio">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="21" height="21" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"></rect>
+          <path d="M6 15.5h12M6 8.5h5M14 8.5h4M6 12h3M11.5 12h6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
+        </svg>
+        <span>open-english</span>
+      </a>
+      <nav class="topnav" aria-label="Principal">
+        <a href="#temario" class="only-narrow">Temario</a>
+        <button type="button" class="pill" id="theme" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
+      </nav>
     </header>
-    <main>
-      <slot />
-    </main>
-    <footer>
-      Lessons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Works offline.
+    <div class="shell">
+      <main id="contenido">
+        <slot />
+      </main>
+      <aside id="temario" class="side" aria-label="Temario">
+        <Syllabus current={current} />
+      </aside>
+    </div>
+    <footer class="foot">
+      <p class="motto">Compartir es vivir.</p>
+      <p>
+        Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Sin cuenta,
+        sin anuncios y sin conexión una vez abierta.
+      </p>
     </footer>
     <script>
-      if ("serviceWorker" in navigator) {
+      const root = document.documentElement;
+      document.getElementById("theme")?.addEventListener("click", () => {
+        const dark = root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : window.matchMedia("(prefers-color-scheme: dark)").matches;
+        root.dataset.theme = dark ? "light" : "dark";
+        try {
+          localStorage.setItem("open-english:theme", root.dataset.theme);
+        } catch {}
+      });
+      if ("serviceWorker" in navigator && import.meta.env.PROD) {
         window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
       }
     </script>
@@ -38,7 +79,9 @@ const { title, description = "Learn English, free and open." } = Astro.props;
 </html>
 
 <style is:global>
-  * { box-sizing: border-box; }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; -webkit-text-size-adjust: 100%; scrollbar-color: var(--border) var(--bg); }
   body {
     margin: 0;
     background: var(--bg);
@@ -46,14 +89,103 @@ const { title, description = "Learn English, free and open." } = Astro.props;
     font-family: var(--font-sans);
     font-size: var(--text-md);
     line-height: var(--leading);
+    -webkit-font-smoothing: antialiased;
   }
-  main, footer { max-width: var(--measure); margin: 0 auto; padding: var(--space-4); }
-  a { color: var(--accent); }
-  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-  .bar { border-bottom: 1px solid var(--border); padding: var(--space-3) var(--space-4); }
-  .brand { font-weight: 700; text-decoration: none; }
-  footer { color: var(--text-muted); font-size: var(--text-sm); }
-  table { border-collapse: collapse; width: 100%; }
-  th, td { border: 1px solid var(--border); padding: var(--space-2); text-align: left; }
-  blockquote { margin: 0; padding: var(--space-2) var(--space-4); border-left: 3px solid var(--accent); background: var(--surface); }
+  ::selection { background: var(--accent); color: var(--accent-contrast); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: 2px; }
+  a { color: var(--accent); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  h1, h2, h3 { line-height: 1.08; letter-spacing: -0.025em; text-wrap: balance; margin: 0; font-weight: 650; }
+  h2 { font-size: var(--text-xl); margin-top: var(--space-16); margin-bottom: var(--space-4); }
+  h3 { font-size: var(--text-lg); margin-top: var(--space-8); margin-bottom: var(--space-2); }
+  p { margin: 0 0 var(--space-4); }
+  input, button { font: inherit; color: inherit; }
+
+  /* Labels, counts and states: the measured layer of the interface. */
+  .label {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    min-height: 2.75rem;
+    padding: 0 var(--space-4);
+    border: 1px solid var(--ink);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--ink);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    letter-spacing: 0.01em;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
+  }
+  .pill:hover { background: var(--ink); color: var(--bg); }
+  .pill:active { transform: scale(0.97); }
+  .pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  .pill.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+  .pill.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .pill:disabled { opacity: 0.45; cursor: not-allowed; background: transparent; color: var(--ink); }
+
+  .skip { position: absolute; left: -999rem; }
+  .skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--surface); padding: var(--space-2) var(--space-4); }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg);
+    border-bottom: 1px solid var(--ink);
+  }
+  .brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.125rem; min-height: 2.75rem; }
+  .topnav { display: flex; align-items: center; gap: var(--space-4); }
+  .topnav a { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); }
+  .topnav .pill { min-height: 2.25rem; }
+
+  .shell { display: grid; grid-template-columns: minmax(0, 1fr); }
+  main { min-width: 0; padding: var(--space-6) var(--space-4) var(--space-12); }
+  .side { border-top: 1px solid var(--ink); padding: var(--space-8) var(--space-4); }
+  .prose { max-width: var(--measure); }
+  .foot { border-top: 1px solid var(--ink); padding: var(--space-8) var(--space-4) var(--space-12); color: var(--text-muted); font-size: var(--text-sm); }
+  .foot p { max-width: var(--measure); }
+  .foot .motto { color: var(--ink); font-size: var(--text-xl); font-weight: 650; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: var(--space-3); }
+
+  @media (min-width: 62rem) {
+    .only-narrow { display: none; }
+    .shell { grid-template-columns: var(--sidebar) minmax(0, 1fr); }
+    .side {
+      grid-column: 1;
+      grid-row: 1;
+      border-top: 0;
+      border-right: 1px solid var(--ink);
+      padding: var(--space-6) var(--space-4);
+      position: sticky;
+      top: 3.8rem;
+      align-self: start;
+      height: calc(100dvh - 3.8rem);
+      overflow-y: auto;
+    }
+    main { grid-column: 2; padding: var(--space-8) clamp(var(--space-6), 4vw, var(--space-16)) var(--space-16); }
+    .foot { padding-left: calc(var(--sidebar) + clamp(var(--space-6), 4vw, var(--space-16))); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
 </style>

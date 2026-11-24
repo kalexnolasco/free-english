@@ -17,7 +17,7 @@ def test_list_lessons_includes_greetings(client):
         "title": "Greetings",
         "level": "A1",
         "order": 1,
-        "summary": "Say hello and goodbye, introduce yourself and ask how someone is.",
+        "summary": "Saluda, despídete, di cómo te llamas y pregunta «¿cómo estás?».",
     }
 
 

@@ -1,0 +1,79 @@
+---
+// The course plan, month by month. Only entries whose lesson file exists are links; the rest say so.
+import { getCollection } from "astro:content";
+
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const written = new Set((await getCollection("lessons")).map((lesson) => lesson.id));
+const entries = (await getCollection("curriculum")).map((entry) => entry.data).sort((a, b) => a.id.localeCompare(b.id));
+const months = [...new Set(entries.map((entry) => entry.month))];
+const ready = entries.filter((entry) => entry.lesson && written.has(entry.lesson)).length;
+---
+
+<p class="label count">Temario · {ready} de {entries.length} lecciones escritas</p>
+{
+  months.map((month) => {
+    const items = entries.filter((entry) => entry.month === month);
+    return (
+      <section class="month">
+        <h2 class="label">Mes {month} · {items[0].month_title}</h2>
+        <ol>
+          {items.map((entry) => {
+            const live = entry.lesson && written.has(entry.lesson);
+            return (
+              <li>
+                {live ? (
+                  <a href={`/lessons/${entry.lesson}/`} aria-current={entry.lesson === current ? "page" : undefined}>
+                    <span class="label fig">Fig. {entry.id}</span>
+                    <span class="name" lang="en">{entry.title}</span>
+                    <span class="sub" data-lesson-state={entry.lesson}>{entry.title_es}</span>
+                  </a>
+                ) : (
+                  <div class="pending">
+                    <span class="label fig">Fig. {entry.id}</span>
+                    <span class="name" lang="en">{entry.title}</span>
+                    <span class="sub">{entry.title_es} · sin escribir</span>
+                  </div>
+                )}
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    );
+  })
+}
+
+<script>
+  import { count } from "../scripts/progress";
+
+  function paint() {
+    document.querySelectorAll<HTMLElement>("[data-lesson-state]").forEach((node) => {
+      const heard = count("heard", node.dataset.lessonState ?? "");
+      node.dataset.base ??= node.textContent ?? "";
+      node.textContent = heard > 0 ? `${node.dataset.base} · ${heard} ${heard === 1 ? "pieza oída" : "piezas oídas"}` : node.dataset.base;
+    });
+  }
+  paint();
+  document.addEventListener("open-english:progress", paint);
+</script>
+
+<style>
+  .count { margin: 0 0 var(--space-6); }
+  .month + .month { margin-top: var(--space-6); }
+  h2 { margin: 0 0 var(--space-2); font-weight: 400; line-height: 1.4; letter-spacing: 0.04em; }
+  ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  a, .pending { display: grid; gap: 1px; padding: var(--space-2) var(--space-3); border-radius: var(--radius); text-decoration: none; color: var(--ink); }
+  a { transition: background-color 160ms var(--ease-out); }
+  a:hover { background: var(--surface); }
+  a[aria-current="page"] { background: var(--ink); color: var(--bg); }
+  a[aria-current="page"] .fig, a[aria-current="page"] .sub { color: inherit; opacity: 0.75; }
+  .name { font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; }
+  .sub { font-size: var(--text-sm); color: var(--text-muted); line-height: 1.35; }
+  .pending .name { color: var(--text-muted); font-weight: 500; }
+  @media (min-width: 40rem) and (max-width: 61.99rem) {
+    ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+</style>

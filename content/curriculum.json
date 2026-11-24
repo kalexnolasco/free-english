@@ -1,0 +1,14 @@
+[
+  { "id": "01", "month": 1, "month_title": "Primeras palabras", "title": "Greetings", "title_es": "Saludos", "lesson": "a1-greetings" },
+  { "id": "02", "month": 1, "month_title": "Primeras palabras", "title": "Numbers 0–20", "title_es": "Números del 0 al 20" },
+  { "id": "03", "month": 1, "month_title": "Primeras palabras", "title": "The verb to be", "title_es": "El verbo ser y estar" },
+  { "id": "04", "month": 1, "month_title": "Primeras palabras", "title": "My family", "title_es": "Mi familia" },
+  { "id": "05", "month": 2, "month_title": "El día a día", "title": "Telling the time", "title_es": "Decir la hora" },
+  { "id": "06", "month": 2, "month_title": "El día a día", "title": "Daily routine", "title_es": "La rutina diaria" },
+  { "id": "07", "month": 2, "month_title": "El día a día", "title": "Food and drink", "title_es": "Comida y bebida" },
+  { "id": "08", "month": 2, "month_title": "El día a día", "title": "Questions with do", "title_es": "Preguntas con do" },
+  { "id": "09", "month": 3, "month_title": "Salir a la calle", "title": "Places in town", "title_es": "Lugares de la ciudad" },
+  { "id": "10", "month": 3, "month_title": "Salir a la calle", "title": "Directions", "title_es": "Cómo llegar" },
+  { "id": "11", "month": 3, "month_title": "Salir a la calle", "title": "Can and can't", "title_es": "Poder y no poder" },
+  { "id": "12", "month": 3, "month_title": "Salir a la calle", "title": "Shopping", "title_es": "Ir de compras" }
+]

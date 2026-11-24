@@ -60,3 +60,4 @@ media-out/
 .idea/
 .DS_Store
 .claude/settings.local.json
+.impeccable/review/

@@ -3,34 +3,68 @@ id: a1-greetings
 title: Greetings
 level: A1
 order: 1
-summary: Say hello and goodbye, introduce yourself and ask how someone is.
+summary: Saluda, despídete, di cómo te llamas y pregunta «¿cómo estás?».
 objectives:
-  - Greet people formally and informally.
-  - Introduce yourself with your name.
-  - Ask and answer "How are you?".
+  - Saludar de manera formal e informal.
+  - Presentarte con tu nombre.
+  - Preguntar y responder «How are you?».
 vocabulary:
   - term: hello
     translations: { es: "hola" }
     example: Hello, I'm Sam.
+    example_translations: { es: "Hola, soy Sam." }
+    breakdown:
+      - { en: "Hello,", es: "hola" }
+      - { en: "I'm", es: "yo soy" }
+      - { en: "Sam.", es: "Sam" }
   - term: hi
     translations: { es: "hola (informal)" }
     example: Hi, Ana!
+    example_translations: { es: "¡Hola, Ana!" }
+    breakdown:
+      - { en: "Hi,", es: "hola" }
+      - { en: "Ana!", es: "Ana" }
   - term: good morning
     translations: { es: "buenos días" }
     example: Good morning, everyone.
+    example_translations: { es: "Buenos días a todos." }
+    breakdown:
+      - { en: "Good", es: "buena" }
+      - { en: "morning,", es: "mañana" }
+      - { en: "everyone.", es: "todos" }
   - term: goodbye
     translations: { es: "adiós" }
     example: Goodbye, see you tomorrow.
+    example_translations: { es: "Adiós, hasta mañana." }
+    breakdown:
+      - { en: "Goodbye,", es: "adiós" }
+      - { en: "see", es: "ver" }
+      - { en: "you", es: "te" }
+      - { en: "tomorrow.", es: "mañana" }
   - term: Nice to meet you.
     translations: { es: "Encantado de conocerte." }
     example: "I'm Leo. Nice to meet you."
+    example_translations: { es: "Soy Leo. Encantado de conocerte." }
+    breakdown:
+      - { en: "I'm", es: "yo soy" }
+      - { en: "Leo.", es: "Leo" }
+      - { en: "Nice", es: "agradable" }
+      - { en: "to meet", es: "conocer" }
+      - { en: "you.", es: "te" }
   - term: How are you?
     translations: { es: "¿Cómo estás?" }
     example: "Hi, Ana. How are you?"
+    example_translations: { es: "Hola, Ana. ¿Cómo estás?" }
+    breakdown:
+      - { en: "Hi,", es: "hola" }
+      - { en: "Ana.", es: "Ana" }
+      - { en: "How", es: "cómo" }
+      - { en: "are", es: "estás" }
+      - { en: "you?", es: "tú" }
 exercises:
   - id: greet-1
     type: multiple_choice
-    prompt: It is 9 a.m. at work. What do you say?
+    prompt: Son las 9 de la mañana en el trabajo. ¿Qué dices?
     options: [Good night, Good morning, Goodbye]
     answer: Good morning
   - id: greet-2
@@ -49,20 +83,20 @@ authors: [open-english contributors]
 
 # Greetings
 
-English has formal and informal greetings. Use **hello** almost anywhere; **hi** is for friends and colleagues.
+En inglés hay saludos formales e informales. **Hello** sirve casi en cualquier sitio; **hi** es para amigos y compañeros.
 
-| Time of day | Greeting |
+| Momento del día | Saludo |
 |---|---|
-| Morning (until 12:00) | Good morning |
-| Afternoon (12:00–18:00) | Good afternoon |
-| Evening | Good evening |
+| Por la mañana (hasta las 12:00) | Good morning |
+| Por la tarde (de 12:00 a 18:00) | Good afternoon |
+| Al anochecer | Good evening |
 
-> **Good night** is not a greeting: it means you are leaving or going to bed.
+> **Good night** no es un saludo: se dice al irse o al ir a dormir.
 
-## A short dialogue
+## Un diálogo corto
 
-**Sam:** Hello! I'm Sam.
-**Ana:** Hi, Sam. I'm Ana. Nice to meet you.
-**Sam:** Nice to meet you too. How are you?
-**Ana:** I'm fine, thanks. And you?
-**Sam:** Very well, thank you. Goodbye!
+- **Sam:** Hello! I'm Sam.
+- **Ana:** Hi, Sam. I'm Ana. Nice to meet you.
+- **Sam:** Nice to meet you too. How are you?
+- **Ana:** I'm fine, thanks. And you?
+- **Sam:** Very well, thank you. Goodbye!

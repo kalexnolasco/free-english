@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Base from "../../layouts/Base.astro";
+import Bench from "../../components/Bench.astro";
 import Exercise from "../../components/Exercise.astro";
 
 export async function getStaticPaths() {
@@ -13,44 +14,41 @@ const { Content } = await render(lesson);
 const { data } = lesson;
 ---
 
-<Base title={data.title} description={data.summary}>
-  <p class="level">{data.level}</p>
-  <Content />
+<Base title={data.title} description={data.summary} current={lesson.id}>
+  <Bench lesson={lesson} />
 
-  <h2>You will learn to</h2>
-  <ul>{data.objectives.map((objective) => <li>{objective}</li>)}</ul>
+  <section class="prose">
+    <h2>Qué vas a saber hacer</h2>
+    <ul class="goals">{data.objectives.map((objective) => <li>{objective}</li>)}</ul>
+  </section>
 
-  {
-    data.vocabulary.length > 0 && (
-      <>
-        <h2>Vocabulary</h2>
-        <table>
-          <thead>
-            <tr><th>English</th><th>Español</th><th>Example</th></tr>
-          </thead>
-          <tbody>
-            {data.vocabulary.map((item) => (
-              <tr><td>{item.term}</td><td>{item.translations.es ?? ""}</td><td>{item.example ?? ""}</td></tr>
-            ))}
-          </tbody>
-        </table>
-      </>
-    )
-  }
+  <section class="prose notes">
+    <h2>Apuntes</h2>
+    <Content />
+  </section>
 
   {
     data.exercises.length > 0 && (
-      <>
-        <h2>Practice</h2>
-        {data.exercises.map((exercise) => <Exercise exercise={exercise} />)}
-      </>
+      <section>
+        <h2>Banco de pruebas</h2>
+        {data.exercises.map((exercise, index) => <Exercise exercise={exercise} lesson={lesson.id} number={index + 1} />)}
+      </section>
     )
   }
 
-  <p class="license">{data.license} · {data.authors.join(", ")}</p>
+  <p class="label license">Nivel {data.level} · {data.license} · {data.authors.join(", ")}</p>
 </Base>
 
 <style>
-  .level { color: var(--text-muted); font-family: var(--font-mono); margin: 0; }
-  .license { color: var(--text-muted); font-size: var(--text-sm); margin-top: var(--space-8); }
+  .goals { margin: 0; padding: 0; list-style: none; }
+  .goals li { padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+  .notes :global(h1) { display: none; }
+  .notes :global(h2 ~ h2) { font-size: var(--text-lg); margin-top: var(--space-8); margin-bottom: var(--space-2); }
+  .notes :global(table) { border-collapse: collapse; width: 100%; margin: var(--space-4) 0; font-variant-numeric: tabular-nums; }
+  .notes :global(th) { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  .notes :global(th), .notes :global(td) { border-bottom: 1px solid var(--border); padding: var(--space-2) var(--space-4) var(--space-2) 0; text-align: left; vertical-align: top; }
+  .notes :global(td:last-child) { font-weight: 600; }
+  .notes :global(blockquote) { margin: var(--space-6) 0; padding: var(--space-3) var(--space-4); background: var(--accent-soft); border-radius: var(--radius); }
+  .notes :global(blockquote p) { margin: 0; }
+  .license { margin: var(--space-12) 0 0; }
 </style>

@@ -1,19 +1,21 @@
 /*
- * open-english design tokens. Every colour has a light and a dark value.
- * The theme follows the system; `<html data-theme="light|dark">` forces one.
- * Components use only these variables, never raw colours.
+ * open-english design tokens: "the bench". Drafting film, ink, one cobalt and one amber signal.
+ * Every colour has a light and a dark value. The theme follows the system;
+ * `<html data-theme="light|dark">` forces one. Components use only these variables, never raw colours.
  */
 :root {
   color-scheme: light dark;
 
-  /* Type */
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  /* Type: Bricolage Grotesque for reading and display, Martian Mono for labels, counts and states. */
+  --font-sans: "Bricolage Grotesque Variable", "Bricolage Grotesque", system-ui, sans-serif;
+  --font-mono: "Martian Mono Variable", "Martian Mono", ui-monospace, Menlo, monospace;
+  --text-label: 0.6875rem;
   --text-sm: 0.875rem;
-  --text-md: 1rem;
-  --text-lg: 1.25rem;
-  --text-xl: 1.75rem;
-  --leading: 1.6;
+  --text-md: 1.0625rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.75rem, 1.2rem + 2.4vw, 2.75rem);
+  --text-display: clamp(2.75rem, 1.4rem + 7vw, 5.75rem);
+  --leading: 1.55;
 
   /* Space and shape */
   --space-1: 0.25rem;
@@ -22,46 +24,66 @@
   --space-4: 1rem;
   --space-6: 1.5rem;
   --space-8: 2rem;
-  --radius: 10px;
-  --measure: 42rem;
+  --space-12: 3rem;
+  --space-16: 4.5rem;
+  --radius: 4px;
+  --radius-pill: 999px;
+  --measure: 38rem;
+  --sidebar: 17.5rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Colour: light */
-  --bg: #ffffff;
-  --surface: #f6f8fa;
-  --border: #d0d7de;
-  --text: #1f2328;
-  --text-muted: #59636e;
-  --accent: #017a96;        /* 5.0:1 on white */
+  /* Colour: light (drafting film under daylight) */
+  --bg: #e7ebed;
+  --surface: #f2f4f5;
+  --grid: #c3ccd1;
+  --border: #b4bfc6;
+  --ink: #0f1f2a;
+  --text: #0f1f2a;
+  --text-muted: #44545f;
+  --accent: #1c47c9;
   --accent-contrast: #ffffff;
-  --success: #1a7f37;
-  --danger: #cf222e;
-  --focus: #0295b7;
+  --accent-soft: #d6defa;
+  --signal: #f0a400;
+  --signal-ink: #0f1f2a;
+  --success: #0b6e3d;
+  --danger: #b62c18;
+  --focus: #1c47c9;
 }
 
 :root[data-theme="dark"] {
-  --bg: #0d1117;
-  --surface: #161b22;
-  --border: #30363d;
-  --text: #e6edf3;
-  --text-muted: #9198a1;
-  --accent: #39b9d8;
-  --accent-contrast: #0d1117;
-  --success: #3fb950;
-  --danger: #f85149;
-  --focus: #39b9d8;
+  --bg: #0a151e;
+  --surface: #101e29;
+  --grid: #1e303d;
+  --border: #2c404e;
+  --ink: #e4ecf1;
+  --text: #e4ecf1;
+  --text-muted: #96a8b4;
+  --accent: #86a8ff;
+  --accent-contrast: #0a151e;
+  --accent-soft: #1a2b52;
+  --signal: #ffbd38;
+  --signal-ink: #0a151e;
+  --success: #55d391;
+  --danger: #ff806c;
+  --focus: #86a8ff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0d1117;
-    --surface: #161b22;
-    --border: #30363d;
-    --text: #e6edf3;
-    --text-muted: #9198a1;
-    --accent: #39b9d8;
-    --accent-contrast: #0d1117;
-    --success: #3fb950;
-    --danger: #f85149;
-    --focus: #39b9d8;
+    --bg: #0a151e;
+    --surface: #101e29;
+    --grid: #1e303d;
+    --border: #2c404e;
+    --ink: #e4ecf1;
+    --text: #e4ecf1;
+    --text-muted: #96a8b4;
+    --accent: #86a8ff;
+    --accent-contrast: #0a151e;
+    --accent-soft: #1a2b52;
+    --signal: #ffbd38;
+    --signal-ink: #0a151e;
+    --success: #55d391;
+    --danger: #ff806c;
+    --focus: #86a8ff;
   }
 }

@@ -28,10 +28,28 @@ class Strict(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True)
 
 
+LanguageCode = Annotated[str, StringConstraints(pattern=r"^[a-z]{2}$")]
+
+
+class ExamplePart(Strict):
+    """One piece of an example sentence with its literal Spanish gloss (the web's exploded view)."""
+
+    en: Text
+    es: Text
+
+
 class VocabularyItem(Strict):
     term: Text
-    translations: dict[Annotated[str, StringConstraints(pattern=r"^[a-z]{2}$")], Text] = Field(min_length=1)
+    translations: dict[LanguageCode, Text] = Field(min_length=1)
     example: Text | None = None
+    example_translations: dict[LanguageCode, Text] = Field(default_factory=dict)
+    breakdown: list[ExamplePart] = Field(default_factory=list)
+
+    @model_validator(mode="after")
+    def _breakdown_rebuilds_the_example(self) -> VocabularyItem:
+        if self.breakdown and " ".join(part.en for part in self.breakdown) != self.example:
+            raise ValueError(f"vocabulary {self.term!r}: the breakdown pieces do not rebuild the example")
+        return self
 
 
 class MultipleChoice(Strict):
