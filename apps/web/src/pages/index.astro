@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+
+const levels = ["A1", "A2", "B1", "B2"] as const;
+const lessons = (await getCollection("lessons")).sort(
+  (a, b) => levels.indexOf(a.data.level) - levels.indexOf(b.data.level) || a.data.order - b.data.order,
+);
+---
+
+<Base title="Lessons">
+  <h1>Lessons</h1>
+  {
+    levels.map((level) => {
+      const items = lessons.filter((lesson) => lesson.data.level === level);
+      return (
+        items.length > 0 && (
+          <section>
+            <h2>{level}</h2>
+            <ul>
+              {items.map((lesson) => (
+                <li>
+                  <a href={`/lessons/${lesson.id}/`}>{lesson.data.title}</a>: {lesson.data.summary}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )
+      );
+    })
+  }
+</Base>

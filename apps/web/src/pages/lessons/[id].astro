@@ -1,0 +1,56 @@
+---
+import { getCollection, render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Exercise from "../../components/Exercise.astro";
+
+export async function getStaticPaths() {
+  const lessons = await getCollection("lessons");
+  return lessons.map((lesson) => ({ params: { id: lesson.id }, props: { lesson } }));
+}
+
+const { lesson } = Astro.props;
+const { Content } = await render(lesson);
+const { data } = lesson;
+---
+
+<Base title={data.title} description={data.summary}>
+  <p class="level">{data.level}</p>
+  <Content />
+
+  <h2>You will learn to</h2>
+  <ul>{data.objectives.map((objective) => <li>{objective}</li>)}</ul>
+
+  {
+    data.vocabulary.length > 0 && (
+      <>
+        <h2>Vocabulary</h2>
+        <table>
+          <thead>
+            <tr><th>English</th><th>Español</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            {data.vocabulary.map((item) => (
+              <tr><td>{item.term}</td><td>{item.translations.es ?? ""}</td><td>{item.example ?? ""}</td></tr>
+            ))}
+          </tbody>
+        </table>
+      </>
+    )
+  }
+
+  {
+    data.exercises.length > 0 && (
+      <>
+        <h2>Practice</h2>
+        {data.exercises.map((exercise) => <Exercise exercise={exercise} />)}
+      </>
+    )
+  }
+
+  <p class="license">{data.license} · {data.authors.join(", ")}</p>
+</Base>
+
+<style>
+  .level { color: var(--text-muted); font-family: var(--font-mono); margin: 0; }
+  .license { color: var(--text-muted); font-size: var(--text-sm); margin-top: var(--space-8); }
+</style>

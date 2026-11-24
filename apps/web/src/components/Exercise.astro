@@ -1,0 +1,46 @@
+---
+// One exercise, checked in the browser. Progress is not saved yet: that is the API's job (/reviews/schedule).
+interface Props {
+  exercise:
+    | { id: string; type: "multiple_choice"; prompt: string; options: string[]; answer: string }
+    | { id: string; type: "fill_in" | "translate"; prompt: string; answer: string; accept: string[] };
+}
+const { exercise } = Astro.props;
+const accepted = exercise.type === "multiple_choice" ? [exercise.answer] : [exercise.answer, ...exercise.accept];
+---
+
+<form class="exercise" data-accept={JSON.stringify(accepted.map((a) => a.toLowerCase().trim()))}>
+  <p><strong>{exercise.prompt}</strong></p>
+  {
+    exercise.type === "multiple_choice" ? (
+      exercise.options.map((option) => (
+        <label>
+          <input type="radio" name={exercise.id} value={option} required /> {option}
+        </label>
+      ))
+    ) : (
+      <input type="text" name={exercise.id} autocomplete="off" required aria-label="Your answer" />
+    )
+  }
+  <button type="submit">Check</button>
+  <output aria-live="polite"></output>
+</form>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>("form.exercise").forEach((form) => {
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const accepted: string[] = JSON.parse(form.dataset.accept ?? "[]");
+      const value = String(new FormData(form).values().next().value ?? "").toLowerCase().trim();
+      const output = form.querySelector("output");
+      if (output) output.textContent = accepted.includes(value) ? "Correct!" : "Not quite, try again.";
+    });
+  });
+</script>
+
+<style>
+  .exercise { border: 1px solid var(--border); border-radius: var(--radius); padding: var(--space-4); margin: var(--space-4) 0; background: var(--surface); }
+  label { display: block; }
+  button { margin-top: var(--space-2); background: var(--accent); color: var(--accent-contrast); border: 0; border-radius: var(--radius); padding: var(--space-2) var(--space-4); cursor: pointer; }
+  output { margin-left: var(--space-3); }
+</style>

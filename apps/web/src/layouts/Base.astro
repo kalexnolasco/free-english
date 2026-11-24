@@ -1,0 +1,59 @@
+---
+import "@open-english/ui/tokens.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = "Learn English, free and open." } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#017a96" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>{title} · open-english</title>
+  </head>
+  <body>
+    <header class="bar">
+      <a href="/" class="brand">open-english</a>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      Lessons under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. Works offline.
+    </footer>
+    <script>
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+      }
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: var(--text-md);
+    line-height: var(--leading);
+  }
+  main, footer { max-width: var(--measure); margin: 0 auto; padding: var(--space-4); }
+  a { color: var(--accent); }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .bar { border-bottom: 1px solid var(--border); padding: var(--space-3) var(--space-4); }
+  .brand { font-weight: 700; text-decoration: none; }
+  footer { color: var(--text-muted); font-size: var(--text-sm); }
+  table { border-collapse: collapse; width: 100%; }
+  th, td { border: 1px solid var(--border); padding: var(--space-2); text-align: left; }
+  blockquote { margin: 0; padding: var(--space-2) var(--space-4); border-left: 3px solid var(--accent); background: var(--surface); }
+</style>
