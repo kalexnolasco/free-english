@@ -1,0 +1,14 @@
+name: open-english
+description: Cloud resources of open-english (skeleton; nothing is deployed yet)
+runtime:
+  name: python
+  options:
+    toolchain: uv
+config:
+  open-english:storageProvider:
+    type: string
+    default: none
+    description: "Object store for audio and video: none (default), s3 or r2. Pending decision."
+  open-english:mediaBucket:
+    type: string
+    default: open-english-media
