@@ -258,5 +258,165 @@
     "en": "cat",
     "es": "gato",
     "group": "Cosas"
+  },
+  "what-time": {
+    "en": "What time is it?",
+    "es": "¿Qué hora es?",
+    "group": "La hora"
+  },
+  "o-clock": {
+    "en": "o'clock",
+    "es": "en punto",
+    "group": "La hora"
+  },
+  "half-past": {
+    "en": "half past",
+    "es": "y media",
+    "group": "La hora"
+  },
+  "quarter-past": {
+    "en": "quarter past",
+    "es": "y cuarto",
+    "group": "La hora"
+  },
+  "quarter-to": {
+    "en": "quarter to",
+    "es": "menos cuarto",
+    "group": "La hora"
+  },
+  "morning": {
+    "en": "in the morning",
+    "es": "por la mañana",
+    "group": "La hora"
+  },
+  "afternoon": {
+    "en": "in the afternoon",
+    "es": "por la tarde",
+    "group": "La hora"
+  },
+  "night": {
+    "en": "at night",
+    "es": "por la noche",
+    "group": "La hora"
+  },
+  "wake-up": {
+    "en": "wake up",
+    "es": "despertarse",
+    "group": "Rutina"
+  },
+  "get-up": {
+    "en": "get up",
+    "es": "levantarse",
+    "group": "Rutina"
+  },
+  "breakfast": {
+    "en": "have breakfast",
+    "es": "desayunar",
+    "group": "Rutina"
+  },
+  "go-to-work": {
+    "en": "go to work",
+    "es": "ir a trabajar",
+    "group": "Rutina"
+  },
+  "lunch": {
+    "en": "have lunch",
+    "es": "comer (al mediodía)",
+    "group": "Rutina"
+  },
+  "go-home": {
+    "en": "go home",
+    "es": "ir a casa",
+    "group": "Rutina"
+  },
+  "dinner": {
+    "en": "have dinner",
+    "es": "cenar",
+    "group": "Rutina"
+  },
+  "go-to-bed": {
+    "en": "go to bed",
+    "es": "acostarse",
+    "group": "Rutina"
+  },
+  "every-day": {
+    "en": "every day",
+    "es": "todos los días",
+    "group": "Rutina"
+  },
+  "water": {
+    "en": "water",
+    "es": "agua",
+    "group": "Comida y bebida"
+  },
+  "bread": {
+    "en": "bread",
+    "es": "pan",
+    "group": "Comida y bebida"
+  },
+  "milk": {
+    "en": "milk",
+    "es": "leche",
+    "group": "Comida y bebida"
+  },
+  "apple": {
+    "en": "apple",
+    "es": "manzana",
+    "group": "Comida y bebida"
+  },
+  "chicken": {
+    "en": "chicken",
+    "es": "pollo",
+    "group": "Comida y bebida"
+  },
+  "rice": {
+    "en": "rice",
+    "es": "arroz",
+    "group": "Comida y bebida"
+  },
+  "like": {
+    "en": "I like",
+    "es": "me gusta",
+    "group": "Comida y bebida"
+  },
+  "dont-like": {
+    "en": "I don't like",
+    "es": "no me gusta",
+    "group": "Comida y bebida"
+  },
+  "do-you": {
+    "en": "Do you…?",
+    "es": "¿tú…? (pregunta)",
+    "group": "Preguntas"
+  },
+  "yes": {
+    "en": "Yes, I do.",
+    "es": "Sí.",
+    "group": "Preguntas"
+  },
+  "no": {
+    "en": "No, I don't.",
+    "es": "No.",
+    "group": "Preguntas"
+  },
+  "what": {
+    "en": "What…?",
+    "es": "¿qué…?",
+    "group": "Preguntas"
+  },
+  "where": {
+    "en": "Where…?",
+    "es": "¿dónde…?",
+    "group": "Preguntas"
+  },
+  "when": {
+    "en": "When…?",
+    "es": "¿cuándo…?",
+    "group": "Preguntas"
+  },
+  "do-they": {
+    "en": "Do they…?",
+    "es": "¿ellos…? (pregunta)",
+    "group": "Preguntas"
   }
 }
