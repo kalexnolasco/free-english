@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Stops a commit that adds a private key, a WireGuard key, a webhook signature, a known token or a .env file.
+# Enable once per clone: git config core.hooksPath .githooks
+# It reads only the added lines and never prints a value, only the file name.
+set -u
+patron='-----BEGIN [A-Z ]*PRIVATE KEY-----|^\+\s*PrivateKey\s*=|sig=[A-Za-z0-9_%-]{20,}|\b(glpat|ghp|gho|ghu|ghs|github_pat|xox[abpr])[-_][A-Za-z0-9_-]{16,}|\bsk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{35}\b|\bpul-[0-9a-f]{40}\b|aws_secret_access_key\s*=\s*\S{20,}'
+mal=$(git diff --cached --name-only -z --diff-filter=ACM | while IFS= read -r -d '' f; do
+  case "$f" in
+    .env.example) ;;
+    .env|*/.env|.env.*|*/.env.*) printf '%s\n' "$f"; continue ;;
+  esac
+  git diff --cached -U0 -- "$f" | grep -E '^\+' | grep -qE -- "$patron" && printf '%s\n' "$f"
+done)
+if [ -n "$mal" ]; then
+  echo "pre-commit: this looks like a secret in:" >&2
+  printf '  %s\n' $mal >&2
+  echo "Keep it outside the repo (an environment variable, a 0600 file under ~/.config, the password manager)." >&2
+  echo "If it is a false positive, write it so that it does not look like one." >&2
+  exit 1
+fi

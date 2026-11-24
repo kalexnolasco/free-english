@@ -1,0 +1,14 @@
+{
+  "name": "open-english",
+  "private": true,
+  "license": "MIT",
+  "packageManager": "pnpm@10.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @open-english/web dev",
+    "build": "pnpm --filter @open-english/web build",
+    "check": "pnpm --filter @open-english/web check"
+  }
+}

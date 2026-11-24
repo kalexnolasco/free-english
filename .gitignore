@@ -1,0 +1,62 @@
+# Secrets and credentials: they never enter the repo (see AGENTS.md)
+.env
+.env.*
+!.env.example
+**/api_key*
+**/*token*
+**/*secret*
+**/*credential*
+# ...except the design tokens, which are only CSS
+!packages/ui/tokens.css
+**/id_rsa*
+**/id_ed25519*
+**/id_ecdsa*
+**/*.ppk
+**/*.pem
+**/*.key
+**/*.p12
+**/*.pfx
+**/*.kdbx
+**/known_hosts*
+**/wireguard/
+*.wg.conf
+# Pulumi stack configs can hold encrypted secrets and per-person state
+infra/Pulumi.*.yaml
+.pulumi/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Node / Astro
+node_modules/
+.astro/
+apps/web/dist/
+.pnpm-store/
+*.log
+
+# Generated media (lives in the object store, not in git)
+media-out/
+*.mp3
+*.ogg
+*.wav
+*.mp4
+*.webm
+
+# Backups and editors
+*.bak
+*.bak-*
+*~
+.vscode/
+.idea/
+.DS_Store
+.claude/settings.local.json

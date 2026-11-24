@@ -1,0 +1,61 @@
+# Ruff: a strict rule set shared with my other projects, with this repo's
+# Python floor and first-party packages. One pinned ruff (pyproject's dev group) runs here, in pre-commit and in CI.
+# Official documentation: https://docs.astral.sh/ruff/
+
+line-length    = 250
+target-version = "py312"
+
+[lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (unused imports, undefined variables)
+    "I",   # isort (import sorting)
+    "N",   # pep8-naming
+    "B",   # flake8-bugbear (common pitfalls)
+    "UP",  # pyupgrade (modern idioms for the target version)
+    "PL",  # pylint
+    "C90", # mccabe (cyclomatic complexity)
+    "RUF", # ruff-specific rules
+]
+
+ignore = [
+    "N818",     # Allow custom exceptions without Error suffix
+    "BLE001",   # Allow broad `except Exception`
+    "SLF001",   # Allow access to private members
+    "PLW0603",  # Allow `global` usage
+    "PLR0913",  # Allow >5 function arguments
+    "PLR0912",  # Allow >12 branches
+    "PLR0915",  # Allow >50 statements per function
+    "PLR2004",  # Allow magic numbers
+    "PLW2901",  # Allow loop-variable redefinition
+    "PLR0911",  # Allow multiple return statements
+    "PLC0415",  # Allow non-top-level imports (lazy-import pattern)
+    "B904",     # Allow raise without `from` in except
+    "B008",     # Allow function calls in argument defaults (FastAPI Depends)
+    "B012",     # Allow return inside finally
+    "RUF012",   # Allow mutable class attributes (Pydantic Config)
+]
+
+[lint.isort]
+combine-as-imports      = true
+section-order           = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+known-first-party       = ["open_english_api", "open_english_srs", "open_english_media", "open_english_infra"]
+split-on-trailing-comma = true
+
+[format]
+quote-style               = "double"
+indent-style              = "space"
+skip-magic-trailing-comma = false
+line-ending               = "auto"
+
+[lint.mccabe]
+max-complexity = 15
+
+[lint.pylint]
+max-args           = 50
+max-public-methods = 50
+
+[lint.per-file-ignores]
+"__init__.py" = ["F401"]
+"**/tests/*"  = ["PLR2004", "S101"]

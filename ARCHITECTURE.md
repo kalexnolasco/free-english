@@ -1,0 +1,160 @@
+# Architecture
+
+How open-english fits together: the pieces of the monorepo, what each one owns and depends on, and how a lesson
+travels from a Markdown file to a learner's phone. For whoever needs the whole picture before touching one part.
+
+> **Owner:** maintainer · **Last reviewed:** 2026-11-24
+
+## Context and scope
+
+open-english is a free, open web app to learn English from A1 to B2. It is one monorepo: a static, offline-first web
+app (Astro, a PWA), a small API (FastAPI) for what must live on a server (progress, spaced repetition, voice), and
+the course itself as plain Markdown files that anyone can read, fix and reuse under CC BY-SA 4.0. The code is MIT for
+now (see [Pending decisions](#pending-decisions)).
+
+The app must work without a connection: lessons and exercises are static files the browser caches, and the API is
+only needed to sync progress and for voice features.
+
+## Parts
+
+```mermaid
+flowchart LR
+    L(["Learner<br/>phone or desktop"])
+    subgraph REPO["monorepo"]
+        WEB["apps/web<br/>Astro + PWA, offline<br/>lessons, exercises, review"]
+        API["apps/api<br/>FastAPI · Python 3.12 · uv<br/>progress, review, voice"]
+        CONTENT["content/<br/>lessons A1→B2<br/>Markdown + YAML · CC BY-SA"]
+        SRS["packages/srs<br/>FSRS-5 scheduler"]
+        UI["packages/ui<br/>CSS tokens, light and dark"]
+        MEDIA["tools/media<br/>text → audio (TTS)"]
+        INFRA["infra/<br/>Pulumi (Python)"]
+    end
+    DB[("PostgreSQL<br/>learners and progress")]
+    STORE[("Object store<br/>audio and video<br/>S3 or R2")]
+    AI["Voice and AI<br/>Whisper: pronunciation<br/>Claude: conversation"]
+    CI["GitHub Actions<br/>ruff, pytest, build"]
+
+    L -->|"uses"| WEB
+    WEB -->|"HTTPS / JSON"| API
+    CONTENT -->|"built into pages"| WEB
+    CONTENT -->|"read at runtime"| API
+    UI --> WEB
+    SRS --> API
+    API -->|"SQL"| DB
+    API -.->|"interfaces only, for now"| AI
+    CONTENT --> MEDIA
+    MEDIA -.->|"uploads clips"| STORE
+    STORE -->|"serves audio"| WEB
+    INFRA -.->|"provisions"| DB & STORE
+    CI -.->|"checks"| REPO
+
+    class API,WEB core;
+    class CONTENT,SRS,UI,MEDIA,INFRA part;
+    class DB,STORE store;
+    class L,AI,CI ext;
+    classDef default fill:#f6f8fa,stroke:#d0d7de,color:#1f2328;
+    classDef core  fill:#017a96,stroke:#017a96,color:#ffffff;
+    classDef part  fill:#f6f8fa,stroke:#d0d7de,color:#1f2328;
+    classDef store fill:#eaeef2,stroke:#59636e,color:#1f2328;
+    classDef ext   fill:#ffffff,stroke:#59636e,color:#59636e,stroke-dasharray:4 3;
+```
+
+Dashed arrows are planned: the code has the interface or the skeleton, not the live connection. The original
+sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
+
+| Part | Responsibility | Stack | Code |
+|---|---|---|---|
+| `apps/web` | The learner's app: lists the lessons, renders each one with its vocabulary and exercises, checks answers in the browser, works offline (service worker). Built as static files. | Astro 5, TypeScript, Zod (content collections) | `apps/web/` |
+| `apps/api` | The server side: `/health`, the lesson catalogue (`/lessons`, `/lessons/{id}`), the review scheduler (`/reviews/schedule`), and the voice/AI interfaces. Stateless today; progress goes to PostgreSQL next. | FastAPI, Pydantic 2, Python ≥ 3.12, uv, ruff | `apps/api/` |
+| PostgreSQL | Learners, their cards and review log. Local: `compose.yaml`. Not wired in the API yet. | PostgreSQL 17 | `compose.yaml` |
+| `content/` | The course: one Markdown file per lesson with YAML frontmatter (id, level, objectives, vocabulary, exercises, licence). The single source for web, API and media. | Markdown, YAML | `content/lessons/<level>/` |
+| `packages/srs` | Spaced repetition: a dependency-free FSRS-5 scheduler (rating → new stability, difficulty and due date). | Python | `packages/srs/` |
+| `packages/ui` | Design tokens as CSS custom properties, light and dark (system preference or `data-theme`). | CSS | `packages/ui/tokens.css` |
+| `tools/media` | Plans the audio clips of each lesson (terms and examples) with content-addressed keys and renders them through a `TTSProvider`. Ships only a dry-run provider. | Python | `tools/media/` |
+| Object store | Audio and video, served to the web app. S3 or Cloudflare R2 (pending). | — | `infra/` |
+| Voice and AI | Speech recognition (Whisper) to score pronunciation; Claude as a conversation partner. Today: `SpeechRecognizer` and `ConversationPartner` protocols with stubs that refuse. | — | `apps/api/src/open_english_api/voice.py` |
+| `infra/` | Pulumi program (Python) for the cloud resources. Skeleton: it reads the config and exports it; resources arrive with the hosting decision. Never Terraform. | Pulumi | `infra/` |
+| CI | ruff, pytest and the Astro build on every push and pull request. | GitHub Actions | `.github/workflows/ci.yml` |
+
+### Dependencies between parts
+
+- `apps/api` → `packages/srs` (workspace dependency) and reads `content/`.
+- `apps/web` → `packages/ui` (pnpm workspace) and reads `content/` at build time.
+- `tools/media` reads `content/`; it does not import the API.
+- `packages/srs` and `packages/ui` depend on nothing of ours.
+
+## The lesson format
+
+`content/lessons/<level>/<slug>.md`, for example [`content/lessons/a1/greetings.md`](content/lessons/a1/greetings.md):
+
+```yaml
+id: a1-greetings          # <level>-<slug>, unique
+title: Greetings
+level: A1                 # A1, A2, B1 or B2; must match the folder
+order: 1
+summary: …
+objectives: [ … ]
+vocabulary:
+  - { term: hello, translations: { es: "hola" }, example: "Hello, I'm Sam." }
+exercises:                # multiple_choice | fill_in | translate
+  - { id: greet-1, type: multiple_choice, prompt: …, options: [ … ], answer: … }
+license: CC-BY-SA-4.0
+authors: [ … ]
+```
+
+The body below the frontmatter is the lesson text in Markdown. The schema is defined twice and kept in step: Pydantic
+in `apps/api/src/open_english_api/content.py` (enforced by `tests/test_content.py` on every lesson) and Zod in
+`apps/web/src/content.config.ts` (enforced by `astro build`).
+
+## Flows
+
+### A learner studies a lesson
+
+```mermaid
+sequenceDiagram
+    participant B as Browser (PWA)
+    participant SW as Service worker
+    participant API as apps/api
+    B->>SW: GET /lessons/a1-greetings/
+    SW-->>B: cached page (or network, then cache)
+    B->>B: answer exercises, checked locally
+    B->>API: POST /reviews/schedule {card, rating}
+    API-->>B: next card state (stability, difficulty, due)
+    Note over B,API: offline: the review is queued and synced later (planned)
+```
+
+### Spaced repetition
+
+Each vocabulary item becomes a card. After every review the learner rates recall (Again, Hard, Good, Easy) and
+`packages/srs` computes the new stability *S*, difficulty *D* and the next due date: the interval is the time until
+the predicted recall falls to the desired retention (90 % by default, so the interval equals *S* in days). The
+scheduler is pure and immutable; the API stores the state (PostgreSQL, next step).
+
+### Audio
+
+`tools/media` reads a lesson, lists each distinct term and example, and gives each clip a key
+`audio/<lesson>/<slug>-<hash>.mp3`. The hash covers voice and text, so editing a sentence produces a new file and old
+caches stay valid. A real provider uploads the clips to the object store; the web app plays them from there.
+
+## Deployment
+
+Not deployed yet. The plan: the web build on a static host or CDN, the API in a container, a managed PostgreSQL and
+the object store, all declared in `infra/` with Pulumi and previewed (`pulumi preview`) before any `pulumi up`.
+
+## Quality
+
+- Python: one workspace (`uv`), one ruff (pinned in `pyproject.toml`, with a strict rule set), one
+  pytest suite from the root.
+- Front end: Astro's type check and build.
+- Secrets never enter the repo: `.gitignore` and `.githooks/pre-commit` (see `CONTRIBUTING.md`).
+
+## Pending decisions
+
+| Decision | Options | Today |
+|---|---|---|
+| Project name | "open-english" is provisional | provisional |
+| Code licence | MIT or AGPL-3.0 (AGPL keeps hosted forks open) | `LICENSE` is MIT, provisionally |
+| Content licence | CC BY-SA 4.0 | `content/LICENSE` |
+| TTS provider | a local engine (Piper, Coqui) or a hosted API | dry run only |
+| Object store | S3 or Cloudflare R2 | `storageProvider: none` |
+| Hosting | static host + container platform + managed PostgreSQL | none |

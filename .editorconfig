@@ -1,0 +1,21 @@
+root = true
+
+[*]
+charset                  = utf-8
+end_of_line              = lf
+indent_style             = space
+indent_size              = 4
+insert_final_newline     = true
+trim_trailing_whitespace = true
+
+[*.py]
+max_line_length          = 250
+
+# YAML, JSON, TOML and the front end: 2 spaces
+[*.{yml,yaml,json,toml,js,mjs,ts,astro,css,webmanifest}]
+indent_size              = 2
+
+# Markdown keeps trailing whitespace (two spaces = line break)
+[*.md]
+trim_trailing_whitespace = false
+indent_size              = 2

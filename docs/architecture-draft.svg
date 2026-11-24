@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="arch" width="1000" height="520" viewBox="0 0 1000 520" role="img" aria-label="Arquitectura: el alumno usa la app web; la app lee lecciones estáticas y habla con la API; la API guarda el progreso en PostgreSQL, sirve audio y vídeo del almacén de ficheros y usa reconocimiento de voz y Claude para corregir; una tubería convierte el contenido en audio; Pulumi despliega todo">
+      <style>.arch{display:block;width:100%;min-width:760px;height:auto;font-family:Inter,sans-serif}
+.arch .zone rect{fill:none;stroke:#d0d7de;stroke-dasharray:6 5}
+.arch .zone text{fill:#656d76;font-size:13px;font-weight:600}
+.arch .node rect{fill:#ffffff;stroke:#0295b7;stroke-width:1.5}
+.arch .node.user rect{fill:#e6f4f8}
+.arch .node.data rect{stroke:#1a7f37}
+.arch .node.ai rect{stroke:#9a6700}
+.arch .node.infra rect{stroke:#656d76}
+.arch .node text{fill:#1f2328;font-size:15px;font-weight:600;text-anchor:middle}
+.arch .node text.sub{fill:#59636e;font-size:12px;font-weight:400}
+.arch .edge path{fill:none;stroke:#656d76;stroke-width:1.4}
+.arch .edge path.dash{stroke-dasharray:5 4}
+.arch .ah{fill:#656d76}
+.arch .lbl{fill:#017a96;font-size:11.5px}
+.arch .foot{fill:#656d76;font-size:12.5px}</style><rect width='1000' height='520' fill='#fff'/><defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" class="ah"/></marker></defs>
+      <g class="zone"><rect x="10" y="10" width="980" height="500" rx="14"/><text x="26" y="34">Monorepo · GitHub personal</text></g>
+      <g class="node user"><rect x="30" y="60" width="160" height="70" rx="10"/><text x="110" y="90">Alumno</text><text class="sub" x="110" y="110">móvil o escritorio</text></g>
+      <g class="node"><rect x="250" y="50" width="220" height="90" rx="10"/><text x="360" y="78">apps/web</text><text class="sub" x="360" y="98">Astro + PWA sin conexión</text><text class="sub" x="360" y="116">lecciones, ejercicios, repaso</text></g>
+      <g class="node"><rect x="530" y="50" width="220" height="90" rx="10"/><text x="640" y="78">apps/api</text><text class="sub" x="640" y="98">FastAPI · Python · uv · ruff</text><text class="sub" x="640" y="116">progreso, repaso, voz</text></g>
+      <g class="node data"><rect x="800" y="50" width="170" height="90" rx="10"/><text x="885" y="85">PostgreSQL</text><text class="sub" x="885" y="105">alumnos y progreso</text></g>
+      <g class="node"><rect x="250" y="200" width="220" height="90" rx="10"/><text x="360" y="228">content/</text><text class="sub" x="360" y="248">lecciones A1→B2 en Markdown</text><text class="sub" x="360" y="266">y YAML · CC BY-SA</text></g>
+      <g class="node"><rect x="530" y="200" width="220" height="90" rx="10"/><text x="640" y="228">packages/</text><text class="sub" x="640" y="248">srs (repaso espaciado FSRS)</text><text class="sub" x="640" y="266">ui (tokens de diseño)</text></g>
+      <g class="node ai"><rect x="800" y="200" width="170" height="90" rx="10"/><text x="885" y="228">Voz e IA</text><text class="sub" x="885" y="248">Whisper: pronunciación</text><text class="sub" x="885" y="266">Claude: conversación</text></g>
+      <g class="node"><rect x="250" y="350" width="220" height="90" rx="10"/><text x="360" y="378">tools/media</text><text class="sub" x="360" y="398">texto → audio (TTS) y vídeo</text><text class="sub" x="360" y="416">+ grabaciones que pagues</text></g>
+      <g class="node data"><rect x="530" y="350" width="220" height="90" rx="10"/><text x="640" y="385">Almacén de ficheros</text><text class="sub" x="640" y="405">audio y vídeo (S3 o R2)</text></g>
+      <g class="node infra"><rect x="800" y="350" width="170" height="90" rx="10"/><text x="885" y="378">infra/</text><text class="sub" x="885" y="398">Pulumi (IaC)</text><text class="sub" x="885" y="416">CI de GitHub Actions</text></g>
+      <g class="edge">
+        <path d="M190 95H246" marker-end="url(#ah)"/>
+        <path d="M470 95H526" marker-end="url(#ah)"/>
+        <path d="M750 95H796" marker-end="url(#ah)"/>
+        <path d="M360 200V144" marker-end="url(#ah)"/>
+        <path d="M640 200V144" marker-end="url(#ah)"/>
+        <path d="M750 130L800 205" marker-end="url(#ah)"/>
+        <path d="M360 290V346" marker-end="url(#ah)"/>
+        <path d="M470 395H526" marker-end="url(#ah)"/>
+        <path d="M560 350V320H500V120H474" class="dash" marker-end="url(#ah)"/>
+      </g>
+      <text class="lbl" x="218" y="86">usa</text><text class="lbl" x="498" y="86">API</text><text class="lbl" x="773" y="86">SQL</text>
+      <text class="lbl" x="372" y="176">compila</text>
+      <text class="lbl" x="372" y="324">genera audio</text><text class="lbl" x="498" y="386">sube</text>
+      <text class="lbl" x="506" y="180">sirve</text>
+      <text class="foot" x="26" y="490">Contenido con licencia CC BY-SA y código con licencia libre: cualquiera puede usarlo, copiarlo y mejorarlo.</text>
+    </svg>

@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  python:
+    name: ruff and pytest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - name: Install the workspace (locked)
+        run: uv sync --locked
+      - name: ruff check
+        run: uv run ruff check --output-format=github
+      - name: ruff format
+        run: uv run ruff format --check
+      - name: pytest
+        run: uv run pytest
+
+  web:
+    name: Astro build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      # No pnpm-lock.yaml is committed yet: switch to --frozen-lockfile once it is.
+      - run: pnpm install --no-frozen-lockfile
+      - run: pnpm build

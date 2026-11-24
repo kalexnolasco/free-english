@@ -1,0 +1,34 @@
+# AGENTS.md · open-english
+
+> **Owner:** maintainer · **Last reviewed:** 2026-11-24
+
+Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.md); the workflow,
+[CONTRIBUTING.md](CONTRIBUTING.md). There is no `CLAUDE.md`: Claude Code reads this file.
+
+## Setup and tests
+
+- Python: `uv sync` at the root installs every workspace member (api, srs, media, infra) into one `.venv`, Python 3.12+.
+- Lint: `uv run ruff check` and `uv run ruff format --check`. Ruff is pinned in the root `pyproject.toml`; its rules
+  are in `.ruff.toml` (a strict rule set). Do not loosen a rule to make a change pass.
+- Tests: `uv run pytest` from the root runs every suite (`pytest.ini` lists them). Tests touch no network, database or
+  paid service; anything that would is marked `integration`.
+- Front end: `pnpm install`, `pnpm build` (pnpm workspace: `apps/web`, `packages/ui`).
+- Hooks, once per clone: `git config core.hooksPath .githooks`.
+
+## Conventions
+
+- One lesson = one Markdown file in `content/lessons/<level>/`; its `id` starts with the level (`a1-…`). The lesson
+  schema lives twice, Pydantic (`apps/api/.../content.py`) and Zod (`apps/web/src/content.config.ts`): change both.
+- Content is CC BY-SA 4.0: never paste text, audio or images you do not have the right to relicense that way.
+- Typed Python everywhere; dataclasses or Pydantic models, no bare dicts across module boundaries.
+- All times are UTC and timezone-aware (`packages/srs` refuses naive datetimes).
+- English for code, comments, docs and commits. One README, in English.
+
+## Never without asking
+
+- No secrets in files, argv or output: they live in environment variables or `0600` files outside the repo.
+  `.githooks/pre-commit` blocks keys and known token shapes; never `--no-verify`.
+- No paid API calls (TTS, speech, LLM) from code, tests or CI: providers sit behind interfaces with free stubs.
+- No `pulumi up`, no deploy, no push, no new remote without the maintainer's explicit order.
+- Commits: `:emoji: [TYPE] Subject in English`, short English body, only your paths
+  (`git commit -m "…" -- <paths>`), no AI co-author trailer.

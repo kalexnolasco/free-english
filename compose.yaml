@@ -1,0 +1,14 @@
+# Local development database only. The password comes from .env (see .env.example), never from this file.
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: open_english
+      POSTGRES_DB: open_english
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set it in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+volumes:
+  pgdata:
