@@ -44,6 +44,7 @@ class VocabularyItem(Strict):
     example: Text | None = None
     example_translations: dict[LanguageCode, Text] = Field(default_factory=dict)
     breakdown: list[ExamplePart] = Field(default_factory=list)
+    image: Slug | None = None  # a drawing in content/pictograms/<image>.svg
 
     @model_validator(mode="after")
     def _breakdown_rebuilds_the_example(self) -> VocabularyItem:
@@ -135,6 +136,10 @@ def split_frontmatter(text: str) -> tuple[dict, str]:
 def load_lesson(path: Path) -> Lesson:
     meta, body = split_frontmatter(path.read_text(encoding="utf-8"))
     lesson = Lesson.model_validate({**meta, "body": body})
+    pictograms = path.parents[2] / "pictograms"
+    for item in lesson.vocabulary:
+        if item.image and not (pictograms / f"{item.image}.svg").is_file():
+            raise LessonFormatError(f"{path}: {item.term!r} uses a pictogram that does not exist: {item.image}")
     if path.parent.name != lesson.level.lower():
         raise LessonFormatError(f"{path}: a {lesson.level} lesson must live in lessons/{lesson.level.lower()}/")
     return lesson

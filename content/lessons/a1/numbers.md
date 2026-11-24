@@ -10,6 +10,7 @@ objectives:
   - "Pedir una cantidad de algo."
 vocabulary:
   - term: "one"
+    image: number-1
     translations: { es: "uno" }
     example: "I have one brother."
     example_translations: { es: "Tengo un hermano." }
@@ -19,6 +20,7 @@ vocabulary:
       - { en: "one", es: "un" }
       - { en: "brother.", es: "hermano" }
   - term: "two"
+    image: number-2
     translations: { es: "dos" }
     example: "Two coffees, please."
     example_translations: { es: "Dos cafés, por favor." }
@@ -27,6 +29,7 @@ vocabulary:
       - { en: "coffees,", es: "cafés" }
       - { en: "please.", es: "por favor" }
   - term: "three"
+    image: number-3
     translations: { es: "tres" }
     example: "I have three cats."
     example_translations: { es: "Tengo tres gatos." }
@@ -36,6 +39,7 @@ vocabulary:
       - { en: "three", es: "tres" }
       - { en: "cats.", es: "gatos" }
   - term: "five"
+    image: number-5
     translations: { es: "cinco" }
     example: "It's five o'clock."
     example_translations: { es: "Son las cinco." }
@@ -44,6 +48,7 @@ vocabulary:
       - { en: "five", es: "cinco" }
       - { en: "o'clock.", es: "en punto" }
   - term: "ten"
+    image: number-10
     translations: { es: "diez" }
     example: "Ten euros, please."
     example_translations: { es: "Diez euros, por favor." }
@@ -52,6 +57,7 @@ vocabulary:
       - { en: "euros,", es: "euros" }
       - { en: "please.", es: "por favor" }
   - term: "eleven"
+    image: number-11
     translations: { es: "once" }
     example: "My son is eleven."
     example_translations: { es: "Mi hijo tiene once años." }
@@ -61,6 +67,7 @@ vocabulary:
       - { en: "is", es: "es" }
       - { en: "eleven.", es: "once" }
   - term: "twelve"
+    image: number-12
     translations: { es: "doce" }
     example: "Twelve eggs, please."
     example_translations: { es: "Doce huevos, por favor." }
@@ -69,6 +76,7 @@ vocabulary:
       - { en: "eggs,", es: "huevos" }
       - { en: "please.", es: "por favor" }
   - term: "thirteen"
+    image: number-13
     translations: { es: "trece" }
     example: "Room thirteen, please."
     example_translations: { es: "La habitación trece, por favor." }
@@ -77,6 +85,7 @@ vocabulary:
       - { en: "thirteen,", es: "trece" }
       - { en: "please.", es: "por favor" }
   - term: "twenty"
+    image: number-20
     translations: { es: "veinte" }
     example: "I'm twenty years old."
     example_translations: { es: "Tengo veinte años." }
@@ -86,6 +95,7 @@ vocabulary:
       - { en: "years", es: "años" }
       - { en: "old.", es: "de edad" }
   - term: "How old are you?"
+    image: how-old-are-you
     translations: { es: "¿Cuántos años tienes?" }
     example: "How old are you? I'm nineteen."
     example_translations: { es: "¿Cuántos años tienes? Tengo diecinueve." }

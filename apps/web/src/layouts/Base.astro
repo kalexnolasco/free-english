@@ -42,6 +42,7 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
       </a>
       <nav class="topnav" aria-label="Principal">
         <a href="#temario" class="only-narrow">Temario</a>
+        <a href="/pictograms/">Dibujos</a>
         <button type="button" class="pill" id="theme" aria-label="Cambiar entre tema claro y oscuro">Tema</button>
       </nav>
     </header>
@@ -137,6 +138,19 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
   .pill.primary:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
   .pill:disabled { opacity: 0.45; cursor: not-allowed; background: transparent; color: var(--ink); }
 
+  /* Pictograms (content/pictograms): the classes the generated SVGs use. */
+  .picto { display: block; color: var(--ink); }
+  .picto svg { display: block; width: 100%; height: auto; }
+  .pg-a { fill: var(--accent); }
+  .pg-s { fill: var(--signal); }
+  .pg-p { fill: var(--surface); }
+  .pg-k { fill: currentColor; stroke: none; }
+  .pg-lo { opacity: 0.42; }
+  .pg-n { fill: none; }
+  .pg-t, .pg-ta { stroke: none; font-weight: 700; font-family: var(--font-sans); text-anchor: middle; }
+  .pg-t { fill: currentColor; }
+  .pg-ta { fill: var(--accent); }
+
   .skip { position: absolute; left: -999rem; }
   .skip:focus { left: var(--space-4); top: var(--space-4); z-index: 10; background: var(--surface); padding: var(--space-2) var(--space-4); }
 
@@ -152,8 +166,8 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
     background: var(--bg);
     border-bottom: 1px solid var(--ink);
   }
-  .brand { display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.125rem; min-height: 2.75rem; }
-  .topnav { display: flex; align-items: center; gap: var(--space-4); }
+  .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.125rem; min-height: 2.75rem; }
+  .topnav { display: flex; align-items: center; gap: var(--space-3); }
   .topnav a { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); }
   .topnav .pill { min-height: 2.25rem; }
 

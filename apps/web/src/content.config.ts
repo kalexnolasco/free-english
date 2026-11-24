@@ -43,6 +43,7 @@ const lessons = defineCollection({
           example: text.optional(),
           example_translations: z.record(z.string().regex(/^[a-z]{2}$/), text).default({}),
           breakdown: z.array(z.object({ en: text, es: text })).default([]),
+          image: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).optional(),
         }),
       )
       .default([]),

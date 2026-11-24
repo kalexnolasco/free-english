@@ -10,6 +10,7 @@ objectives:
   - "Usar my, your, his, her, our y their."
 vocabulary:
   - term: "mother"
+    image: mother
     translations: { es: "madre" }
     example: "My mother is a nurse."
     example_translations: { es: "Mi madre es enfermera." }
@@ -20,6 +21,7 @@ vocabulary:
       - { en: "a", es: "una" }
       - { en: "nurse.", es: "enfermera" }
   - term: "father"
+    image: father
     translations: { es: "padre" }
     example: "My father is at home."
     example_translations: { es: "Mi padre está en casa." }
@@ -30,6 +32,7 @@ vocabulary:
       - { en: "at", es: "en" }
       - { en: "home.", es: "casa" }
   - term: "brother"
+    image: brother
     translations: { es: "hermano" }
     example: "I have two brothers."
     example_translations: { es: "Tengo dos hermanos." }
@@ -39,6 +42,7 @@ vocabulary:
       - { en: "two", es: "dos" }
       - { en: "brothers.", es: "hermanos" }
   - term: "sister"
+    image: sister
     translations: { es: "hermana" }
     example: "This is my sister, Eva."
     example_translations: { es: "Esta es mi hermana, Eva." }
@@ -49,6 +53,7 @@ vocabulary:
       - { en: "sister,", es: "hermana" }
       - { en: "Eva.", es: "Eva" }
   - term: "son"
+    image: son
     translations: { es: "hijo" }
     example: "My son is ten."
     example_translations: { es: "Mi hijo tiene diez años." }
@@ -58,6 +63,7 @@ vocabulary:
       - { en: "is", es: "es" }
       - { en: "ten.", es: "diez" }
   - term: "daughter"
+    image: daughter
     translations: { es: "hija" }
     example: "Our daughter is three."
     example_translations: { es: "Nuestra hija tiene tres años." }
@@ -67,6 +73,7 @@ vocabulary:
       - { en: "is", es: "es" }
       - { en: "three.", es: "tres" }
   - term: "husband"
+    image: husband
     translations: { es: "marido" }
     example: "Her husband is from Italy."
     example_translations: { es: "Su marido (el de ella) es de Italia." }
@@ -77,6 +84,7 @@ vocabulary:
       - { en: "from", es: "de" }
       - { en: "Italy.", es: "Italia" }
   - term: "wife"
+    image: wife
     translations: { es: "mujer, esposa" }
     example: "His wife is a doctor."
     example_translations: { es: "Su mujer (la de él) es médica." }
@@ -87,6 +95,7 @@ vocabulary:
       - { en: "a", es: "una" }
       - { en: "doctor.", es: "médica" }
   - term: "parents"
+    image: parents
     translations: { es: "padres (padre y madre)" }
     example: "My parents are in Madrid."
     example_translations: { es: "Mis padres están en Madrid." }

@@ -1,0 +1,262 @@
+{
+  "hello": {
+    "en": "hello",
+    "es": "hola",
+    "group": "Saludos"
+  },
+  "hi": {
+    "en": "hi",
+    "es": "hola (informal)",
+    "group": "Saludos"
+  },
+  "good-morning": {
+    "en": "good morning",
+    "es": "buenos días",
+    "group": "Saludos"
+  },
+  "goodbye": {
+    "en": "goodbye",
+    "es": "adiós",
+    "group": "Saludos"
+  },
+  "nice-to-meet-you": {
+    "en": "Nice to meet you.",
+    "es": "Encantado de conocerte.",
+    "group": "Saludos"
+  },
+  "how-are-you": {
+    "en": "How are you?",
+    "es": "¿Cómo estás?",
+    "group": "Saludos"
+  },
+  "number-0": {
+    "en": "zero",
+    "es": "cero",
+    "group": "Números"
+  },
+  "number-1": {
+    "en": "one",
+    "es": "uno",
+    "group": "Números"
+  },
+  "number-2": {
+    "en": "two",
+    "es": "dos",
+    "group": "Números"
+  },
+  "number-3": {
+    "en": "three",
+    "es": "tres",
+    "group": "Números"
+  },
+  "number-4": {
+    "en": "four",
+    "es": "cuatro",
+    "group": "Números"
+  },
+  "number-5": {
+    "en": "five",
+    "es": "cinco",
+    "group": "Números"
+  },
+  "number-6": {
+    "en": "six",
+    "es": "seis",
+    "group": "Números"
+  },
+  "number-7": {
+    "en": "seven",
+    "es": "siete",
+    "group": "Números"
+  },
+  "number-8": {
+    "en": "eight",
+    "es": "ocho",
+    "group": "Números"
+  },
+  "number-9": {
+    "en": "nine",
+    "es": "nueve",
+    "group": "Números"
+  },
+  "number-10": {
+    "en": "ten",
+    "es": "diez",
+    "group": "Números"
+  },
+  "number-11": {
+    "en": "eleven",
+    "es": "once",
+    "group": "Números"
+  },
+  "number-12": {
+    "en": "twelve",
+    "es": "doce",
+    "group": "Números"
+  },
+  "number-13": {
+    "en": "thirteen",
+    "es": "trece",
+    "group": "Números"
+  },
+  "number-14": {
+    "en": "fourteen",
+    "es": "catorce",
+    "group": "Números"
+  },
+  "number-15": {
+    "en": "fifteen",
+    "es": "quince",
+    "group": "Números"
+  },
+  "number-16": {
+    "en": "sixteen",
+    "es": "dieciséis",
+    "group": "Números"
+  },
+  "number-17": {
+    "en": "seventeen",
+    "es": "diecisiete",
+    "group": "Números"
+  },
+  "number-18": {
+    "en": "eighteen",
+    "es": "dieciocho",
+    "group": "Números"
+  },
+  "number-19": {
+    "en": "nineteen",
+    "es": "diecinueve",
+    "group": "Números"
+  },
+  "number-20": {
+    "en": "twenty",
+    "es": "veinte",
+    "group": "Números"
+  },
+  "how-old-are-you": {
+    "en": "How old are you?",
+    "es": "¿Cuántos años tienes?",
+    "group": "Números"
+  },
+  "i": {
+    "en": "I am",
+    "es": "yo soy / yo estoy",
+    "group": "Personas"
+  },
+  "you": {
+    "en": "you are",
+    "es": "tú eres / tú estás",
+    "group": "Personas"
+  },
+  "he": {
+    "en": "he is",
+    "es": "él es / él está",
+    "group": "Personas"
+  },
+  "she": {
+    "en": "she is",
+    "es": "ella es / ella está",
+    "group": "Personas"
+  },
+  "it": {
+    "en": "it is",
+    "es": "es / está (una cosa)",
+    "group": "Personas"
+  },
+  "we": {
+    "en": "we are",
+    "es": "nosotros somos / estamos",
+    "group": "Personas"
+  },
+  "they": {
+    "en": "they are",
+    "es": "ellos son / están",
+    "group": "Personas"
+  },
+  "not": {
+    "en": "I'm not",
+    "es": "no soy / no estoy",
+    "group": "Personas"
+  },
+  "are-you": {
+    "en": "Are you…?",
+    "es": "¿eres…? / ¿estás…?",
+    "group": "Personas"
+  },
+  "mother": {
+    "en": "mother",
+    "es": "madre",
+    "group": "Familia"
+  },
+  "father": {
+    "en": "father",
+    "es": "padre",
+    "group": "Familia"
+  },
+  "brother": {
+    "en": "brother",
+    "es": "hermano",
+    "group": "Familia"
+  },
+  "sister": {
+    "en": "sister",
+    "es": "hermana",
+    "group": "Familia"
+  },
+  "son": {
+    "en": "son",
+    "es": "hijo",
+    "group": "Familia"
+  },
+  "daughter": {
+    "en": "daughter",
+    "es": "hija",
+    "group": "Familia"
+  },
+  "husband": {
+    "en": "husband",
+    "es": "marido",
+    "group": "Familia"
+  },
+  "wife": {
+    "en": "wife",
+    "es": "mujer, esposa",
+    "group": "Familia"
+  },
+  "parents": {
+    "en": "parents",
+    "es": "padres (padre y madre)",
+    "group": "Familia"
+  },
+  "family": {
+    "en": "family",
+    "es": "familia",
+    "group": "Familia"
+  },
+  "house": {
+    "en": "house",
+    "es": "casa",
+    "group": "Cosas"
+  },
+  "clock": {
+    "en": "clock",
+    "es": "reloj",
+    "group": "Cosas"
+  },
+  "coffee": {
+    "en": "coffee",
+    "es": "café",
+    "group": "Cosas"
+  },
+  "egg": {
+    "en": "egg",
+    "es": "huevo",
+    "group": "Cosas"
+  },
+  "cat": {
+    "en": "cat",
+    "es": "gato",
+    "group": "Cosas"
+  }
+}

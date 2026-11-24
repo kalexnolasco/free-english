@@ -10,6 +10,7 @@ objectives:
   - Preguntar y responder «How are you?».
 vocabulary:
   - term: hello
+    image: hello
     translations: { es: "hola" }
     example: Hello, I'm Sam.
     example_translations: { es: "Hola, soy Sam." }
@@ -18,6 +19,7 @@ vocabulary:
       - { en: "I'm", es: "yo soy" }
       - { en: "Sam.", es: "Sam" }
   - term: hi
+    image: hi
     translations: { es: "hola (informal)" }
     example: Hi, Ana!
     example_translations: { es: "¡Hola, Ana!" }
@@ -25,6 +27,7 @@ vocabulary:
       - { en: "Hi,", es: "hola" }
       - { en: "Ana!", es: "Ana" }
   - term: good morning
+    image: good-morning
     translations: { es: "buenos días" }
     example: Good morning, everyone.
     example_translations: { es: "Buenos días a todos." }
@@ -33,6 +36,7 @@ vocabulary:
       - { en: "morning,", es: "mañana" }
       - { en: "everyone.", es: "todos" }
   - term: goodbye
+    image: goodbye
     translations: { es: "adiós" }
     example: Goodbye, see you tomorrow.
     example_translations: { es: "Adiós, hasta mañana." }
@@ -42,6 +46,7 @@ vocabulary:
       - { en: "you", es: "te" }
       - { en: "tomorrow.", es: "mañana" }
   - term: Nice to meet you.
+    image: nice-to-meet-you
     translations: { es: "Encantado de conocerte." }
     example: "I'm Leo. Nice to meet you."
     example_translations: { es: "Soy Leo. Encantado de conocerte." }
@@ -52,6 +57,7 @@ vocabulary:
       - { en: "to meet", es: "conocer" }
       - { en: "you.", es: "te" }
   - term: How are you?
+    image: how-are-you
     translations: { es: "¿Cómo estás?" }
     example: "Hi, Ana. How are you?"
     example_translations: { es: "Hola, Ana. ¿Cómo estás?" }

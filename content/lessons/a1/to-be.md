@@ -10,6 +10,7 @@ objectives:
   - "Hacer preguntas y responder con yes y no."
 vocabulary:
   - term: "I am"
+    image: i
     translations: { es: "yo soy / yo estoy" }
     example: "I am a teacher."
     example_translations: { es: "Soy profesor." }
@@ -19,6 +20,7 @@ vocabulary:
       - { en: "a", es: "un" }
       - { en: "teacher.", es: "profesor" }
   - term: "you are"
+    image: you
     translations: { es: "tú eres / tú estás" }
     example: "You are my friend."
     example_translations: { es: "Eres mi amigo." }
@@ -28,6 +30,7 @@ vocabulary:
       - { en: "my", es: "mi" }
       - { en: "friend.", es: "amigo" }
   - term: "he is"
+    image: he
     translations: { es: "él es / él está" }
     example: "He is from Peru."
     example_translations: { es: "Él es de Perú." }
@@ -37,6 +40,7 @@ vocabulary:
       - { en: "from", es: "de" }
       - { en: "Peru.", es: "Perú" }
   - term: "she is"
+    image: she
     translations: { es: "ella es / ella está" }
     example: "She is at work."
     example_translations: { es: "Ella está en el trabajo." }
@@ -46,6 +50,7 @@ vocabulary:
       - { en: "at", es: "en" }
       - { en: "work.", es: "el trabajo" }
   - term: "it is"
+    image: it
     translations: { es: "es / está (cosas)" }
     example: "It is cold today."
     example_translations: { es: "Hoy hace frío." }
@@ -55,6 +60,7 @@ vocabulary:
       - { en: "cold", es: "frío" }
       - { en: "today.", es: "hoy" }
   - term: "we are"
+    image: we
     translations: { es: "nosotros somos / estamos" }
     example: "We are tired."
     example_translations: { es: "Estamos cansados." }
@@ -63,6 +69,7 @@ vocabulary:
       - { en: "are", es: "estamos" }
       - { en: "tired.", es: "cansados" }
   - term: "they are"
+    image: they
     translations: { es: "ellos son / están" }
     example: "They are at home."
     example_translations: { es: "Están en casa." }
@@ -72,6 +79,7 @@ vocabulary:
       - { en: "at", es: "en" }
       - { en: "home.", es: "casa" }
   - term: "I'm not"
+    image: not
     translations: { es: "no soy / no estoy" }
     example: "I'm not tired."
     example_translations: { es: "No estoy cansado." }
@@ -80,6 +88,7 @@ vocabulary:
       - { en: "not", es: "no" }
       - { en: "tired.", es: "cansado" }
   - term: "Are you…?"
+    image: are-you
     translations: { es: "¿eres…? / ¿estás…?" }
     example: "Are you from Spain? Yes, I am."
     example_translations: { es: "¿Eres de España? Sí." }

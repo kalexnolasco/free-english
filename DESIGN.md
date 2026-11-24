@@ -15,3 +15,6 @@ A lesson is a figure (`Fig. 01`); its phrases are parts you play, slow down and 
 - **Motion**: only the exploded view and state changes move, with `--ease-out`; reduced motion is respected.
 - **Honesty**: the syllabus (`content/curriculum.json`) shows planned lessons as "sin escribir"; nothing claims
   content that does not exist.
+- **Pictograms**: every word has a drawing (`image` in the lesson frontmatter, files in `content/pictograms`).
+  One system: 120x120 sheet, 3px ink line, cobalt for what the word names, grey for what only accompanies it,
+  amber for light, sound or a question. The web lists them all at `/pictograms/`.
