@@ -52,7 +52,7 @@ record it here if it must be a video.
 - English clips: reuse what is already rendered (`content/audio.json` keys, files under
   `apps/web/public/audio/`); copy the MP3 into `videos/<name>/assets/audio/`.
 - New narration: `uv run free-english-tts --provider openrouter --model eleven --estimate …` first, show
-  the price to Alex, then `--yes`. Voices: `sarah` (us), `alice` (uk). The key stays in
+  the price to Alex, then `--yes`. Voices: `sarah` (us), `alice` (uk) for English; `george` for the Spanish narrator. The key stays in
   `~/.config/openrouter/key` and is never printed.
 - AI-generated video clips: only through OpenRouter `/api/v1/videos`, one video at a time, with the price and
   Alex's OK before the call.
@@ -71,6 +71,12 @@ videos/<level>-<name>` writes the whole project from the lesson (cover, one scen
 its pictogram and recorded US audio, the body's first table, intro and outro) and copies the MP3s from
 `apps/web/public/audio` (record them first with `free-english-tts`). Then run the loop from step 3. Change
 the look in the generator or the template, never in one generated video.
+
+Spanish narration: write `narracion.txt` in the video folder (one line per scene: intro, cover, each word,
+table, outro; explain in Spanish and leave the English to the recorded clips). `--narrate` shows the price,
+`--narrate --yes` records the missing lines with George (ElevenLabs Multilingual v2, Alex's choice on
+2026-11-25: OpenRouter has no native Spanish voice). The narrator speaks first; the English word appears and
+sounds when he finishes.
 
 ## The loop
 

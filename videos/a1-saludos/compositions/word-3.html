@@ -35,7 +35,7 @@
   </style>
   <div id="root" data-composition-id="word-3" data-width="1920" data-height="1080">
     <div class="label">Lección 01 · Greetings · 3/6</div>
-    <div class="top">
+    <div class="top" data-hold>
       <div><div class="term" style="font-size: 160px">good morning</div>
         <div class="es">buenos días</div></div>
       <svg class="picto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img"><title>good morning</title><style>.pg-a{fill:var(--accent,#0b7a3e)}.pg-s{fill:var(--pg-yellow,#f7c948)}.pg-r{fill:var(--pg-coral,#ef6a4c)}.pg-b{fill:var(--pg-blue,#3a78f2)}.pg-v{fill:var(--pg-violet,#8a63d2)}.pg-o{fill:var(--pg-orange,#f28c28)}.pg-p{fill:var(--surface,#fff)}.pg-k{fill:currentColor;stroke:none}.pg-lo{opacity:.42}.pg-n{fill:none}.pg-t{fill:currentColor;stroke:none;font-weight:700;font-family:inherit;text-anchor:middle}.pg-ta{fill:var(--accent,#0b7a3e);stroke:none;font-weight:700;font-family:inherit;text-anchor:middle}</style><path class="pg-s" d="M32 84a28 28 0 0 1 56 0Z"/><path class="pg-n" d="M60 44V32"/><path class="pg-n" d="M36 56l-8 -9"/><path class="pg-n" d="M84 56l8 -9"/><path class="pg-n" d="M24 76l-11 -3"/><path class="pg-n" d="M96 76l11 -3"/><path class="pg-n" d="M8 84H112M24 96H96M40 106H80"/></svg>
@@ -50,13 +50,13 @@
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo(".term", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo(".term", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 5.31);
     tl.fromTo(".picto", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
-    tl.fromTo(".es", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.60);
-    tl.fromTo(".part span", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.2 }, 2.10);
-    tl.fromTo(".part small", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.15 }, 2.90);
-    tl.fromTo(".caption", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.90);
-    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 5.20);
+    tl.fromTo(".es", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.60);
+    tl.fromTo(".part span", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.2 }, 7.36);
+    tl.fromTo(".part small", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.15 }, 8.16);
+    tl.fromTo(".caption", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 8.16);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 10.46);
     window.__timelines["word-3"] = tl;
   </script>
 </template>

@@ -1,11 +1,17 @@
 """Build a lesson video project from a lesson file, following the video standard.
 
     uv run python videos/lesson_video.py content/lessons/a1/greetings.md videos/a1-saludos
+    uv run python videos/lesson_video.py content/lessons/a1/greetings.md videos/a1-saludos --narrate [--yes]
 
 Copies the template (fonts, intro, outro), writes one scene per vocabulary item with its pictogram, the
 recorded US audio of the term and the example, and the sentence breaking into coloured parts with the
 Spanish gloss; adds a cover scene and, when the lesson body has one, a table scene. Spanish goes on screen
-as captions; no paid call is made. Re-running overwrites the generated files, never guion.md.
+as captions. Re-running overwrites the generated files, never guion.md or narracion.txt.
+
+Spanish narration (optional): narracion.txt in the video folder holds one line per scene, in order (intro,
+cover, each word, table, outro). `--narrate` prints what recording the missing lines would cost; with `--yes`
+it records them through OpenRouter (ElevenLabs, voice NARRATOR) into assets/narracion/NN.mp3. Every recorded
+line plays at the start of its scene, and the English audio of a word waits until it ends.
 """
 
 from __future__ import annotations
@@ -28,6 +34,8 @@ ACCENT = "us"
 PART_STAGGER = 0.2
 GLOSS_STAGGER = 0.15
 HOLD = 1.8
+NARRATOR = "elevenlabs/eleven-multilingual-v2:george"
+NARRATOR_MODEL = "eleven"
 
 FONTS = """    @font-face {
       font-family: "Bricolage Grotesque";
@@ -107,7 +115,7 @@ def fade_out(at: float) -> str:
     return f'    tl.fromTo("#root", {{ opacity: 1 }}, {{ opacity: 0, duration: 0.3 }}, {at:.2f});'
 
 
-def cover_scene(meta: dict, number: int) -> tuple[str, Scene]:
+def cover_scene(meta: dict, number: int, lead: float = 0.0) -> tuple[str, Scene]:
     items = "\n".join(f"      <li>{esc(o)}</li>" for o in meta.get("objectives", []))
     css = """    .title { font-size: 180px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin: 24px 0; }
     .summary { font-size: 48px; font-weight: 600; max-width: 1400px; }
@@ -124,7 +132,7 @@ def cover_scene(meta: dict, number: int) -> tuple[str, Scene]:
     js = """    tl.fromTo(".title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
     tl.fromTo(".summary", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.5);
     tl.fromTo("li", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.3 }, 1.0);"""
-    duration = 5.5
+    duration = max(5.5, lead + 1.2)
     return composition("cover", css, body, js + "\n" + fade_out(duration - 0.35)), Scene("cover", duration)
 
 
@@ -136,20 +144,21 @@ def word_scene(
     picto: str,
     term_audio: tuple[str, float] | None,
     example_audio: tuple[str, float] | None,
+    lead: float = 0.0,
 ) -> tuple[str, Scene]:
     cid = f"word-{index + 1}"
     term = item["term"]
     size = 220 if len(term) <= 8 else 160 if len(term) <= 14 else 120
     parts = item["breakdown"]
     spans = "\n".join(f'      <div class="part c{i % 5}"><span>{esc(p["en"])}</span><small>{esc(p["es"])}</small></div>' for i, p in enumerate(parts))
-    t_term = 0.4
+    t_term = 0.4 + lead
     dt = term_audio[1] if term_audio else 1.0
     ps = t_term + dt + 0.5
     da = example_audio[1] if example_audio else 1.5
     gs = ps + len(parts) * PART_STAGGER + 0.2
     end = max(ps + da, gs + len(parts) * GLOSS_STAGGER + 0.4) + HOLD
     body = f"""    <div class="label">{esc(label)} · {index + 1}/{total}</div>
-    <div class="top">
+    <div class="top" data-hold>
       <div><div class="term" style="font-size: {size}px">{esc(term)}</div>
         <div class="es">{esc(item["translations"]["es"])}</div></div>
       {picto}
@@ -158,9 +167,9 @@ def word_scene(
 {spans}
     </div>
     <div class="caption"><span>{esc(item["example_translations"]["es"])}</span></div>"""
-    js = f"""    tl.fromTo(".term", {{ opacity: 0, x: -40 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }}, 0.05);
+    js = f"""    tl.fromTo(".term", {{ opacity: 0, x: -40 }}, {{ opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }}, {max(t_term - 0.35, 0.05):.2f});
     tl.fromTo(".picto", {{ opacity: 0, scale: 0.8 }}, {{ opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }}, 0.2);
-    tl.fromTo(".es", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {t_term + dt:.2f});
+    tl.fromTo(".es", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {0.6 if lead else t_term + dt:.2f});
     tl.fromTo(".part span", {{ opacity: 0, y: 30 }}, {{ opacity: 1, y: 0, duration: 0.35, stagger: {PART_STAGGER} }}, {ps:.2f});
     tl.fromTo(".part small", {{ opacity: 0, y: -10 }}, {{ opacity: 1, y: 0, duration: 0.3, stagger: {GLOSS_STAGGER} }}, {gs:.2f});
     tl.fromTo(".caption", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.3 }}, {gs:.2f});
@@ -173,7 +182,7 @@ def word_scene(
     return composition(cid, WORD_CSS, body, js), Scene(cid, round(end, 2), tuple(audio))
 
 
-def table_scene(body_md: str) -> tuple[str, Scene] | None:
+def table_scene(body_md: str, lead: float = 0.0) -> tuple[str, Scene] | None:
     rows = [r for r in body_md.splitlines() if r.startswith("|")]
     if len(rows) < 3:
         return None
@@ -196,11 +205,38 @@ def table_scene(body_md: str) -> tuple[str, Scene] | None:
     <div class="note" data-hold>{note}</div>"""
     js = """    tl.fromTo(".row", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.5 }, 0.2);
     tl.fromTo(".note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.0);"""
-    duration = 7.0
+    duration = max(7.0, lead + 1.2)
     return composition("table", css, body, js + "\n" + fade_out(duration - 0.35)), Scene("table", duration)
 
 
-def main(lesson_file: str, out_dir: str) -> None:
+def narration(out: Path, *, record: bool, pay: bool) -> list[tuple[str, float] | None]:
+    """One (asset path, length) per narracion.txt line, None where it is not recorded yet."""
+    script = out / "narracion.txt"
+    if not script.exists():
+        return []
+    lines = [line.strip() for line in script.read_text(encoding="utf-8").splitlines() if line.strip()]
+    folder = out / "assets" / "narracion"
+    folder.mkdir(parents=True, exist_ok=True)
+    missing = [(i, line) for i, line in enumerate(lines) if not (folder / f"{i + 1:02d}.mp3").exists()]
+    if record and missing:
+        from free_english_media.openrouter import OpenRouterProvider, estimate
+
+        chars = sum(len(line) for _, line in missing)
+        print(f"narration: {len(missing)} lines, {chars} characters, about {estimate(chars, NARRATOR_MODEL):.4f} USD")
+        if not pay:
+            print("narration: nothing recorded; add --yes to pay and record")
+        else:
+            provider = OpenRouterProvider()
+            for i, line in missing:
+                (folder / f"{i + 1:02d}.mp3").write_bytes(provider.synthesize(line, voice=NARRATOR))
+    result: list[tuple[str, float] | None] = []
+    for i in range(len(lines)):
+        f = folder / f"{i + 1:02d}.mp3"
+        result.append((f"assets/narracion/{f.name}", duration_of(f)) if f.exists() else None)
+    return result
+
+
+def main(lesson_file: str, out_dir: str, *, record: bool = False, pay: bool = False) -> None:
     text = Path(lesson_file).read_text(encoding="utf-8")
     _, front, body_md = text.split("---", 2)
     meta = yaml.safe_load(front)
@@ -227,23 +263,39 @@ def main(lesson_file: str, out_dir: str) -> None:
         shutil.copy2(src, dest)
         return f"assets/audio/{src.name}", duration_of(dest)
 
+    voice = narration(out, record=record, pay=pay)
+
+    def said(i: int) -> tuple[tuple[str, float, float], ...]:
+        clip = voice[i] if i < len(voice) else None
+        return ((clip[0], 0.15, clip[1]),) if clip else ()
+
+    def lead(i: int) -> float:
+        clip = voice[i] if i < len(voice) else None
+        return clip[1] + 0.35 if clip else 0.0
+
     number = int(meta["order"])
     label = f"Lección {number:02d} · {meta['title']}"
-    scenes = [Scene("intro", 3.0)]
-    html_cover, cover = cover_scene(meta, number)
+    intro_len = max(3.0, lead(0) + 0.5)
+    if intro_len > 3.0:  # move the template's fade-out to the new end
+        intro = out / "compositions" / "intro.html"
+        intro.write_text(intro.read_text().replace("}, 2.65);", f"}}, {intro_len - 0.35:.2f});"))
+    scenes = [Scene("intro", intro_len, said(0))]
+    html_cover, cover = cover_scene(meta, number, lead(1))
     (out / "compositions" / "cover.html").write_text(html_cover)
-    scenes.append(cover)
+    scenes.append(Scene(cover.cid, cover.duration, said(1)))
     vocab = meta["vocabulary"]
     for i, item in enumerate(vocab):
         svg = (ROOT / "content" / "pictograms" / f"{item['image']}.svg").read_text().replace("<svg ", '<svg class="picto" ', 1)
-        page, scene = word_scene(i, len(vocab), item, label, svg, audio_for(item["term"]), audio_for(item["example"]))
+        page, scene = word_scene(i, len(vocab), item, label, svg, audio_for(item["term"]), audio_for(item["example"]), lead(i + 2))
         (out / "compositions" / f"{scene.cid}.html").write_text(page)
-        scenes.append(scene)
-    table = table_scene(body_md)
+        scenes.append(Scene(scene.cid, scene.duration, said(i + 2) + scene.audio))
+    n = len(vocab) + 2
+    table = table_scene(body_md, lead(n))
     if table:
         (out / "compositions" / "table.html").write_text(table[0])
-        scenes.append(table[1])
-    scenes.append(Scene("outro", 3.0))
+        scenes.append(Scene(table[1].cid, table[1].duration, said(n)))
+        n += 1
+    scenes.append(Scene("outro", max(3.0, lead(n) + 0.8), said(n)))
 
     mounts, sounds, t = [], [], 0.0
     for s in scenes:
@@ -261,6 +313,8 @@ def main(lesson_file: str, out_dir: str) -> None:
 
 
 if __name__ == "__main__":
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    flags = {a for a in sys.argv[1:] if a.startswith("--")}
+    if len(args) != 2 or flags - {"--narrate", "--yes"}:
         sys.exit(__doc__)
-    main(sys.argv[1], sys.argv[2])
+    main(args[0], args[1], record="--narrate" in flags, pay="--yes" in flags)
