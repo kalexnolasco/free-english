@@ -70,7 +70,7 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 | `content/` | The course: one Markdown file per lesson with YAML frontmatter (id, level, objectives, vocabulary, exercises, licence). The single source for web, API and media. | Markdown, YAML | `content/lessons/<level>/` |
 | `packages/srs` | Spaced repetition: a dependency-free FSRS-5 scheduler (rating → new stability, difficulty and due date). | Python | `packages/srs/` |
 | `packages/ui` | Design tokens as CSS custom properties, light and dark (system preference or `data-theme`). | CSS | `packages/ui/tokens.css` |
-| `tools/media` | Plans the audio clips of each lesson (terms and examples) with content-addressed keys and renders them through a `TTSProvider`. Ships only a dry-run provider. | Python | `tools/media/` |
+| `tools/media` | Plans the audio clips of each lesson (terms and examples) with content-addressed keys and renders them through a `TTSProvider`. Dry run by default; OpenRouter for real audio. | Python | `tools/media/` |
 | Object store | Audio and video, served to the web app. S3 or Cloudflare R2 (pending). | — | `infra/` |
 | Voice and AI | Speech recognition (Whisper) to score pronunciation; Claude as a conversation partner. Today: `SpeechRecognizer` and `ConversationPartner` protocols with stubs that refuse. | — | `apps/api/src/free_english_api/voice.py` |
 | `infra/` | Pulumi program (Python) for the cloud resources. Skeleton: it reads the config and exports it; resources arrive with the hosting decision. Never Terraform. | Pulumi | `infra/` |
@@ -136,6 +136,15 @@ scheduler is pure and immutable; the API stores the state (PostgreSQL, next step
 `audio/<lesson>/<slug>-<hash>.mp3`. The hash covers voice and text, so editing a sentence produces a new file and old
 caches stay valid. A real provider uploads the clips to the object store; the web app plays them from there.
 
+Audio and video are generated through **OpenRouter** (one key, many models, pay per use). Speech uses
+`POST /api/v1/audio/speech`; the default model is `hexgrad/kokoro-82m` (about 1 USD per million characters, so the
+whole A1 course costs well under one cent), with `us` and `uk` voices. `--estimate` prints the price per model before
+anything is paid, a paid run needs `--yes`, and a clip already on disk is never generated twice.
+
+Video will use OpenRouter's asynchronous `/api/v1/videos` jobs (submit, poll, download). The cheapest models start
+at about 0.05 USD per second (Veo 3.1 Lite, Grok Imagine), so an 8-second clip is about 0.40 USD: each video is
+decided one by one, never generated in bulk.
+
 ## Deployment
 
 Not deployed yet. The plan: the web build on a static host or CDN, the API in a container, a managed PostgreSQL and
@@ -152,9 +161,10 @@ the object store, all declared in `infra/` with Pulumi and previewed (`pulumi pr
 
 | Decision | Options | Today |
 |---|---|---|
-| Project name | "free-english" is provisional | provisional |
+| Project name | free english (decided) | done |
 | Code licence | MIT or AGPL-3.0 (AGPL keeps hosted forks open) | `LICENSE` is MIT, provisionally |
 | Content licence | CC BY-SA 4.0 | `content/LICENSE` |
-| TTS provider | a local engine (Piper, Coqui) or a hosted API | dry run only |
+| TTS provider | OpenRouter (decided) | `tools/media`, Kokoro by default |
+| Video provider | OpenRouter (decided) | not built yet |
 | Object store | S3 or Cloudflare R2 | `storageProvider: none` |
 | Hosting | static host + container platform + managed PostgreSQL | none |

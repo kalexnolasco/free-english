@@ -28,7 +28,8 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
 
 - No secrets in files, argv or output: they live in environment variables or `0600` files outside the repo.
   `.githooks/pre-commit` blocks keys and known token shapes; never `--no-verify`.
-- No paid API calls (TTS, speech, LLM) from code, tests or CI: providers sit behind interfaces with free stubs.
+- No paid API calls (TTS, speech, LLM) from tests or CI: providers sit behind interfaces with free stubs. Paid
+  audio and video go through OpenRouter, only from the command line with `--yes`; the key stays outside the repo.
 - No `pulumi up`, no deploy, no push, no new remote without the maintainer's explicit order.
 - Commits: `:emoji: [TYPE] Subject in English`, short English body, only your paths
   (`git commit -m "…" -- <paths>`), no AI co-author trailer.

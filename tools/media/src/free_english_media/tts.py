@@ -1,9 +1,9 @@
 """Plan and render the audio clips of a lesson.
 
 The pipeline is provider-neutral: `plan()` turns a lesson into clips (one per vocabulary term and example), each
-with a stable key in the object store, and `render()` hands them to a `TTSProvider`. The only provider shipped is
-`DryRunProvider`, which writes nothing and calls nothing. A real one (a local engine such as Piper, or a hosted API)
-is a pending decision: it implements `TTSProvider` and must not be a paid service without the maintainer's OK.
+with a stable key in the object store, and `render()` hands them to a `TTSProvider`. `DryRunProvider` writes nothing
+and calls nothing (tests, CI). The real provider is OpenRouter (`openrouter.py`), chosen by the maintainer to keep
+audio cheap; it only runs when asked for explicitly on the command line.
 """
 
 from __future__ import annotations
@@ -74,6 +74,9 @@ def render(clips: Iterable[Clip], provider: TTSProvider, out_dir: Path | None) -
     """Synthesize each clip; write it under `out_dir` when given. Returns the keys."""
     keys = []
     for clip in clips:
+        if out_dir is not None and (out_dir / clip.key).is_file():
+            keys.append(clip.key)  # already rendered: content-addressed keys mean it is identical
+            continue
         audio = provider.synthesize(clip.text, voice=clip.voice)
         if out_dir is not None and audio:
             target = out_dir / clip.key
