@@ -23,6 +23,9 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
 - Typed Python everywhere; dataclasses or Pydantic models, no bare dicts across module boundaries.
 - All times are UTC and timezone-aware (`packages/srs` refuses naive datetimes).
 - English for code, comments, docs and commits. One README, in English.
+- A new or changed lesson also updates `content/course-graph.json` (requires, teaches, uses) and
+  `content/references.json` (CEFR and Core Inventory, summarised in Spanish, never quoted at length); then
+  `uv run python tools/slides/build.py`. Mark anything a source puts above the lesson's level.
 - Videos: always the standard in `docs/agents/free-english-video/SKILL.md` (skill `free-english-video`, linked
   through `.claude/skills -> ../docs/agents`), starting from `videos/plantilla`. HyperFrames telemetry stays off;
   `watch` runs with the local engine only.

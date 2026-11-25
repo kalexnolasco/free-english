@@ -1,0 +1,127 @@
+{
+  "about": "Where each lesson comes from. CEFR descriptors are summarised in Spanish (scale, level, page of the 2020 Companion Volume), not quoted. Checked against the official documents on 2026-11-25. 'Nivel' notes say where a source puts a point above A1.",
+  "sources": [
+    {
+      "id": "cefr",
+      "title": "Common European Framework of Reference for Languages: Learning, Teaching, Assessment – Companion volume",
+      "publisher": "Council of Europe",
+      "year": "2020",
+      "url": "https://rm.coe.int/common-european-framework-of-reference-for-languages-learning-teaching/16809ea0d4"
+    },
+    {
+      "id": "core",
+      "title": "British Council – EAQUALS Core Inventory for General English, 2nd edition",
+      "publisher": "British Council / EAQUALS (North, Ortega, Sheehan)",
+      "year": "2015",
+      "url": "https://www.teachingenglish.org.uk/sites/teacheng/files/media/documents/pub-british-council-eaquals-core-inventoryv2.pdf"
+    },
+    {
+      "id": "egp",
+      "title": "English Grammar Profile Online",
+      "publisher": "Cambridge University Press & Assessment",
+      "year": "2026",
+      "url": "https://englishprofile.org/?menu=egp-online"
+    },
+    {
+      "id": "evp",
+      "title": "English Vocabulary Profile",
+      "publisher": "Cambridge University Press & Assessment",
+      "year": "2026",
+      "url": "https://englishprofile.org/?menu=english-vocabulary-profile"
+    },
+    {
+      "id": "yle",
+      "title": "Pre A1 Starters, A1 Movers and A2 Flyers Wordlists",
+      "publisher": "Cambridge University Press & Assessment",
+      "year": "2025",
+      "url": "https://www.cambridgeenglish.org/Images/739104-starters-movers-flyers-word-list-2025.pdf"
+    }
+  ],
+  "lessons": {
+    "a1-greetings": {
+      "cefr": [
+        "MCER, escala global A1 (p. 175): presentarse y presentar a otros con expresiones cotidianas.",
+        "MCER, Conversación A1 (p. 74): saludar, despedirse y preguntar cómo está alguien.",
+        "MCER, Adecuación sociolingüística A1 (p. 137): fórmulas de cortesía básicas: saludos, despedidas, presentaciones, please y thank you."
+      ],
+      "inventory": ["Core Inventory A1: función «Greetings» y «Giving personal information»."]
+    },
+    "a1-numbers": {
+      "cefr": [
+        "MCER, Intercambio de información A1 (p. 79): expresar números, cantidades y precios de forma limitada.",
+        "MCER, Comprender a un interlocutor A1 (p. 73): entender datos personales como el nombre y la edad."
+      ],
+      "inventory": ["Core Inventory A1: función «Understanding and using numbers» (con «How old are you?»)."]
+    },
+    "a1-to-be": {
+      "cefr": ["MCER, Corrección gramatical A1 (p. 132): control limitado de unas pocas estructuras sencillas aprendidas."],
+      "inventory": [
+        "Core Inventory A1: gramática «To be, including question + negatives».",
+        "English Grammar Profile: be en negativa, en pregunta y como verbo copulativo, A1. Nivel de las respuestas cortas (Yes, I am): sin confirmar."
+      ]
+    },
+    "a1-family": {
+      "cefr": [
+        "MCER, Conversación A1 (p. 74): hablar de uno mismo y de la familia.",
+        "MCER, Monólogo sostenido A1 (p. 63): describirse a uno mismo y a su entorno."
+      ],
+      "inventory": [
+        "Core Inventory A1: gramática «Possessive adjectives»; tema «Family life».",
+        "Nivel: English Grammar Profile pone my, your, his, her y our en A1; «their» no aparece en A1."
+      ]
+    },
+    "a1-time": {
+      "cefr": ["MCER, Intercambio de información A1 (p. 79): decir la hora con expresiones hechas y la parte del día."],
+      "inventory": ["Core Inventory A1: función «Telling the time»; gramática «Prepositions of time» (in, on, at)."]
+    },
+    "a1-routine": {
+      "cefr": ["MCER, Interacción oral general A1 (p. 72): preguntar y responder sobre uno mismo y sus rutinas diarias."],
+      "inventory": [
+        "Core Inventory A1: función «Describing habits and routines»; gramática «Present simple».",
+        "English Grammar Profile: presente simple en afirmativa, negativa y para hábitos, A1."
+      ]
+    },
+    "a1-food": {
+      "cefr": [
+        "MCER, Obtener bienes y servicios A1 (p. 78): pedir comida y bebida con expresiones básicas.",
+        "MCER, Conversación informal A1 (p. 75): decir lo que gusta y lo que no (comidas, deportes)."
+      ],
+      "inventory": ["Core Inventory A1: vocabulario «Food and drink»; gramática «I'd like» y «like/love/hate»."]
+    },
+    "a1-do": {
+      "cefr": ["MCER, Intercambio de información A1 (p. 79): hacer y responder preguntas sencillas sobre temas conocidos."],
+      "inventory": [
+        "Core Inventory A1: gramática «Questions» («Do you like…?», «What is your name?»).",
+        "Nivel: English Grammar Profile pone las preguntas con do y con what, where, when en A2. Aquí se adelantan porque el Core Inventory las da en A1."
+      ]
+    },
+    "a1-places": {
+      "cefr": ["MCER, Comprender avisos e instrucciones A1 (p. 51): entender dónde está algo si se dice despacio y claro."],
+      "inventory": [
+        "Core Inventory A1: gramática «There is / there are» y «Prepositions of place»; tema «Things in the town, shops and shopping».",
+        "English Grammar Profile: there is / there are, A1."
+      ]
+    },
+    "a1-directions": {
+      "cefr": [
+        "MCER, Comprender avisos e instrucciones A1 (p. 51): seguir indicaciones cortas y sencillas.",
+        "Nivel: MCER, Intercambio de información (p. 79) pone en A2 pedir y dar indicaciones con un mapa; en A1 basta con entenderlas."
+      ],
+      "inventory": ["Core Inventory A1: función «Directions» (turn right, straight ahead). Nivel de next to, opposite y between por separado: sin confirmar."]
+    },
+    "a1-can": {
+      "cefr": ["MCER, Corrección gramatical A1 (p. 132): estructuras sencillas de un repertorio aprendido."],
+      "inventory": [
+        "Core Inventory A1: «Can/can't» para la capacidad y «Can/could» funcional («Can I use your phone?»).",
+        "Nivel: English Grammar Profile pone can para capacidad, peticiones y en negativa en A1; can para pedir permiso no aparece en A1 (sin confirmar si es A2)."
+      ]
+    },
+    "a1-shopping": {
+      "cefr": ["MCER, Obtener bienes y servicios A1 (p. 78): manejar números, cantidades, precios y la hora; preguntar el precio figura en A2."],
+      "inventory": [
+        "Core Inventory A1: función «Understanding and using prices»; gramática «Adjectives: common and demonstrative»; tema «Shopping».",
+        "Nivel: English Grammar Profile pone «this» en A1 y «that» en A2."
+      ]
+    }
+  }
+}
