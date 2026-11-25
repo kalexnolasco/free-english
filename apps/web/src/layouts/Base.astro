@@ -10,6 +10,7 @@ interface Props {
   current?: string;
 }
 const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin conexión.", current } = Astro.props;
+const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
 ---
 
 <!doctype html>
@@ -40,6 +41,7 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
         <a href="/pictograms/">Dibujos</a>
         <a href="/presentaciones/">Presentaciones</a>
         <a href="/presentaciones/ruta.html">Ruta</a>
+        {accounts && <a href="/cuenta/" data-account-link>Entrar</a>}
       </nav>
     </header>
     <div class="shell">
@@ -54,11 +56,18 @@ const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin
       <p class="motto">Compartir es vivir.</p>
       <p class="label">free english · un proyecto de kalexnolasco</p>
       <p>
-        Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Sin cuenta,
-        sin anuncios y sin conexión una vez abierta.
+        Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Gratis y
+        libre para todos, sin anuncios y sin nada de pago. La cuenta es opcional y funciona sin conexión una vez abierta.
       </p>
+      <p><a href="/privacidad/">Privacidad</a></p>
     </footer>
     <script>
+      import { startSync, whoami } from "../scripts/account";
+      void whoami().then((account) => {
+        const link = document.querySelector<HTMLAnchorElement>("[data-account-link]");
+        if (link && account) link.textContent = "Mi cuenta";
+      });
+      void startSync();
       if ("serviceWorker" in navigator && import.meta.env.PROD) {
         window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
       }

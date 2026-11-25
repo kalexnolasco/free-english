@@ -65,8 +65,8 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 | Part | Responsibility | Stack | Code |
 |---|---|---|---|
 | `apps/web` | The learner's app: lists the lessons, renders each one with its vocabulary and exercises, checks answers in the browser, works offline (service worker). Built as static files. | Astro 5, TypeScript, Zod (content collections) | `apps/web/` |
-| `apps/api` | The server side: `/health`, the lesson catalogue (`/lessons`, `/lessons/{id}`), the review scheduler (`/reviews/schedule`), and the voice/AI interfaces. Stateless today; progress goes to PostgreSQL next. | FastAPI, Pydantic 2, Python ≥ 3.12, uv, ruff | `apps/api/` |
-| PostgreSQL | Learners, their cards and review log. Local: `compose.yaml`. Not wired in the API yet. | PostgreSQL 17 | `compose.yaml` |
+| `apps/api` | The server side: `/health`, the lesson catalogue (`/lessons`, `/lessons/{id}`), the review scheduler (`/reviews/schedule`), the optional accounts (`/auth/*`, `/me`, `/me/progress`) and the voice/AI interfaces. | FastAPI, Pydantic 2, SQLAlchemy 2, Python ≥ 3.12, uv, ruff | `apps/api/` |
+| PostgreSQL | Learners, their logins, sessions and progress (review cards next). Local: `compose.yaml`. | PostgreSQL 17 | `compose.yaml` |
 | `content/` | The course: one Markdown file per lesson with YAML frontmatter (id, level, objectives, vocabulary, exercises, licence). The single source for web, API and media. | Markdown, YAML | `content/lessons/<level>/` |
 | `packages/srs` | Spaced repetition: a dependency-free FSRS-5 scheduler (rating → new stability, difficulty and due date). | Python | `packages/srs/` |
 | `packages/ui` | Design tokens as CSS custom properties, light and dark (system preference or `data-theme`). | CSS | `packages/ui/tokens.css` |
@@ -147,29 +147,36 @@ Video will use OpenRouter's asynchronous `/api/v1/videos` jobs (submit, poll, do
 at about 0.05 USD per second (Veo 3.1 Lite, Grok Imagine), so an 8-second clip is about 0.40 USD: each video is
 decided one by one, never generated in bulk.
 
-### Accounts (decided 2026-11-25, not built yet)
+### Accounts
 
 free english is free for everyone from day one: no premium tier, no paywall, no feature held back for an account.
 
 - **The account is optional.** Anyone can study without signing in; progress then lives in the browser
   (`localStorage`) only. Signing in keeps the history in the account and follows the learner to any device; the
   browser's progress is merged into the account on the first sign-in.
-- **Three ways in:** GitHub, Google, or an e-mail address that must be verified (a link sent by mail) before the
-  account can save anything.
+- **Three ways in:** GitHub, Google, or an e-mail address proved by a single-use link sent by mail (15 minutes, one
+  mail per address per minute). There are no passwords at all. All three end in a verified address, and two ways
+  with the same address meet in one account.
 - **Our own server**, no managed auth service: the FastAPI API does the OAuth flows (GitHub OAuth app, Google
   OpenID Connect), sends the verification mails through an SMTP account, and stores learners, their linked logins,
-  sessions, progress and review cards in PostgreSQL. Passwords, if the e-mail way uses them, are stored only as an
-  Argon2 hash; sessions are an `HttpOnly`, `Secure`, `SameSite=Lax` cookie on the API's domain.
+  sessions and progress in PostgreSQL (`apps/api/src/free_english_api/accounts.py`, `db.py`). Sessions last 90 days
+  as an `HttpOnly`, `SameSite=Lax` cookie (`Secure` on https) on the API's host; the database keeps only the SHA-256
+  of the cookie and of each mailed link. Writes refuse any browser `Origin` but the web app's (CSRF), and CORS
+  allows only that origin.
+- **Progress sync:** `POST /me/progress` adds what the browser has and returns the union; nothing is removed that
+  way. The web (`apps/web/src/scripts/account.ts`) syncs on every page load and sends each new step as it happens.
+  The pages are `/cuenta/` (sign in, data, export, delete) and `/privacidad/`.
 - **Data we keep:** the e-mail address, a display name, the provider's user id, and the learning history. Nothing
   else, no tracking. A learner can export and delete their account and everything in it.
-- Still to settle: the machine that runs the API and PostgreSQL, the API's address (for example
-  `api.english.kalexnolasco.com`), the SMTP account for the verification mails, and the privacy page.
+- Built and tested locally on 2026-11-25 (PostgreSQL and Mailpit from `compose.yaml`). Still to settle: the
+  Hetzner server for the API and PostgreSQL, the API's address (for example `api.english.kalexnolasco.com`), the
+  SMTP account for the mails, the GitHub and Google OAuth apps, and versioned migrations instead of `create_all`.
 
 ## Deployment
 
 The web app is live as a static site on **GitHub Pages** (`.github/workflows/pages.yml`, domain
 `english.kalexnolasco.com` from `apps/web/public/CNAME`), built on every push to `main`. The API, PostgreSQL and
-the object store are not deployed yet; they will run on our own server (see [Accounts](#accounts-decided-2026-11-25-not-built-yet)).
+the object store are not deployed yet; they will run on our own server (see [Accounts](#accounts)).
 
 ## Quality
 
@@ -189,6 +196,6 @@ the object store are not deployed yet; they will run on our own server (see [Acc
 | Video provider | OpenRouter (decided) | not built yet |
 | Object store | S3 or Cloudflare R2 | `storageProvider: none` |
 | Web hosting | GitHub Pages (decided) | live |
-| Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / verified e-mail (decided) | not built |
-| API server | which machine runs the API and PostgreSQL | none |
+| Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / e-mail link (decided) | built, local only |
+| API server | Hetzner (decided), machine not created yet | none |
 | Verification mail | which SMTP account sends it | none |

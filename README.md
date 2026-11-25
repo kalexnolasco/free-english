@@ -13,7 +13,7 @@ with a course anyone can read, improve and reuse.
 | Piece | What it does |
 |---|---|
 | `apps/web` | The app: an Astro site that installs as a PWA and works without a connection |
-| `apps/api` | FastAPI service for progress, spaced repetition and (later) voice |
+| `apps/api` | FastAPI service: optional accounts (GitHub, Google, e-mail link), synced progress, spaced repetition, (later) voice |
 | `content/` | The course, one Markdown file per lesson, CC BY-SA 4.0 |
 | `packages/srs` | FSRS-5 spaced-repetition scheduler (Python, no dependencies) |
 | `packages/ui` | Design tokens in CSS (one light theme, kalexnolasco brand) |
@@ -49,13 +49,28 @@ uv run python videos/lesson_video.py content/lessons/a1/greetings.md videos/a1-s
 pnpm install && pnpm dev              # web app on http://localhost:4321 (no pnpm? run `corepack enable` once)
 ```
 
-A local PostgreSQL (not used by the API yet): copy `.env.example` to `.env`, set a password, then
-`docker compose up -d`.
+## Accounts locally
+
+free english is free for everyone and the account is optional: without one, progress stays in the browser; with
+one, it follows the learner to any device. To run the whole thing on your machine:
+
+```bash
+cp .env.example .env                  # set POSTGRES_PASSWORD and the same value in FREE_ENGLISH_DATABASE_URL
+echo PUBLIC_API_URL=http://localhost:8000 > apps/web/.env   # without it the web has no account at all
+docker compose up -d                  # PostgreSQL on 127.0.0.1:5432, Mailpit (mail catcher) on http://localhost:8025
+set -a && . ./.env && set +a && uv run uvicorn free_english_api.main:app --port 8000
+pnpm dev                              # http://localhost:4321/cuenta/
+```
+
+The sign-in link mails land in Mailpit; nothing leaves the machine. GitHub and Google show up only when their OAuth
+app values are in `.env` (callbacks `http://localhost:8000/auth/github/callback` and `…/auth/google/callback`).
+Use `localhost`, not `127.0.0.1`, in both addresses: the session cookie needs them on the same site. The live
+site on GitHub Pages is built without `PUBLIC_API_URL`, so it has no account until the API is deployed.
 
 ## Layout
 
 ```text
-apps/api/        FastAPI app (src/free_english_api) and its tests
+apps/api/        FastAPI app (src/free_english_api: accounts, db, mail, lessons) and its tests
 apps/web/        Astro app; reads ../../content/lessons
 content/         lessons/<level>/<slug>.md and the content LICENSE
 packages/srs/    FSRS-5 scheduler and its tests

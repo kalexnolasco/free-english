@@ -1,0 +1,167 @@
+---
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Tu cuenta" description="Cuenta opcional y gratuita de free english: guarda tu historial en todos tus dispositivos.">
+  <div class="prose account" data-state="loading">
+    <h1>Tu cuenta</h1>
+    <p class="lead">
+      free english es gratis y libre para todos: con cuenta o sin ella puedes hacer todo. La cuenta solo sirve para
+      guardar tu historial y llevarlo a cualquier dispositivo.
+    </p>
+
+    <p class="notice" data-notice role="status" hidden></p>
+
+    <section data-when="off" hidden>
+      <p>Las cuentas todavía no están activas en este sitio. Tu progreso se guarda en este navegador.</p>
+    </section>
+
+    <section data-when="out" hidden>
+      <h2>Entrar</h2>
+      <p>Si es la primera vez, la cuenta se crea sola. Lo que ya hayas hecho en este navegador pasa a tu cuenta.</p>
+      <div class="ways">
+        <a class="pill" data-provider="github" hidden>Entrar con GitHub</a>
+        <a class="pill" data-provider="google" hidden>Entrar con Google</a>
+      </div>
+      <form data-email hidden>
+        <label for="email">O con tu correo: te mandamos un enlace para entrar, sin contraseña.</label>
+        <div class="row">
+          <input id="email" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com" />
+          <button class="pill primary" type="submit">Enviarme el enlace</button>
+        </div>
+      </form>
+      <p class="small">Al entrar aceptas lo que explica la página de <a href="/privacidad/">privacidad</a>.</p>
+    </section>
+
+    <section data-when="in" hidden>
+      <h2 data-hello>Hola</h2>
+      <dl class="facts">
+        <div><dt>Correo</dt><dd data-email-out></dd></div>
+        <div><dt>Entras con</dt><dd data-providers></dd></div>
+        <div><dt>Palabras escuchadas</dt><dd data-heard></dd></div>
+        <div><dt>Pruebas superadas</dt><dd data-passed></dd></div>
+      </dl>
+      <div class="ways">
+        <a class="pill" data-export>Descargar mis datos</a>
+        <button class="pill" type="button" data-logout>Cerrar sesión</button>
+      </div>
+      <h3>Borrar la cuenta</h3>
+      <p>Se borra todo lo que guardamos de ti: correo, nombre e historial. No se puede deshacer. Lo que hay en este navegador se queda.</p>
+      <button class="pill danger" type="button" data-delete>Borrar mi cuenta</button>
+    </section>
+  </div>
+</Base>
+
+<script>
+  import { API, api, postJson, whoami } from "../../scripts/account";
+  import { readProgress } from "../../scripts/progress";
+
+  const root = document.querySelector<HTMLElement>(".account")!;
+  const notice = root.querySelector<HTMLElement>("[data-notice]")!;
+  const NAMES: Record<string, string> = { github: "GitHub", google: "Google", email: "correo" };
+  const ERRORS: Record<string, string> = {
+    enlace: "Ese enlace ya se usó o ha caducado. Pide otro.",
+    cancelado: "No se completó la entrada. Prueba otra vez.",
+    github: "GitHub no dejó entrar. Prueba otra vez o usa otra forma.",
+    google: "Google no dejó entrar. Prueba otra vez o usa otra forma.",
+  };
+
+  function say(text: string): void {
+    notice.textContent = text;
+    notice.hidden = false;
+  }
+
+  function show(state: "off" | "out" | "in"): void {
+    root.dataset.state = state;
+    root.querySelectorAll<HTMLElement>("[data-when]").forEach((el) => (el.hidden = el.dataset.when !== state));
+  }
+
+  function total(part: Record<string, string[]>): number {
+    return Object.values(part).reduce((sum, items) => sum + items.length, 0);
+  }
+
+  async function signedOut(): Promise<void> {
+    show("out");
+    const ways = await api("/auth/providers")
+      .then((r) => r.json() as Promise<Record<string, boolean>>)
+      .catch(() => ({}) as Record<string, boolean>);
+    for (const link of root.querySelectorAll<HTMLAnchorElement>("[data-provider]")) {
+      const provider = link.dataset.provider!;
+      link.href = `${API}/auth/${provider}/start`;
+      link.hidden = !ways[provider];
+    }
+    root.querySelector<HTMLFormElement>("[data-email]")!.hidden = !ways.email;
+    if (!ways.github && !ways.google) {
+      root.querySelector("[data-email] label")!.textContent = "Con tu correo: te mandamos un enlace para entrar, sin contraseña.";
+    }
+    if (!Object.values(ways).some(Boolean)) say("No se puede entrar ahora mismo. Tu progreso sigue en este navegador.");
+  }
+
+  async function signedIn(account: { email: string; name: string; providers: string[] }): Promise<void> {
+    show("in");
+    root.querySelector("[data-hello]")!.textContent = account.name ? `Hola, ${account.name}` : "Hola";
+    root.querySelector("[data-email-out]")!.textContent = account.email;
+    root.querySelector("[data-providers]")!.textContent = account.providers.map((p) => NAMES[p] ?? p).join(", ");
+    const paint = () => {
+      const progress = readProgress();
+      root.querySelector("[data-heard]")!.textContent = String(total(progress.heard));
+      root.querySelector("[data-passed]")!.textContent = String(total(progress.passed));
+    };
+    paint();
+    document.addEventListener("free-english:progress", paint);
+    root.querySelector<HTMLAnchorElement>("[data-export]")!.href = `${API}/me/export`;
+  }
+
+  root.querySelector<HTMLFormElement>("[data-email]")!.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget as HTMLFormElement;
+    const email = new FormData(form).get("email");
+    const reply = await postJson("/auth/email/start", { email }).catch(() => null);
+    if (reply?.status === 202) say(`Te hemos enviado un enlace a ${email}. Ábrelo en este navegador; caduca en 15 minutos.`);
+    else if (reply?.status === 422) say("Ese correo no parece válido. Revísalo.");
+    else say("No se pudo enviar el enlace ahora mismo. Prueba en un rato.");
+  });
+
+  root.querySelector("[data-logout]")!.addEventListener("click", async () => {
+    await api("/auth/logout", { method: "POST" }).catch(() => null);
+    location.replace("/cuenta/");
+  });
+
+  root.querySelector("[data-delete]")!.addEventListener("click", async () => {
+    if (!confirm("¿Borrar tu cuenta y todo tu historial guardado? No se puede deshacer.")) return;
+    const reply = await api("/me", { method: "DELETE" }).catch(() => null);
+    if (reply?.status === 204) location.replace("/cuenta/?borrada=1");
+    else say("No se pudo borrar ahora mismo. Prueba en un rato.");
+  });
+
+  const query = new URLSearchParams(location.search);
+  if (query.get("error")) say(ERRORS[query.get("error")!] ?? "No se pudo entrar.");
+  if (query.get("borrada")) say("Tu cuenta y todo tu historial se han borrado.");
+  if (query.get("entrado")) say("Has entrado. Tu progreso de este navegador ya está en tu cuenta.");
+  if (query.size) history.replaceState(null, "", "/cuenta/");
+
+  if (!API) show("off");
+  else {
+    const account = await whoami();
+    if (account) await signedIn(account);
+    else await signedOut();
+  }
+</script>
+
+<style>
+  h1 { font-size: clamp(2.25rem, 1.5rem + 3vw, 3.5rem); font-weight: 700; letter-spacing: -0.04em; margin-bottom: var(--space-4); }
+  .lead { font-size: var(--text-lg); color: var(--text-muted); line-height: 1.4; }
+  h2 { margin-top: var(--space-8); }
+  .notice { border-left: 4px solid var(--accent); background: var(--surface); padding: var(--space-3) var(--space-4); }
+  .ways { display: flex; flex-wrap: wrap; gap: var(--space-3); margin: var(--space-4) 0 var(--space-6); }
+  form label { display: block; margin-bottom: var(--space-2); }
+  .row { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+  input { flex: 1 1 14rem; min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--ink); border-radius: 999px; background: var(--surface); }
+  input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .small { font-size: var(--text-sm); color: var(--text-muted); }
+  .facts { display: grid; margin: 0 0 var(--space-4); }
+  .facts div { display: flex; justify-content: space-between; gap: var(--space-4); padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+  .facts dt { color: var(--text-muted); }
+  .facts dd { margin: 0; font-weight: 600; text-align: right; overflow-wrap: anywhere; }
+  .danger { border-color: var(--pg-coral); }
+</style>

@@ -3,22 +3,27 @@
 from __future__ import annotations
 
 from datetime import UTC, datetime
-from functools import lru_cache
 
 from fastapi import Depends, FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
 from free_english_api import __version__
+from free_english_api.accounts import router as accounts_router
 from free_english_api.content import Lesson, LessonSummary, Level, load_lessons
-from free_english_api.settings import Settings
+from free_english_api.settings import Settings, get_settings
 from free_english_srs import Card, Rating, Scheduler
 
 app = FastAPI(title="free-english API", version=__version__)
-
-
-@lru_cache
-def get_settings() -> Settings:
-    return Settings.from_env()
+app.include_router(accounts_router)
+# The web app calls the API with the session cookie (fetch credentials: "include"); only its origin may.
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[get_settings().web_url],
+    allow_credentials=True,
+    allow_methods=["GET", "POST", "DELETE"],
+    allow_headers=["Content-Type"],
+)
 
 
 def get_lessons(settings: Settings = Depends(get_settings)) -> list[Lesson]:
