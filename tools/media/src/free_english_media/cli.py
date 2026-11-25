@@ -8,6 +8,7 @@ uv run free-english-tts content/lessons/a1/*.md --provider openrouter --out medi
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -24,6 +25,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--out", type=Path, default=None, help="write audio files here")
     parser.add_argument("--estimate", action="store_true", help="print characters and price, call nothing")
     parser.add_argument("--yes", action="store_true", help="confirm a paid render")
+    parser.add_argument("--manifest", type=Path, default=None, help="record text -> file per accent in this JSON (the web reads it)")
     args = parser.parse_args(argv)
 
     voice = voice_id(args.model, args.accent)
@@ -45,9 +47,24 @@ def main(argv: list[str] | None = None) -> int:
     else:
         provider = DryRunProvider()
 
-    for key, clip in zip(render(clips, provider, args.out), clips, strict=True):
+    keys = render(clips, provider, args.out)
+    for key, clip in zip(keys, clips, strict=True):
         print(f"{key}\t{clip.text}")
+    if args.manifest is not None and args.provider != "dry-run":
+        write_manifest(args.manifest, args.accent, voice, zip(keys, clips, strict=True))
     return 0
+
+
+def write_manifest(path: Path, accent: str, voice: str, rendered) -> None:
+    """Merge this run into the manifest: {"voices": {accent: voice}, "clips": {accent: {text: key}}}."""
+    data = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {"voices": {}, "clips": {}}
+    if data["voices"].get(accent) != voice:
+        data["clips"][accent] = {}  # a new voice replaces the old files
+    data["voices"][accent] = voice
+    for key, clip in rendered:
+        data["clips"].setdefault(accent, {})[clip.text] = key
+    data["clips"][accent] = dict(sorted(data["clips"][accent].items()))
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":

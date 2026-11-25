@@ -36,6 +36,7 @@ uv run pytest
 uv run uvicorn free_english_api.main:app --reload   # API on http://127.0.0.1:8000 (docs at /docs)
 uv run free-english-tts content/lessons/a1/greetings.md   # list the audio clips a lesson needs
 uv run free-english-tts content/lessons/a1/*.md --estimate   # what the audio would cost per model
+uv run free-english-tts content/lessons/a1/*.md --provider openrouter --accent us --out apps/web/public --manifest content/audio.json --yes   # paid: record the audio (repeat with --accent uk)
 uv run python tools/pictograms/build.py   # redraw content/pictograms after adding a picture
 
 pnpm install && pnpm dev              # web app on http://localhost:4321 (no pnpm? run `corepack enable` once)

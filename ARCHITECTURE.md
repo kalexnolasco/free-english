@@ -137,8 +137,10 @@ scheduler is pure and immutable; the API stores the state (PostgreSQL, next step
 caches stay valid. A real provider uploads the clips to the object store; the web app plays them from there.
 
 Audio and video are generated through **OpenRouter** (one key, many models, pay per use). Speech uses
-`POST /api/v1/audio/speech`; the default model is `hexgrad/kokoro-82m` (about 1 USD per million characters, so the
-whole A1 course costs well under one cent), with `us` and `uk` voices. `--estimate` prints the price per model before
+`POST /api/v1/audio/speech`; the default model is ElevenLabs Multilingual v2 (`sarah` for the US accent, `alice`
+for the UK one, about 0.24 USD per accent for the whole A1 course), and `hexgrad/kokoro-82m` is the budget option.
+`content/audio.json` maps each text to its file per accent; the web plays those files and falls back to the
+browser's voice when a file is missing. The MP3 files are not in git (they go to the object store). `--estimate` prints the price per model before
 anything is paid, a paid run needs `--yes`, and a clip already on disk is never generated twice.
 
 Video will use OpenRouter's asynchronous `/api/v1/videos` jobs (submit, poll, download). The cheapest models start

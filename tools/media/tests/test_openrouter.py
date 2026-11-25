@@ -33,6 +33,7 @@ def test_provider_posts_an_openai_style_request():
     assert audio == b"ID3audio"
     assert seen["url"].endswith("/api/v1/audio/speech")
     assert seen["body"] == {"model": "hexgrad/kokoro-82m", "input": "Hello!", "voice": "bf_emma", "response_format": "mp3"}
+    assert voice_id("eleven", "us") == "elevenlabs/eleven-multilingual-v2:sarah"
     assert seen["auth"] == "Bearer test-key"
     assert "test-key" not in repr(provider)
 
@@ -75,3 +76,15 @@ def test_cli_estimate_calls_nothing(capsys):
 def test_cli_paid_render_needs_yes(tmp_path):
     with pytest.raises(SystemExit):
         main([str(GREETINGS), "--provider", "openrouter", "--out", str(tmp_path)])
+
+
+def test_manifest_maps_text_to_file_per_accent(tmp_path):
+    from free_english_media.cli import write_manifest
+
+    manifest = tmp_path / "audio.json"
+    write_manifest(manifest, "us", "m:v1", [("audio/a/hi-1.mp3", Clip("a", "hi", "m:v1"))])
+    write_manifest(manifest, "uk", "m:v2", [("audio/a/hi-2.mp3", Clip("a", "hi", "m:v2"))])
+    data = json.loads(manifest.read_text())
+    assert data["clips"] == {"us": {"hi": "audio/a/hi-1.mp3"}, "uk": {"hi": "audio/a/hi-2.mp3"}}
+    write_manifest(manifest, "us", "m:v3", [("audio/a/yo-3.mp3", Clip("a", "yo", "m:v3"))])
+    assert json.loads(manifest.read_text())["clips"]["us"] == {"yo": "audio/a/yo-3.mp3"}

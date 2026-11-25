@@ -27,13 +27,15 @@ class SpeechModel:
     voices: dict[str, str]  # accent -> voice name
 
 
-# Cheapest first. Kokoro is the default: about 0.003 USD for the whole A1 course.
+# Cheapest first. The default is ElevenLabs Multilingual v2: clear, steady narration (about 0.24 USD per accent for
+# the whole A1 course). Kokoro is the budget option. Voice names checked against OpenRouter's list on 2026-11-25.
 MODELS = {
     "kokoro": SpeechModel("hexgrad/kokoro-82m", 0.00000099, {"us": "af_heart", "uk": "bf_emma"}),
     "mai-flash": SpeechModel("microsoft/mai-voice-2.1-flash", 0.000015, {"us": "en-US-Harper:MAI-Voice-2.1-Flash", "uk": "en-GB-Emily:MAI-Voice-2.1-Flash"}),
-    "eleven-turbo": SpeechModel("elevenlabs/eleven-turbo-v2.5", 0.00004, {"us": "Rachel", "uk": "Alice"}),
+    "eleven-turbo": SpeechModel("elevenlabs/eleven-turbo-v2.5", 0.00004, {"us": "sarah", "uk": "alice"}),
+    "eleven": SpeechModel("elevenlabs/eleven-multilingual-v2", 0.00008, {"us": "sarah", "uk": "alice"}),
 }
-MODEL_DEFAULT = "kokoro"
+MODEL_DEFAULT = "eleven"
 
 
 class MissingKey(RuntimeError):

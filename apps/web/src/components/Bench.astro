@@ -1,8 +1,10 @@
 ---
 import Picto from "./Picto.astro";
+import audio from "../../../../content/audio.json";
 
 // The bench: one lesson's phrases as parts you can play, slow down and take apart.
-// The voice is the browser's own (Web Speech API), so it works offline and costs nothing.
+// The voice is recorded audio (content/audio.json, made by tools/media through OpenRouter) when the file exists,
+// and the browser's own voice (Web Speech API) otherwise.
 interface Part {
   en: string;
   es: string;
@@ -23,6 +25,8 @@ const { lesson, heading: Heading = "h1" } = Astro.props;
 const { data } = lesson;
 const fig = String(data.order).padStart(2, "0");
 const items = data.vocabulary;
+const clips = audio.clips as Record<string, Record<string, string>>;
+const file = (accent: string, text: string) => clips[accent]?.[text];
 ---
 
 <section class="bench" data-lesson={lesson.id} data-total={items.length} data-tests={data.exercises.length}>
@@ -58,7 +62,16 @@ const items = data.vocabulary;
             return { ...part, start };
           });
           return (
-            <article class="piece" data-term={item.term} data-example={item.example ?? item.term} hidden={index !== 0}>
+            <article
+              class="piece"
+              data-term={item.term}
+              data-example={item.example ?? item.term}
+              data-us-term={file("us", item.term)}
+              data-uk-term={file("uk", item.term)}
+              data-us-example={file("us", item.example ?? item.term)}
+              data-uk-example={file("uk", item.example ?? item.term)}
+              hidden={index !== 0}
+            >
               <div class="top">
                 <div>
                   <p class="label">Pieza {index + 1} de {items.length}</p>
@@ -106,8 +119,8 @@ const items = data.vocabulary;
   import { count, has, mark } from "../scripts/progress";
 
   const ACCENTS = [
-    { lang: "en-US", label: "Acento: EE. UU." },
-    { lang: "en-GB", label: "Acento: Reino Unido" },
+    { key: "us", lang: "en-US", label: "Acento: EE. UU." },
+    { key: "uk", lang: "en-GB", label: "Acento: Reino Unido" },
   ];
 
   function setup(bench: HTMLElement) {
@@ -119,8 +132,8 @@ const items = data.vocabulary;
     let current = 0;
     let slow = false;
     let accent = 0;
+    let player: HTMLAudioElement | null = null;
 
-    const button = (act: string) => bench.querySelector<HTMLButtonElement>(`[data-act="${act}"]`);
     const setState = (text: string, kind = "") => {
       if (!state) return;
       state.textContent = text;
@@ -139,17 +152,59 @@ const items = data.vocabulary;
       tabs.forEach((tab, index) => tab.classList.toggle("done", has("heard", lesson, pieces[index].dataset.term ?? "")));
     }
 
+    function stop() {
+      synth?.cancel();
+      if (player) {
+        player.pause();
+        player = null;
+      }
+    }
+
     function show(index: number) {
       current = (index + pieces.length) % pieces.length;
-      synth?.cancel();
+      stop();
       pieces.forEach((piece, i) => (piece.hidden = i !== current));
       tabs.forEach((tab, i) => tab.setAttribute("aria-pressed", String(i === current)));
       idle();
     }
 
+    // Light the part being said: recorded audio has no word timing, so it is spread by text length over the clip.
+    function follow(audioEl: HTMLAudioElement, text: string, parts: HTMLElement[]) {
+      audioEl.ontimeupdate = () => {
+        if (!audioEl.duration || parts.length === 0) return;
+        const at = (audioEl.currentTime / audioEl.duration) * text.length;
+        let active: HTMLElement | undefined;
+        for (const part of parts) if (Number(part.dataset.start) <= at) active = part;
+        parts.forEach((part) => part.classList.toggle("on", part === active));
+      };
+    }
+
+    function play(kind: "term" | "example", parts: HTMLElement[] = []) {
+      const piece = pieces[current];
+      const text = (kind === "term" ? piece.dataset.term : piece.dataset.example) ?? "";
+      const src = piece.dataset[`${ACCENTS[accent].key}${kind === "term" ? "Term" : "Example"}`];
+      stop();
+      if (!src) return speak(text, parts);
+      const term = piece.dataset.term ?? "";
+      const clip = new Audio(`/${src}`);
+      player = clip;
+      clip.preservesPitch = true;
+      clip.playbackRate = slow ? 0.7 : 1;
+      clip.onplay = () => setState(slow ? "Sonando, despacio" : "Sonando", "live");
+      follow(clip, text, parts);
+      clip.onended = () => {
+        mark("heard", lesson, term);
+        idle();
+      };
+      clip.onerror = () => {
+        if (player === clip) speak(text, parts); // file missing (not rendered yet): fall back to the browser voice
+      };
+      clip.play().catch(() => {});
+    }
+
     function speak(text: string, parts: HTMLElement[] = []) {
       const term = pieces[current].dataset.term ?? "";
-      if (!synth) return;
+      if (!synth) return setState("Sin audio para esta pieza", "fail");
       synth.cancel();
       const utterance = new SpeechSynthesisUtterance(text);
       const lang = ACCENTS[accent].lang;
@@ -174,14 +229,6 @@ const items = data.vocabulary;
       synth.speak(utterance);
     }
 
-    if (!synth) {
-      for (const act of ["say-example", "say-term", "slow", "accent"]) {
-        const control = button(act);
-        if (control) control.disabled = true;
-      }
-      setState("Sin voz en este navegador", "fail");
-    }
-
     bench.addEventListener("click", (event) => {
       const target = (event.target as HTMLElement).closest<HTMLButtonElement>("button");
       if (!target) return;
@@ -189,9 +236,9 @@ const items = data.vocabulary;
       const piece = pieces[current];
       switch (target.dataset.act) {
         case "say-example":
-          return speak(piece.dataset.example ?? "", [...piece.querySelectorAll<HTMLElement>(".part")]);
+          return play("example", [...piece.querySelectorAll<HTMLElement>(".part")]);
         case "say-term":
-          return speak(piece.dataset.term ?? "");
+          return play("term");
         case "slow":
           slow = !slow;
           return target.setAttribute("aria-pressed", String(slow));
