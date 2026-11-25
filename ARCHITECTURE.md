@@ -147,10 +147,29 @@ Video will use OpenRouter's asynchronous `/api/v1/videos` jobs (submit, poll, do
 at about 0.05 USD per second (Veo 3.1 Lite, Grok Imagine), so an 8-second clip is about 0.40 USD: each video is
 decided one by one, never generated in bulk.
 
+### Accounts (decided 2026-11-25, not built yet)
+
+free english is free for everyone from day one: no premium tier, no paywall, no feature held back for an account.
+
+- **The account is optional.** Anyone can study without signing in; progress then lives in the browser
+  (`localStorage`) only. Signing in keeps the history in the account and follows the learner to any device; the
+  browser's progress is merged into the account on the first sign-in.
+- **Three ways in:** GitHub, Google, or an e-mail address that must be verified (a link sent by mail) before the
+  account can save anything.
+- **Our own server**, no managed auth service: the FastAPI API does the OAuth flows (GitHub OAuth app, Google
+  OpenID Connect), sends the verification mails through an SMTP account, and stores learners, their linked logins,
+  sessions, progress and review cards in PostgreSQL. Passwords, if the e-mail way uses them, are stored only as an
+  Argon2 hash; sessions are an `HttpOnly`, `Secure`, `SameSite=Lax` cookie on the API's domain.
+- **Data we keep:** the e-mail address, a display name, the provider's user id, and the learning history. Nothing
+  else, no tracking. A learner can export and delete their account and everything in it.
+- Still to settle: the machine that runs the API and PostgreSQL, the API's address (for example
+  `api.english.kalexnolasco.com`), the SMTP account for the verification mails, and the privacy page.
+
 ## Deployment
 
-Not deployed yet. The plan: the web build on a static host or CDN, the API in a container, a managed PostgreSQL and
-the object store, all declared in `infra/` with Pulumi and previewed (`pulumi preview`) before any `pulumi up`.
+The web app is live as a static site on **GitHub Pages** (`.github/workflows/pages.yml`, domain
+`english.kalexnolasco.com` from `apps/web/public/CNAME`), built on every push to `main`. The API, PostgreSQL and
+the object store are not deployed yet; they will run on our own server (see [Accounts](#accounts-decided-2026-11-25-not-built-yet)).
 
 ## Quality
 
@@ -169,4 +188,7 @@ the object store, all declared in `infra/` with Pulumi and previewed (`pulumi pr
 | TTS provider | OpenRouter (decided) | `tools/media`, Kokoro by default |
 | Video provider | OpenRouter (decided) | not built yet |
 | Object store | S3 or Cloudflare R2 | `storageProvider: none` |
-| Hosting | static host + container platform + managed PostgreSQL | none |
+| Web hosting | GitHub Pages (decided) | live |
+| Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / verified e-mail (decided) | not built |
+| API server | which machine runs the API and PostgreSQL | none |
+| Verification mail | which SMTP account sends it | none |
