@@ -51,6 +51,8 @@ media-out/
 *.wav
 *.mp4
 *.webm
+videos/*/renders/
+videos/*/.hyperframes/
 
 # Backups and editors
 *.bak

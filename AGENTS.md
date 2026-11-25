@@ -23,6 +23,9 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
 - Typed Python everywhere; dataclasses or Pydantic models, no bare dicts across module boundaries.
 - All times are UTC and timezone-aware (`packages/srs` refuses naive datetimes).
 - English for code, comments, docs and commits. One README, in English.
+- Videos: always the standard in `docs/agents/free-english-video/SKILL.md` (skill `free-english-video`, linked
+  through `.claude/skills -> ../docs/agents`), starting from `videos/plantilla`. HyperFrames telemetry stays off;
+  `watch` runs with the local engine only.
 
 ## Never without asking
 
@@ -30,6 +33,7 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
   `.githooks/pre-commit` blocks keys and known token shapes; never `--no-verify`.
 - No paid API calls (TTS, speech, LLM) from tests or CI: providers sit behind interfaces with free stubs. Paid
   audio and video go through OpenRouter, only from the command line with `--yes`; the key stays outside the repo.
+- No HeyGen sign-in, generation or credits, and no HyperFrames `publish`, `share` or cloud render.
 - No `pulumi up`, no deploy, no push, no new remote without the maintainer's explicit order.
 - Commits: `:emoji: [TYPE] Subject in English`, short English body, only your paths
   (`git commit -m "…" -- <paths>`), no AI co-author trailer.
