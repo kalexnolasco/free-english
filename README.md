@@ -90,6 +90,13 @@ render and a frame review before the delivery render. Lesson videos are generate
 `videos/lesson_video.py`. Claude Code loads it as the `free-english-video` skill;
 the two plugins it needs (HyperFrames and watch) are enabled in `.claude/settings.json`.
 
+## Publishing
+
+The site is static and lives at https://english.kalexnolasco.com. Every push to `main` runs
+`.github/workflows/pages.yml`, which builds `apps/web` and publishes `apps/web/dist` on GitHub Pages
+(`apps/web/public/CNAME` holds the domain). DNS, at the registrar: a CNAME record `english` pointing to
+`kalexnolasco.github.io`. The lesson audio under `apps/web/public/audio` is versioned so the site can play it.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). Agents (and humans in a hurry): [AGENTS.md](AGENTS.md).

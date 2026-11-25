@@ -47,6 +47,8 @@ apps/web/dist/
 # Generated media (lives in the object store, not in git)
 media-out/
 *.mp3
+# ...except the lesson audio the web app plays (CC BY-SA, about 9 MB)
+!apps/web/public/audio/**/*.mp3
 *.ogg
 *.wav
 *.mp4
