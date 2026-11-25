@@ -64,6 +64,14 @@ paid API call. Telemetry stays off (`HYPERFRAMES_NO_TELEMETRY=1`, `hyperframes t
 runs with the local engine only. No secrets, tokens, paths of `~/.config` or private data on screen: check
 every frame with `watch` before delivery.
 
+## Lesson videos: the generator
+
+A lesson video is not built by hand: `uv run python videos/lesson_video.py content/lessons/<level>/<slug>.md
+videos/<level>-<name>` writes the whole project from the lesson (cover, one scene per vocabulary item with
+its pictogram and recorded US audio, the body's first table, intro and outro) and copies the MP3s from
+`apps/web/public/audio` (record them first with `free-english-tts`). Then run the loop from step 3. Change
+the look in the generator or the template, never in one generated video.
+
 ## The loop
 
 Launcher (the plugin pins 0.9.34):

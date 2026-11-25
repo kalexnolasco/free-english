@@ -42,6 +42,7 @@ uv run python tools/pictograms/build.py   # redraw content/pictograms after addi
 
 HF="node ~/.claude/plugins/cache/hyperframes/hyperframes/0.9.34/skills/hyperframes/scripts/plugin-cli.mjs"
 cp -r videos/plantilla videos/<name> && cd videos/<name> && $HF check && $HF render --quality draft   # a new video
+uv run python videos/lesson_video.py content/lessons/a1/greetings.md videos/a1-saludos   # a lesson video, generated
 
 pnpm install && pnpm dev              # web app on http://localhost:4321 (no pnpm? run `corepack enable` once)
 ```
@@ -74,7 +75,8 @@ Add `content/lessons/<level>/<slug>.md` with the frontmatter described in
 Every video follows the standard in
 [docs/agents/free-english-video/SKILL.md](docs/agents/free-english-video/SKILL.md): copy `videos/plantilla`,
 keep its intro and outro, use the brand tokens and pictograms, narrate in Spanish, and run lint, check, a draft
-render and a frame review before the delivery render. Claude Code loads it as the `free-english-video` skill;
+render and a frame review before the delivery render. Lesson videos are generated from the lesson with
+`videos/lesson_video.py`. Claude Code loads it as the `free-english-video` skill;
 the two plugins it needs (HyperFrames and watch) are enabled in `.claude/settings.json`.
 
 ## Contributing
