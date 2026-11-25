@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* free english video standard: kalexnolasco tokens (keep in sync with packages/ui/tokens.css). */
+      :root {
+        --bg: #f3f4f1;
+        --surface: #fbfbf9;
+        --ink: #0b0f0c;
+        --text-muted: #4a524c;
+        --accent: #0b7a3e;
+        --signal: #f7c948;
+        --pg-yellow: #f7c948;
+        --pg-coral: #ef6a4c;
+        --pg-blue: #3a78f2;
+        --pg-violet: #8a63d2;
+        --pg-orange: #f28c28;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="78.16" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0.00" data-duration="3.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html"
+        data-start="3.67" data-duration="5.96" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-1" data-composition-id="word-1" data-composition-src="compositions/word-1.html"
+        data-start="9.63" data-duration="5.61" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-2" data-composition-id="word-2" data-composition-src="compositions/word-2.html"
+        data-start="15.24" data-duration="5.72" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-3" data-composition-id="word-3" data-composition-src="compositions/word-3.html"
+        data-start="20.96" data-duration="5.48" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-4" data-composition-id="word-4" data-composition-src="compositions/word-4.html"
+        data-start="26.44" data-duration="5.56" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-5" data-composition-id="word-5" data-composition-src="compositions/word-5.html"
+        data-start="32.00" data-duration="5.43" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-6" data-composition-id="word-6" data-composition-src="compositions/word-6.html"
+        data-start="37.43" data-duration="5.26" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-7" data-composition-id="word-7" data-composition-src="compositions/word-7.html"
+        data-start="42.69" data-duration="5.90" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-8" data-composition-id="word-8" data-composition-src="compositions/word-8.html"
+        data-start="48.59" data-duration="5.32" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-9" data-composition-id="word-9" data-composition-src="compositions/word-9.html"
+        data-start="53.91" data-duration="6.59" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="table" data-composition-id="table" data-composition-src="compositions/table.html"
+        data-start="60.50" data-duration="11.68" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="72.18" data-duration="5.98" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <audio id="a-intro-0" class="clip" src="assets/narracion/01.mp3" data-start="0.15" data-duration="2.76" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-0" class="clip" src="assets/audio/i-am-a5d065160c82b892.mp3" data-start="10.03" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-1" class="clip" src="assets/audio/i-am-a-teacher-9f875b27450036c6.mp3" data-start="11.45" data-duration="1.19" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-0" class="clip" src="assets/audio/you-are-031713ec03f736bc.mp3" data-start="15.64" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-1" class="clip" src="assets/audio/you-are-my-friend-06bbf785d7c532cf.mp3" data-start="17.16" data-duration="1.32" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-0" class="clip" src="assets/audio/he-is-15716966de737623.mp3" data-start="21.36" data-duration="0.72" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-1" class="clip" src="assets/audio/he-is-from-peru-e32b3810ccdb1113.mp3" data-start="22.64" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-0" class="clip" src="assets/audio/she-is-fd54919de5a62419.mp3" data-start="26.84" data-duration="0.80" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-1" class="clip" src="assets/audio/she-is-at-work-facb10b7bfbc67ea.mp3" data-start="28.20" data-duration="1.04" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-0" class="clip" src="assets/audio/it-is-d991436ac43eb310.mp3" data-start="32.40" data-duration="0.67" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-1" class="clip" src="assets/audio/it-is-cold-today-81c9ca8be862a04e.mp3" data-start="33.63" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-0" class="clip" src="assets/audio/we-are-a2848626a03ec41a.mp3" data-start="37.83" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-1" class="clip" src="assets/audio/we-are-tired-61073fb4eed4067e.mp3" data-start="39.25" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-0" class="clip" src="assets/audio/they-are-9ba3e0181906d5ab.mp3" data-start="43.09" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-1" class="clip" src="assets/audio/they-are-at-home-44bbe4022444fe57.mp3" data-start="44.79" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-0" class="clip" src="assets/audio/i-m-not-5dc169ca6a8a88d8.mp3" data-start="48.99" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-1" class="clip" src="assets/audio/i-m-not-tired-5c9f8773a02f5ec1.mp3" data-start="50.46" data-duration="1.32" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-9-0" class="clip" src="assets/audio/are-you-f982be7b67a9bb76.mp3" data-start="54.31" data-duration="0.78" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-9-1" class="clip" src="assets/audio/are-you-from-spain-yes-i-am-3d5ac789d4a3fc36.mp3" data-start="55.65" data-duration="2.03" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-outro-0" class="clip" src="assets/narracion/13.mp3" data-start="72.33" data-duration="4.77" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

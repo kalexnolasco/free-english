@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* free english video standard: kalexnolasco tokens (keep in sync with packages/ui/tokens.css). */
+      :root {
+        --bg: #f3f4f1;
+        --surface: #fbfbf9;
+        --ink: #0b0f0c;
+        --text-muted: #4a524c;
+        --accent: #0b7a3e;
+        --signal: #f7c948;
+        --pg-yellow: #f7c948;
+        --pg-coral: #ef6a4c;
+        --pg-blue: #3a78f2;
+        --pg-violet: #8a63d2;
+        --pg-orange: #f28c28;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="68.91" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0.00" data-duration="3.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html"
+        data-start="3.67" data-duration="5.96" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-1" data-composition-id="word-1" data-composition-src="compositions/word-1.html"
+        data-start="9.63" data-duration="5.08" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-2" data-composition-id="word-2" data-composition-src="compositions/word-2.html"
+        data-start="14.71" data-duration="5.26" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-3" data-composition-id="word-3" data-composition-src="compositions/word-3.html"
+        data-start="19.97" data-duration="5.72" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-4" data-composition-id="word-4" data-composition-src="compositions/word-4.html"
+        data-start="25.69" data-duration="5.21" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-5" data-composition-id="word-5" data-composition-src="compositions/word-5.html"
+        data-start="30.90" data-duration="5.78" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-6" data-composition-id="word-6" data-composition-src="compositions/word-6.html"
+        data-start="36.68" data-duration="5.96" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-7" data-composition-id="word-7" data-composition-src="compositions/word-7.html"
+        data-start="42.64" data-duration="6.12" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-8" data-composition-id="word-8" data-composition-src="compositions/word-8.html"
+        data-start="48.76" data-duration="5.83" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="table" data-composition-id="table" data-composition-src="compositions/table.html"
+        data-start="54.59" data-duration="8.34" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="62.93" data-duration="5.98" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <audio id="a-intro-0" class="clip" src="assets/narracion/01.mp3" data-start="0.15" data-duration="2.76" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-0" class="clip" src="assets/audio/can-545fad5c4cb64359.mp3" data-start="10.03" data-duration="0.67" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-1" class="clip" src="assets/audio/i-can-swim-599ccdc46c7c2ba8.mp3" data-start="11.26" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-0" class="clip" src="assets/audio/can-t-6ea450a3b653a742.mp3" data-start="15.11" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-1" class="clip" src="assets/audio/i-can-t-drive-72719e2ebc241024.mp3" data-start="16.53" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-0" class="clip" src="assets/audio/swim-e8b1dbfe49537d5d.mp3" data-start="20.37" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-1" class="clip" src="assets/audio/my-son-can-swim-a96a1786c3274e65.mp3" data-start="21.89" data-duration="1.19" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-0" class="clip" src="assets/audio/drive-c7ffd257c9812085.mp3" data-start="26.09" data-duration="0.80" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-1" class="clip" src="assets/audio/can-you-drive-a763b29e2cd16ca3.mp3" data-start="27.45" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-0" class="clip" src="assets/audio/cook-4a7498329a6552ee.mp3" data-start="31.30" data-duration="0.67" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-1" class="clip" src="assets/audio/she-can-cook-very-well-a3ca3545fd93e344.mp3" data-start="32.53" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-0" class="clip" src="assets/audio/speak-fb849ea8d5d988a9.mp3" data-start="37.08" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-1" class="clip" src="assets/audio/i-can-speak-a-little-english-8379ea5432938b55.mp3" data-start="38.50" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-0" class="clip" src="assets/audio/play-football-3e3767d913559739.mp3" data-start="43.04" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-1" class="clip" src="assets/audio/they-can-t-play-football-today-efdd7f4111bf4790.mp3" data-start="44.61" data-duration="1.46" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-0" class="clip" src="assets/audio/can-i-4302ebe0dc2ac5c7.mp3" data-start="49.16" data-duration="0.72" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-1" class="clip" src="assets/audio/can-i-open-the-window-5e3ec8a1930b7f6a.mp3" data-start="50.44" data-duration="1.19" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-outro-0" class="clip" src="assets/narracion/12.mp3" data-start="63.08" data-duration="4.77" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

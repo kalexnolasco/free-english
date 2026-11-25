@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* free english video standard: kalexnolasco tokens (keep in sync with packages/ui/tokens.css). */
+      :root {
+        --bg: #f3f4f1;
+        --surface: #fbfbf9;
+        --ink: #0b0f0c;
+        --text-muted: #4a524c;
+        --accent: #0b7a3e;
+        --signal: #f7c948;
+        --pg-yellow: #f7c948;
+        --pg-coral: #ef6a4c;
+        --pg-blue: #3a78f2;
+        --pg-violet: #8a63d2;
+        --pg-orange: #f28c28;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="72.76" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0.00" data-duration="3.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html"
+        data-start="3.67" data-duration="6.74" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-1" data-composition-id="word-1" data-composition-src="compositions/word-1.html"
+        data-start="10.41" data-duration="6.72" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-2" data-composition-id="word-2" data-composition-src="compositions/word-2.html"
+        data-start="17.13" data-duration="5.37" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-3" data-composition-id="word-3" data-composition-src="compositions/word-3.html"
+        data-start="22.50" data-duration="5.80" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-4" data-composition-id="word-4" data-composition-src="compositions/word-4.html"
+        data-start="28.30" data-duration="5.61" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-5" data-composition-id="word-5" data-composition-src="compositions/word-5.html"
+        data-start="33.91" data-duration="5.77" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-6" data-composition-id="word-6" data-composition-src="compositions/word-6.html"
+        data-start="39.68" data-duration="6.25" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-7" data-composition-id="word-7" data-composition-src="compositions/word-7.html"
+        data-start="45.93" data-duration="6.84" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-8" data-composition-id="word-8" data-composition-src="compositions/word-8.html"
+        data-start="52.77" data-duration="5.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="table" data-composition-id="table" data-composition-src="compositions/table.html"
+        data-start="58.44" data-duration="8.34" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="66.78" data-duration="5.98" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <audio id="a-intro-0" class="clip" src="assets/narracion/01.mp3" data-start="0.15" data-duration="2.76" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-0" class="clip" src="assets/audio/what-time-is-it-df041afeffe2079c.mp3" data-start="10.81" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-1" class="clip" src="assets/audio/what-time-is-it-it-s-three-o-clock-3de0bfc13c9f8220.mp3" data-start="12.28" data-duration="1.87" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-0" class="clip" src="assets/audio/o-clock-c35141f5bfe105c2.mp3" data-start="17.53" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-1" class="clip" src="assets/audio/it-s-seven-o-clock-7df7f44ea1e228e6.mp3" data-start="19.05" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-0" class="clip" src="assets/audio/half-past-75bc8cb91b5b1c7e.mp3" data-start="22.90" data-duration="1.04" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-1" class="clip" src="assets/audio/it-s-half-past-three-1a4a82048626e9b3.mp3" data-start="24.50" data-duration="1.19" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-0" class="clip" src="assets/audio/quarter-past-38c541d30e8ebbdb.mp3" data-start="28.70" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-1" class="clip" src="assets/audio/it-s-quarter-past-three-0c94dff0d9ca5a9f.mp3" data-start="30.12" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-0" class="clip" src="assets/audio/quarter-to-cb315cde9d640010.mp3" data-start="34.31" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-1" class="clip" src="assets/audio/it-s-quarter-to-three-929f743d4964daa2.mp3" data-start="35.88" data-duration="1.32" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-0" class="clip" src="assets/audio/in-the-morning-5b1626b46d0f3300.mp3" data-start="40.08" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-1" class="clip" src="assets/audio/i-work-in-the-morning-697ada65a6830478.mp3" data-start="41.78" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-0" class="clip" src="assets/audio/in-the-afternoon-9433f4ef9949674e.mp3" data-start="46.33" data-duration="1.38" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-1" class="clip" src="assets/audio/the-class-is-in-the-afternoon-6a25d8b2f0fef51c.mp3" data-start="48.27" data-duration="1.61" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-0" class="clip" src="assets/audio/at-night-58be14a8d8072f18.mp3" data-start="53.17" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-1" class="clip" src="assets/audio/i-study-at-night-ec0a10d4485b7537.mp3" data-start="54.64" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-outro-0" class="clip" src="assets/narracion/12.mp3" data-start="66.93" data-duration="4.77" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

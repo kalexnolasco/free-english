@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* free english video standard: kalexnolasco tokens (keep in sync with packages/ui/tokens.css). */
+      :root {
+        --bg: #f3f4f1;
+        --surface: #fbfbf9;
+        --ink: #0b0f0c;
+        --text-muted: #4a524c;
+        --accent: #0b7a3e;
+        --signal: #f7c948;
+        --pg-yellow: #f7c948;
+        --pg-coral: #ef6a4c;
+        --pg-blue: #3a78f2;
+        --pg-violet: #8a63d2;
+        --pg-orange: #f28c28;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="74.48" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0.00" data-duration="3.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html"
+        data-start="3.67" data-duration="5.50" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-1" data-composition-id="word-1" data-composition-src="compositions/word-1.html"
+        data-start="9.17" data-duration="6.07" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-2" data-composition-id="word-2" data-composition-src="compositions/word-2.html"
+        data-start="15.24" data-duration="5.96" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-3" data-composition-id="word-3" data-composition-src="compositions/word-3.html"
+        data-start="21.20" data-duration="6.12" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-4" data-composition-id="word-4" data-composition-src="compositions/word-4.html"
+        data-start="27.32" data-duration="6.07" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-5" data-composition-id="word-5" data-composition-src="compositions/word-5.html"
+        data-start="33.39" data-duration="6.42" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-6" data-composition-id="word-6" data-composition-src="compositions/word-6.html"
+        data-start="39.81" data-duration="6.26" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-7" data-composition-id="word-7" data-composition-src="compositions/word-7.html"
+        data-start="46.07" data-duration="7.52" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-8" data-composition-id="word-8" data-composition-src="compositions/word-8.html"
+        data-start="53.59" data-duration="6.61" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="table" data-composition-id="table" data-composition-src="compositions/table.html"
+        data-start="60.20" data-duration="8.30" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="68.50" data-duration="5.98" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <audio id="a-intro-0" class="clip" src="assets/narracion/01.mp3" data-start="0.15" data-duration="2.76" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-0" class="clip" src="assets/audio/excuse-me-201233ad12aa4311.mp3" data-start="9.57" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-1" class="clip" src="assets/audio/excuse-me-where-is-the-bank-bd9ef65ed65fcb9a.mp3" data-start="11.09" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-0" class="clip" src="assets/audio/turn-left-404fbec31641eb3c.mp3" data-start="15.64" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-1" class="clip" src="assets/audio/turn-left-at-the-bank-8d1ed7414022a0fb.mp3" data-start="17.06" data-duration="1.22" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-0" class="clip" src="assets/audio/turn-right-caade21282375b12.mp3" data-start="21.60" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-1" class="clip" src="assets/audio/turn-right-at-the-park-bf54ea5387db22f1.mp3" data-start="23.17" data-duration="1.04" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-0" class="clip" src="assets/audio/go-straight-on-ef8d1dad68cd778a.mp3" data-start="27.72" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-1" class="clip" src="assets/audio/go-straight-on-for-two-minutes-cc34db97267304a3.mp3" data-start="29.24" data-duration="1.51" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-0" class="clip" src="assets/audio/next-to-7fe2e5de755901fb.mp3" data-start="33.79" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-1" class="clip" src="assets/audio/the-bank-is-next-to-the-school-fc1da2c12ea4428b.mp3" data-start="35.31" data-duration="1.64" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-0" class="clip" src="assets/audio/opposite-65191434820cda59.mp3" data-start="40.21" data-duration="0.80" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-1" class="clip" src="assets/audio/the-pharmacy-is-opposite-the-park-eced85943412cd72.mp3" data-start="41.57" data-duration="1.98" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-0" class="clip" src="assets/audio/between-845ba1227229f881.mp3" data-start="46.47" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-1" class="clip" src="assets/audio/the-caf-is-between-the-bank-and-the-stat-2eeaef179d7ab5c6.mp3" data-start="48.04" data-duration="2.47" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-0" class="clip" src="assets/audio/map-d2e9e4bfb1999c43.mp3" data-start="53.99" data-duration="0.80" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-1" class="clip" src="assets/audio/i-have-a-map-of-the-town-3d0e18694e723211.mp3" data-start="55.35" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-outro-0" class="clip" src="assets/narracion/12.mp3" data-start="68.65" data-duration="4.77" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

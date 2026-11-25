@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* free english video standard: kalexnolasco tokens (keep in sync with packages/ui/tokens.css). */
+      :root {
+        --bg: #f3f4f1;
+        --surface: #fbfbf9;
+        --ink: #0b0f0c;
+        --text-muted: #4a524c;
+        --accent: #0b7a3e;
+        --signal: #f7c948;
+        --pg-yellow: #f7c948;
+        --pg-coral: #ef6a4c;
+        --pg-blue: #3a78f2;
+        --pg-violet: #8a63d2;
+        --pg-orange: #f28c28;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="81.77" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0.00" data-duration="3.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html"
+        data-start="3.67" data-duration="7.00" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-1" data-composition-id="word-1" data-composition-src="compositions/word-1.html"
+        data-start="10.67" data-duration="6.37" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-2" data-composition-id="word-2" data-composition-src="compositions/word-2.html"
+        data-start="17.04" data-duration="6.95" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-3" data-composition-id="word-3" data-composition-src="compositions/word-3.html"
+        data-start="23.99" data-duration="6.42" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-4" data-composition-id="word-4" data-composition-src="compositions/word-4.html"
+        data-start="30.41" data-duration="6.12" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-5" data-composition-id="word-5" data-composition-src="compositions/word-5.html"
+        data-start="36.53" data-duration="6.13" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-6" data-composition-id="word-6" data-composition-src="compositions/word-6.html"
+        data-start="42.66" data-duration="5.72" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-7" data-composition-id="word-7" data-composition-src="compositions/word-7.html"
+        data-start="48.38" data-duration="6.12" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-8" data-composition-id="word-8" data-composition-src="compositions/word-8.html"
+        data-start="54.50" data-duration="6.42" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-9" data-composition-id="word-9" data-composition-src="compositions/word-9.html"
+        data-start="60.92" data-duration="6.31" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="table" data-composition-id="table" data-composition-src="compositions/table.html"
+        data-start="67.23" data-duration="8.56" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="75.79" data-duration="5.98" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <audio id="a-intro-0" class="clip" src="assets/narracion/01.mp3" data-start="0.15" data-duration="2.76" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-0" class="clip" src="assets/audio/bank-5d874783e8b4b7a2.mp3" data-start="11.07" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-1" class="clip" src="assets/audio/the-bank-is-near-the-park-f2bdf65aeb0fcf9d.mp3" data-start="12.54" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-0" class="clip" src="assets/audio/supermarket-1e9c3939ca254b19.mp3" data-start="17.44" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-1" class="clip" src="assets/audio/i-go-to-the-supermarket-on-saturday-5280acf7b57bd2ee.mp3" data-start="19.14" data-duration="2.03" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-0" class="clip" src="assets/audio/hospital-857c4104e5b8e71f.mp3" data-start="24.39" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-1" class="clip" src="assets/audio/my-sister-works-in-a-hospital-f4316e25f86c9f78.mp3" data-start="25.91" data-duration="1.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-0" class="clip" src="assets/audio/school-70d45420212223ec.mp3" data-start="30.81" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-1" class="clip" src="assets/audio/the-children-are-at-school-680e1763f5318bad.mp3" data-start="32.38" data-duration="1.51" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-0" class="clip" src="assets/audio/park-44d030a2da9735fb.mp3" data-start="36.93" data-duration="0.67" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-1" class="clip" src="assets/audio/we-have-lunch-in-the-park-716e5311c76fa356.mp3" data-start="38.16" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-0" class="clip" src="assets/audio/station-8913d785cf2cb2cd.mp3" data-start="43.06" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-1" class="clip" src="assets/audio/where-is-the-station-96ed4665c101cd5e.mp3" data-start="44.58" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-0" class="clip" src="assets/audio/restaurant-31f8a87a2c4c6368.mp3" data-start="48.78" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-1" class="clip" src="assets/audio/is-there-a-restaurant-near-here-d7d2ee6b4c0601b1.mp3" data-start="50.35" data-duration="1.51" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-0" class="clip" src="assets/audio/pharmacy-59571e628d899f3a.mp3" data-start="54.90" data-duration="0.96" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-1" class="clip" src="assets/audio/there-is-a-pharmacy-in-my-street-fe0fe9314824e85b.mp3" data-start="56.42" data-duration="1.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-9-0" class="clip" src="assets/audio/there-are-353ff08f123b483d.mp3" data-start="61.32" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-9-1" class="clip" src="assets/audio/there-are-two-parks-in-my-town-1b7e8f0d78d87222.mp3" data-start="62.74" data-duration="1.61" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-outro-0" class="clip" src="assets/narracion/13.mp3" data-start="75.94" data-duration="4.77" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

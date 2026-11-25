@@ -1,0 +1,45 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: "Martian Mono";
+      src: url("assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 800;
+    }
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 160px; background: var(--bg); color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; }
+    .label { font-family: "Martian Mono", monospace; font-size: 30px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); }
+    .rows { margin-top: 24px; }
+    .row { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.4fr); align-items: baseline; gap: 40px; padding: 15px 0;
+      border-bottom: 3px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+    .row.head { padding-top: 0; }
+    .h { font-family: "Martian Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted); }
+    .es { font-family: "Martian Mono", monospace; font-size: 28px; color: var(--text-muted); }
+    .en { font-size: 52px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--accent); }
+    .en b { color: var(--ink); }
+    .note { margin-top: 40px; font-size: 40px; font-weight: 600; max-width: 1600px; }
+    .note b { background: color-mix(in srgb, var(--pg-yellow) 45%, transparent); padding: 2px 12px; border-radius: 10px; }
+  </style>
+  <div id="root" data-composition-id="table" data-width="1920" data-height="1080">
+    <div class="rows">
+      <div class="row head"><span class="h">Frase</span><span class="h">Pregunta</span></div>
+      <div class="row"><span class="en">You like coffee.</span><span class="en"><b>Do</b> you like coffee?</span></div>
+      <div class="row"><span class="en">You work at night.</span><span class="en"><b>Do</b> you work at night?</span></div>
+      <div class="row"><span class="en">They have dinner at nine.</span><span class="en"><b>Do</b> they have dinner at nine?</span></div>
+    </div>
+    <div class="note" data-hold>Con el verbo <b>to be</b> no se usa «do». Se dice <b>Are you tired?</b>, nunca «Do you are tired?».</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".row", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.50 }, 0.2);
+    tl.fromTo(".note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.90);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 7.49);
+    window.__timelines["table"] = tl;
+  </script>
+</template>

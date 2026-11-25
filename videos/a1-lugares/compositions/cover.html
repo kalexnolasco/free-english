@@ -1,0 +1,42 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: "Martian Mono";
+      src: url("assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 800;
+    }
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 160px; background: var(--bg); color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; }
+    .label { font-family: "Martian Mono", monospace; font-size: 30px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); }
+    .title { font-size: 180px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; margin: 24px 0; }
+    .summary { font-size: 48px; font-weight: 600; max-width: 1400px; }
+    ul { margin-top: 48px; list-style: none; font-family: "Martian Mono", monospace; font-size: 32px; }
+    li { margin: 14px 0; padding-left: 44px; position: relative; }
+    li::before { content: ""; position: absolute; left: 0; top: 0.35em; width: 22px; height: 22px;
+      border-radius: 6px; background: var(--accent); }
+  </style>
+  <div id="root" data-composition-id="cover" data-width="1920" data-height="1080">
+    <div class="label">Lección 09 · A1</div>
+    <div class="title">Places in town</div>
+    <div class="summary">Nombra los sitios de tu ciudad y di qué hay y qué no hay con «there is» y «there are».</div>
+    <ul data-hold>
+      <li>Nombrar los lugares más comunes de una ciudad.</li>
+      <li>Decir qué hay con «there is» y «there are».</li>
+      <li>Preguntar dónde está un sitio.</li>
+    </ul>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
+    tl.fromTo(".summary", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.5);
+    tl.fromTo("li", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.3 }, 1.0);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 6.65);
+    window.__timelines["cover"] = tl;
+  </script>
+</template>

@@ -1,0 +1,63 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: "Martian Mono";
+      src: url("assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 800;
+    }
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 160px; background: var(--bg); color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; }
+    .label { font-family: "Martian Mono", monospace; font-size: 30px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); }
+    .top { display: flex; align-items: center; gap: 72px; margin: 28px 0 64px; }
+    .term { font-weight: 800; letter-spacing: -0.05em; line-height: 0.95; }
+    .es { font-family: "Martian Mono", monospace; font-size: 40px; color: var(--accent); margin-top: 18px; }
+    .picto { flex: none; width: 300px; height: 300px; color: var(--ink); background: var(--surface);
+      border-radius: 40px; padding: 24px; }
+    .sentence { display: flex; flex-wrap: wrap; gap: 22px; font-size: 76px; font-weight: 700; }
+    .part { display: flex; flex-direction: column; align-items: flex-start; }
+    .part span { padding: 6px 18px; border-radius: 16px; }
+    .part small { font-family: "Martian Mono", monospace; font-size: 30px; font-weight: 500;
+      color: var(--text-muted); margin: 14px 0 0 18px; }
+    .c0 span { background: color-mix(in srgb, var(--accent) 18%, transparent); }
+    .c1 span { background: color-mix(in srgb, var(--pg-yellow) 40%, transparent); }
+    .c2 span { background: color-mix(in srgb, var(--pg-blue) 20%, transparent); }
+    .c3 span { background: color-mix(in srgb, var(--pg-coral) 22%, transparent); }
+    .c4 span { background: color-mix(in srgb, var(--pg-violet) 20%, transparent); }
+    .caption { position: absolute; left: 0; right: 0; bottom: 70px; text-align: center; font-size: 40px;
+      font-weight: 600; }
+    .caption span { background: var(--ink); color: var(--surface); padding: 10px 26px; border-radius: 14px; }
+  </style>
+  <div id="root" data-composition-id="word-1" data-width="1920" data-height="1080">
+    <div class="label">Lección 02 · Numbers 0–20 · 1/10</div>
+    <div class="top" data-hold>
+      <div><div class="term" style="font-size: 220px">one</div>
+        <div class="es">uno</div></div>
+      <svg class="picto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img"><title>one</title><style>.pg-a{fill:var(--accent,#0b7a3e)}.pg-s{fill:var(--pg-yellow,#f7c948)}.pg-r{fill:var(--pg-coral,#ef6a4c)}.pg-b{fill:var(--pg-blue,#3a78f2)}.pg-v{fill:var(--pg-violet,#8a63d2)}.pg-o{fill:var(--pg-orange,#f28c28)}.pg-p{fill:var(--surface,#fff)}.pg-k{fill:currentColor;stroke:none}.pg-lo{opacity:.42}.pg-n{fill:none}.pg-t{fill:currentColor;stroke:none;font-weight:700;font-family:inherit;text-anchor:middle}.pg-ta{fill:var(--accent,#0b7a3e);stroke:none;font-weight:700;font-family:inherit;text-anchor:middle}</style><text class="pg-t" x="60" y="56" font-size="52">1</text><circle class="pg-a" stroke-width="2" cx="20" cy="76" r="6.5"/></svg>
+
+    </div>
+    <div class="sentence">
+      <div class="part c0"><span>I</span><small>yo</small></div>
+      <div class="part c1"><span>have</span><small>tengo</small></div>
+      <div class="part c2"><span>one</span><small>un</small></div>
+      <div class="part c3"><span>brother.</span><small>hermano</small></div>
+    </div>
+    <div class="caption"><span>Tengo un hermano.</span></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".term", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, 0.05);
+    tl.fromTo(".picto", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, 0.2);
+    tl.fromTo(".es", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.00);
+    tl.fromTo(".part span", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.35, stagger: 0.2 }, 1.50);
+    tl.fromTo(".part small", { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.3, stagger: 0.15 }, 2.50);
+    tl.fromTo(".caption", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.50);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 4.95);
+    window.__timelines["word-1"] = tl;
+  </script>
+</template>

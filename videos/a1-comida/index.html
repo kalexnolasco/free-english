@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      /* free english video standard: kalexnolasco tokens (keep in sync with packages/ui/tokens.css). */
+      :root {
+        --bg: #f3f4f1;
+        --surface: #fbfbf9;
+        --ink: #0b0f0c;
+        --text-muted: #4a524c;
+        --accent: #0b7a3e;
+        --signal: #f7c948;
+        --pg-yellow: #f7c948;
+        --pg-coral: #ef6a4c;
+        --pg-blue: #3a78f2;
+        --pg-violet: #8a63d2;
+        --pg-orange: #f28c28;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--bg); }
+    </style>
+  </head>
+  <body>
+    <div id="main" data-composition-id="main" data-start="0" data-duration="83.60" data-width="1920" data-height="1080">
+      <div id="intro" data-composition-id="intro" data-composition-src="compositions/intro.html"
+        data-start="0.00" data-duration="3.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="cover" data-composition-id="cover" data-composition-src="compositions/cover.html"
+        data-start="3.67" data-duration="6.22" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-1" data-composition-id="word-1" data-composition-src="compositions/word-1.html"
+        data-start="9.89" data-duration="6.02" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-2" data-composition-id="word-2" data-composition-src="compositions/word-2.html"
+        data-start="15.91" data-duration="5.96" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-3" data-composition-id="word-3" data-composition-src="compositions/word-3.html"
+        data-start="21.87" data-duration="5.61" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-4" data-composition-id="word-4" data-composition-src="compositions/word-4.html"
+        data-start="27.48" data-duration="5.61" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-5" data-composition-id="word-5" data-composition-src="compositions/word-5.html"
+        data-start="33.09" data-duration="6.47" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-6" data-composition-id="word-6" data-composition-src="compositions/word-6.html"
+        data-start="39.56" data-duration="5.00" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-7" data-composition-id="word-7" data-composition-src="compositions/word-7.html"
+        data-start="44.56" data-duration="6.15" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-8" data-composition-id="word-8" data-composition-src="compositions/word-8.html"
+        data-start="50.71" data-duration="5.73" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-9" data-composition-id="word-9" data-composition-src="compositions/word-9.html"
+        data-start="56.44" data-duration="5.13" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="word-10" data-composition-id="word-10" data-composition-src="compositions/word-10.html"
+        data-start="61.57" data-duration="5.67" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="table" data-composition-id="table" data-composition-src="compositions/table.html"
+        data-start="67.24" data-duration="10.38" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <div id="outro" data-composition-id="outro" data-composition-src="compositions/outro.html"
+        data-start="77.62" data-duration="5.98" data-track-index="0" data-width="1920" data-height="1080"></div>
+      <audio id="a-intro-0" class="clip" src="assets/narracion/01.mp3" data-start="0.15" data-duration="2.76" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-0" class="clip" src="assets/audio/water-d2effe5256470f5a.mp3" data-start="10.29" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-1-1" class="clip" src="assets/audio/a-glass-of-water-please-281c5c65ddaa4830.mp3" data-start="11.76" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-0" class="clip" src="assets/audio/bread-d280226ec8cc38f8.mp3" data-start="16.31" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-2-1" class="clip" src="assets/audio/i-have-bread-for-breakfast-cd74df3569446fe5.mp3" data-start="17.73" data-duration="1.51" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-0" class="clip" src="assets/audio/coffee-33370e27c399f8f6.mp3" data-start="22.27" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-3-1" class="clip" src="assets/audio/coffee-with-milk-please-c820011353f01ecb.mp3" data-start="23.69" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-0" class="clip" src="assets/audio/milk-8e2302c8e2c46e41.mp3" data-start="27.88" data-duration="0.85" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-4-1" class="clip" src="assets/audio/the-milk-is-cold-1d47048f96a37792.mp3" data-start="29.30" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-0" class="clip" src="assets/audio/apple-45bf0629d0773fdc.mp3" data-start="33.49" data-duration="1.01" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-5-1" class="clip" src="assets/audio/i-have-an-apple-every-day-a6edce9472db3c8c.mp3" data-start="35.06" data-duration="1.43" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-0" class="clip" src="assets/audio/egg-4de0f94a2eab2328.mp3" data-start="39.96" data-duration="0.59" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-6-1" class="clip" src="assets/audio/two-eggs-please-360b5361e6614635.mp3" data-start="41.11" data-duration="1.14" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-0" class="clip" src="assets/audio/chicken-c4bd6fee7f08dd27.mp3" data-start="44.96" data-duration="1.04" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-7-1" class="clip" src="assets/audio/chicken-and-rice-for-lunch-33657249ab978eb6.mp3" data-start="46.56" data-duration="1.38" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-0" class="clip" src="assets/audio/rice-03fa4bf26a0d9bd4.mp3" data-start="51.11" data-duration="0.62" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-8-1" class="clip" src="assets/audio/we-have-rice-at-home-6c1a45c128fb1c57.mp3" data-start="52.29" data-duration="1.61" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-9-0" class="clip" src="assets/audio/i-like-4c5d6d4d7a67689f.mp3" data-start="56.84" data-duration="0.72" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-9-1" class="clip" src="assets/audio/i-like-coffee-e0779a98f929e9d2.mp3" data-start="58.12" data-duration="1.09" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-10-0" class="clip" src="assets/audio/i-don-t-like-28798938801d5427.mp3" data-start="61.97" data-duration="0.91" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-word-10-1" class="clip" src="assets/audio/i-don-t-like-milk-3ed4dfb30ba0be42.mp3" data-start="63.44" data-duration="1.27" data-track-index="1" data-volume="1"></audio>
+      <audio id="a-outro-0" class="clip" src="assets/narracion/14.mp3" data-start="77.77" data-duration="4.77" data-track-index="1" data-volume="1"></audio>
+    </div>
+    <script>
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: "Martian Mono";
+      src: url("assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 800;
+    }
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 160px; background: var(--bg); color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; }
+    .label { font-family: "Martian Mono", monospace; font-size: 30px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); }
+    .rows { margin-top: 24px; }
+    .row { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr) minmax(0, 0.8fr) minmax(0, 1.4fr); align-items: baseline; gap: 40px; padding: 12px 0;
+      border-bottom: 3px solid color-mix(in srgb, var(--ink) 12%, transparent); }
+    .row.head { padding-top: 0; }
+    .h { font-family: "Martian Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted); }
+    .es { font-family: "Martian Mono", monospace; font-size: 28px; color: var(--text-muted); }
+    .en { font-size: 40px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--accent); }
+    .en b { color: var(--ink); }
+    .note { margin-top: 40px; font-size: 40px; font-weight: 600; max-width: 1600px; }
+    .note b { background: color-mix(in srgb, var(--pg-yellow) 45%, transparent); padding: 2px 12px; border-radius: 10px; }
+  </style>
+  <div id="root" data-composition-id="table" data-width="1920" data-height="1080">
+    <div class="rows">
+      <div class="row head"><span class="h">Número</span><span class="h">Inglés</span><span class="h">Número</span><span class="h">Inglés</span></div>
+      <div class="row"><span class="es">0</span><span class="en">zero</span><span class="es">11</span><span class="en">eleven</span></div>
+      <div class="row"><span class="es">1</span><span class="en">one</span><span class="es">12</span><span class="en">twelve</span></div>
+      <div class="row"><span class="es">2</span><span class="en">two</span><span class="es">13</span><span class="en">thirteen</span></div>
+      <div class="row"><span class="es">3</span><span class="en">three</span><span class="es">14</span><span class="en">fourteen</span></div>
+      <div class="row"><span class="es">4</span><span class="en">four</span><span class="es">15</span><span class="en">fifteen</span></div>
+      <div class="row"><span class="es">5</span><span class="en">five</span><span class="es">16</span><span class="en">sixteen</span></div>
+      <div class="row"><span class="es">6</span><span class="en">six</span><span class="es">17</span><span class="en">seventeen</span></div>
+      <div class="row"><span class="es">7</span><span class="en">seven</span><span class="es">18</span><span class="en">eighteen</span></div>
+      <div class="row"><span class="es">8</span><span class="en">eight</span><span class="es">19</span><span class="en">nineteen</span></div>
+      <div class="row"><span class="es">9</span><span class="en">nine</span><span class="es">20</span><span class="en">twenty</span></div>
+      <div class="row"><span class="es">10</span><span class="en">ten</span><span class="es"></span><span class="en"></span></div>
+    </div>
+    <div class="note" data-hold>En inglés la edad se dice con el verbo <b>to be</b>: «I&#x27;m twenty», que palabra por palabra es «yo soy veinte». Nunca «I have twenty years».</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".row", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.27 }, 0.2);
+    tl.fromTo(".note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.40);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 10.81);
+    window.__timelines["table"] = tl;
+  </script>
+</template>

@@ -132,7 +132,7 @@ def cover_scene(meta: dict, number: int, lead: float = 0.0) -> tuple[str, Scene]
     js = """    tl.fromTo(".title", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.1);
     tl.fromTo(".summary", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.5);
     tl.fromTo("li", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.3 }, 1.0);"""
-    duration = max(5.5, lead + 1.2)
+    duration = max(5.5, 0.26 * len(str(meta["summary"]).split()) + 1.8, lead + 1.2)
     return composition("cover", css, body, js + "\n" + fade_out(duration - 0.35)), Scene("cover", duration)
 
 
@@ -182,31 +182,55 @@ def word_scene(
     return composition(cid, WORD_CSS, body, js), Scene(cid, round(end, 2), tuple(audio))
 
 
+SPANISH_HEADERS = {"español", "persona", "número", "reloj", "momento", "indicación"}
+
+
+def rich(text: str) -> str:
+    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(text))
+
+
 def table_scene(body_md: str, lead: float = 0.0) -> tuple[str, Scene] | None:
+    """The lesson body's first table, any number of columns; Spanish columns in mono, English in green."""
     rows = [r for r in body_md.splitlines() if r.startswith("|")]
     if len(rows) < 3:
         return None
     cells = [[c.strip() for c in r.strip("|").split("|")] for r in rows]
-    head, data = cells[0], [c for c in cells[2:] if len(c) == 2]
+    head = cells[0]
+    data = [c for c in cells[2:] if len(c) == len(head)]
+    spanish = [h.lower() in SPANISH_HEADERS for h in head]
+    # English cells set the size: the widest row has to fit 1600 px, and many rows need a smaller face.
+    widest = max(sum(len(re.sub(r"\*", "", c)) for c, es in zip(row, spanish, strict=True) if not es) for row in data)
+    by_rows = 84 if len(data) <= 4 else 56 if len(data) <= 8 else 40
+    share = sum(1.4 for es in spanish if not es) / sum(0.8 if es else 1.4 for es in spanish)
+    size = max(30, min(by_rows, int(1600 * share / (0.58 * max(widest, 1)))))
+    pad = max(8, min(26, int(size * 0.3)))
+    template = " ".join("minmax(0, 0.8fr)" if es else "minmax(0, 1.4fr)" for es in spanish)
+    heads = "".join(f'<span class="h">{esc(h)}</span>' for h in head)
+    body_rows = "\n".join('      <div class="row">' + "".join(f'<span class="{"es" if es else "en"}">{rich(c)}</span>' for c, es in zip(row, spanish, strict=True)) + "</div>" for row in data)
     note = next((line[1:].strip() for line in body_md.splitlines() if line.startswith(">")), "")
-    note = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", esc(note))
-    trs = "\n".join(f'      <div class="row"><span class="es">{esc(a)}</span><span class="en">{esc(b)}</span></div>' for a, b in data)
-    css = """    .rows { margin-top: 40px; }
-    .row { display: flex; justify-content: space-between; align-items: baseline; gap: 40px; padding: 26px 0;
-      border-bottom: 3px solid color-mix(in srgb, var(--ink) 12%, transparent); }
-    .row .es { font-family: "Martian Mono", monospace; font-size: 32px; color: var(--text-muted); }
-    .row .en { font-size: 84px; font-weight: 800; letter-spacing: -0.03em; color: var(--accent); }
-    .note { margin-top: 48px; font-size: 40px; font-weight: 600; }
-    .note b { background: color-mix(in srgb, var(--pg-yellow) 45%, transparent); padding: 2px 12px; border-radius: 10px; }"""
-    body = f"""    <div class="label">{esc(head[0])} → {esc(head[1])}</div>
-    <div class="rows">
-{trs}
+    css = f"""    .rows {{ margin-top: 24px; }}
+    .row {{ display: grid; grid-template-columns: {template}; align-items: baseline; gap: 40px; padding: {pad}px 0;
+      border-bottom: 3px solid color-mix(in srgb, var(--ink) 12%, transparent); }}
+    .row.head {{ padding-top: 0; }}
+    .h {{ font-family: "Martian Mono", monospace; font-size: 28px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--text-muted); }}
+    .es {{ font-family: "Martian Mono", monospace; font-size: {max(28, min(36, int(size * 0.5)))}px; color: var(--text-muted); }}
+    .en {{ font-size: {size}px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.05; color: var(--accent); }}
+    .en b {{ color: var(--ink); }}
+    .note {{ margin-top: 40px; font-size: 40px; font-weight: 600; max-width: 1600px; }}
+    .note b {{ background: color-mix(in srgb, var(--pg-yellow) 45%, transparent); padding: 2px 12px; border-radius: 10px; }}"""
+    body = f"""    <div class="rows">
+      <div class="row head">{heads}</div>
+{body_rows}
     </div>
-    <div class="note" data-hold>{note}</div>"""
-    js = """    tl.fromTo(".row", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.4, stagger: 0.5 }, 0.2);
-    tl.fromTo(".note", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.0);"""
-    duration = max(7.0, lead + 1.2)
-    return composition("table", css, body, js + "\n" + fade_out(duration - 0.35)), Scene("table", duration)
+    <div class="note" data-hold>{rich(note)}</div>"""
+    stagger = min(0.5, 3.0 / len(data))
+    note_at = 0.4 + stagger * len(data)
+    js = f"""    tl.fromTo(".row", {{ opacity: 0, y: 24 }}, {{ opacity: 1, y: 0, duration: 0.4, stagger: {stagger:.2f} }}, 0.2);
+    tl.fromTo(".note", {{ opacity: 0 }}, {{ opacity: 1, duration: 0.4 }}, {note_at:.2f});"""
+    reading = 0.26 * len(note.split()) + 1.0  # check's line_unread floor, with margin
+    duration = max(note_at + max(4.5, reading), lead + 1.2)
+    return composition("table", css, body, js + "\n" + fade_out(duration - 0.35)), Scene("table", round(duration, 2))
 
 
 def narration(out: Path, *, record: bool, pay: bool) -> list[tuple[str, float] | None]:
@@ -217,6 +241,16 @@ def narration(out: Path, *, record: bool, pay: bool) -> list[tuple[str, float] |
     lines = [line.strip() for line in script.read_text(encoding="utf-8").splitlines() if line.strip()]
     folder = out / "assets" / "narracion"
     folder.mkdir(parents=True, exist_ok=True)
+    recorded = {}  # the same sentence recorded for another video (welcome, farewell) is copied, not paid again
+    for other in (ROOT / "videos").glob("*/narracion.txt"):
+        for k, line in enumerate(x.strip() for x in other.read_text(encoding="utf-8").splitlines() if x.strip()):
+            f = other.parent / "assets" / "narracion" / f"{k + 1:02d}.mp3"
+            if f.exists():
+                recorded.setdefault(line, f)
+    for i, line in enumerate(lines):
+        target = folder / f"{i + 1:02d}.mp3"
+        if not target.exists() and line in recorded:
+            shutil.copy2(recorded[line], target)
     missing = [(i, line) for i, line in enumerate(lines) if not (folder / f"{i + 1:02d}.mp3").exists()]
     if record and missing:
         from free_english_media.openrouter import OpenRouterProvider, estimate

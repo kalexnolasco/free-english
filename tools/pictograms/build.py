@@ -368,7 +368,7 @@ def build() -> None:
         '<rect class="pg-s" x="64" y="16" width="12" height="36" rx="6" transform="rotate(15 70 34)"/><circle class="pg-r" cx="46" cy="40" r="9"/><path class="pg-o" d="M24 46h72l6 60H18Z"/><path class="pg-n" d="M44 56V42a16 16 0 0 1 32 0V56"/>',
         co,
     )
-    picto("expensive", "expensive", "caro", tag("pg-r", "€€€", 22, light=True), co)
+    picto("expensive", "expensive", "caro", tag("pg-r", "€€€", 22), co)
     picto("cheap", "cheap", "barato", tag("pg-a", "€", 30, light=True), co)
     shirt = '<path class="pg-a" d="M40 20L14 34l10 22l12 -6V104h48V50l12 6l10 -22L80 20q-20 14 -40 0Z"/><text class="pg-t" style="fill:var(--surface,#fff)" x="60" y="86" font-size="30">M</text>'
     picto("size", "size", "talla", shirt, co)

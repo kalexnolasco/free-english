@@ -1,0 +1,35 @@
+<template>
+  <style>
+    @font-face {
+      font-family: "Bricolage Grotesque";
+      src: url("assets/fonts/bricolage-grotesque-latin-wght-normal.woff2") format("woff2");
+      font-weight: 200 800;
+    }
+    @font-face {
+      font-family: "Martian Mono";
+      src: url("assets/fonts/martian-mono-latin-wght-normal.woff2") format("woff2");
+      font-weight: 100 800;
+    }
+    #root { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center;
+      padding: 0 160px; background: var(--bg); color: var(--ink); font-family: "Bricolage Grotesque", sans-serif; }
+    .label { font-family: "Martian Mono", monospace; font-size: 30px; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--text-muted); }
+    .brand { transform-origin: left; font-size: 200px; font-weight: 800; letter-spacing: -0.05em; line-height: 0.9; }
+    .brand b { color: var(--accent); font-weight: 800; }
+    .bar { width: 420px; height: 18px; background: var(--accent); margin: 48px 0 36px; transform-origin: left; }
+    .by { font-family: "Martian Mono", monospace; font-size: 34px; color: var(--text-muted); }
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080">
+    <div class="brand">free <b>english</b></div>
+    <div class="bar"></div>
+    <div class="by">por kalexnolasco</div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(".brand", { scale: 0.94 }, { scale: 1, duration: 0.8, ease: "power3.out" }, 0);
+    tl.fromTo(".bar", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, 0.5);
+    tl.fromTo(".by", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.9);
+    tl.fromTo("#root", { opacity: 1 }, { opacity: 0, duration: 0.3 }, 3.32);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>
