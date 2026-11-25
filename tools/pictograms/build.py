@@ -272,6 +272,110 @@ def build() -> None:
     picto("when", "When…?", "¿cuándo…?", clock(10, 10, cx=66, cy=68, r=36) + bubble(2, 2, "?", 26), qs)
     picto("do-they", "Do they…?", "¿ellos…? (pregunta)", ground() + person(18, 56, hi=False) + go(32) + person(66, 62, "woman") + person(98, 66, "man") + bubble(2, 2, "do?", 44), qs)
 
+    # Places in town
+    ci = "Ciudad"
+    columns = "".join(f'<rect class="pg-p" x="{x}" y="46" width="12" height="46"/>' for x in (22, 43, 65, 86))
+    picto("bank", "bank", "banco", '<path class="pg-s" d="M12 42L60 14L108 42Z"/><text class="pg-t" x="60" y="38" font-size="16">€</text>' + columns + '<rect class="pg-a" x="12" y="92" width="96" height="12"/>', ci)
+    cart_items = '<circle class="pg-r" cx="50" cy="32" r="9"/><rect class="pg-o" x="66" y="20" width="14" height="22" rx="3"/>'
+    cart = '<path class="pg-a" d="M30 40H102L92 78H36Z"/><path class="pg-n" stroke-width="4" d="M8 26h14l14 52h56"/><circle class="pg-k" cx="44" cy="94" r="7"/><circle class="pg-k" cx="86" cy="94" r="7"/>'
+    picto("supermarket", "supermarket", "supermercado", cart_items + cart, ci)
+    cross = '<path class="pg-r" d="M53 38h14v11h11v14h-11v11h-14v-11h-11v-14h11Z"/>'
+    picto("hospital", "hospital", "hospital", ground() + '<rect class="pg-p" x="18" y="28" width="84" height="76"/>' + cross + '<rect class="pg-b" x="50" y="82" width="20" height="22"/>', ci)
+    school = (
+        '<path class="pg-n" d="M60 28V8"/><path class="pg-a" d="M60 8h16l-4 5l4 5H60Z"/><path class="pg-o" d="M20 54V104H100V54"/><path class="pg-r" d="M12 58L60 28L108 58Z"/>'
+        '<circle class="pg-p" cx="60" cy="46" r="7"/><rect class="pg-p" x="28" y="66" width="14" height="14"/><rect class="pg-p" x="78" y="66" width="14" height="14"/><rect class="pg-b" x="51" y="78" width="18" height="26"/>'
+    )
+    picto("school", "school", "colegio", ground() + school, ci)
+    bench = '<path class="pg-n" stroke-width="4" d="M66 84H110M70 84V104M106 84V104M66 74H110"/>'
+    picto("park", "park", "parque", ground() + '<path class="pg-o" d="M34 70h10v34H34Z"/><circle class="pg-a" cx="39" cy="48" r="26"/>' + bench, ci)
+    train = '<rect class="pg-b" x="28" y="12" width="64" height="78" rx="14"/><rect class="pg-p" x="36" y="22" width="48" height="26" rx="4"/><circle class="pg-s" cx="42" cy="72" r="6"/><circle class="pg-s" cx="78" cy="72" r="6"/>'
+    picto("station", "station", "estación", train + '<path class="pg-n" d="M40 90L28 112M80 90L92 112M33 104H87"/>', ci)
+    cloche = '<path class="pg-a" d="M18 86h84l-6 12H24Z"/><path class="pg-p" d="M22 80a38 38 0 0 1 76 0Z"/><path class="pg-n" d="M14 80H106"/><circle class="pg-s" cx="60" cy="37" r="5"/>'
+    picto("restaurant", "restaurant", "restaurante", cloche, ci)
+    picto("pharmacy", "pharmacy", "farmacia", '<rect class="pg-p" x="20" y="22" width="80" height="80" rx="10"/><path class="pg-a" d="M50 34h20v18h18v20h-18v18h-20v-18h-18v-20h18Z"/>', ci)
+    windows = "".join(f'<rect class="pg-p" stroke-width="2" x="{x}" y="{y}" width="7" height="8"/>' for x, y in ((20, 60), (29, 60), (20, 76), (29, 76), (52, 38), (64, 38), (52, 56), (64, 56), (52, 74), (64, 74), (86, 70), (95, 70)))
+    picto("town", "town", "ciudad, pueblo", ground() + '<rect class="pg-b" x="14" y="50" width="26" height="54"/><rect class="pg-s" x="44" y="28" width="32" height="76"/><rect class="pg-r" x="80" y="60" width="26" height="44"/>' + windows, ci)
+
+    # Directions
+    di = "Direcciones"
+    head = 'stroke="none" class="pg-a"'
+    shaft = 'class="pg-n" stroke="var(--accent,#0b7a3e)" stroke-width="12" stroke-linecap="butt"'
+    picto("excuse-me", "Excuse me", "perdone, disculpe", ground() + person(44, 76, arm="up-right") + bubble(72, 6, "?", 26), di)
+    picto("turn-left", "turn left", "gira a la izquierda", f'<path {shaft} d="M78 112V62q0 -16 -16 -16H36"/><path {head} d="M40 24L12 46L40 68Z"/>', di)
+    picto("turn-right", "turn right", "gira a la derecha", f'<path {shaft} d="M42 112V62q0 -16 16 -16H84"/><path {head} d="M80 24L108 46L80 68Z"/>', di)
+    picto("straight-on", "go straight on", "sigue todo recto", f'<path {shaft} d="M60 112V40"/><path {head} d="M36 44L60 12L84 44Z"/>', di)
+    picto("next-to", "next to", "al lado de", ground() + '<rect class="pg-p" x="14" y="50" width="42" height="54"/><rect class="pg-a" x="64" y="50" width="42" height="54"/>', di)
+    road = '<path class="pg-k pg-lo" d="M0 66H120V88H0Z"/><path class="pg-n" stroke="var(--surface,#fff)" stroke-dasharray="8 8" d="M4 77H116"/>'
+    picto("opposite", "opposite", "enfrente de", '<rect class="pg-p" x="30" y="14" width="60" height="44"/>' + road + '<rect class="pg-a" x="30" y="96" width="60" height="20"/>', di)
+    picto("between", "between", "entre", ground() + '<rect class="pg-p" x="8" y="50" width="30" height="54"/><rect class="pg-a" x="45" y="50" width="30" height="54"/><rect class="pg-p" x="82" y="50" width="30" height="54"/>', di)
+    folded = '<path class="pg-p" d="M14 30l30 -10l32 10l30 -10v78l-30 10l-32 -10l-30 10Z"/><path class="pg-n" d="M44 20v78M76 30v78"/>'
+    route = '<path class="pg-n" stroke="var(--pg-orange,#f28c28)" stroke-dasharray="6 6" d="M24 88q20 -30 40 -10t30 -30"/>'
+    picto("map", "map", "mapa", folded + route + '<path class="pg-r" d="M94 56c-6 -8 -10 -12 -10 -18a10 10 0 0 1 20 0c0 6 -4 10 -10 18Z"/>', di)
+
+    # Can and can't
+    po = "Poder"
+    badge_yes = '<circle class="pg-a" cx="92" cy="36" r="16"/><path class="pg-n" stroke="var(--surface,#fff)" stroke-width="5" d="M84 36l6 6l11 -12"/>'
+    badge_no = '<circle class="pg-r" cx="92" cy="36" r="16"/><path class="pg-n" stroke="var(--surface,#fff)" stroke-width="5" d="M86 30l12 12M98 30l-12 12"/>'
+    picto("can", "can", "poder, saber", ground() + person(46, 78) + badge_yes, po)
+    picto("cant", "can't", "no poder, no saber", ground() + person(46, 78) + badge_no, po)
+    swim = '<circle class="pg-p" cx="50" cy="58" r="11"/><path class="pg-a" d="M39 56a11 11 0 0 1 22 0Z"/><path class="pg-b" d="M4 66q14 -8 28 0t28 0t28 0t28 0V112H4Z"/><path class="pg-n" stroke-width="4" d="M64 64q14 -26 30 -8"/>'
+    picto("swim", "swim", "nadar", swim, po)
+    car = (
+        '<path class="pg-a" d="M10 84V70l14 -4l14 -18h40l16 18l16 4v14Z"/><path class="pg-p" d="M43 52h15v14H32Z"/><path class="pg-p" d="M64 52h12l12 14H64Z"/>'
+        '<circle class="pg-k" cx="34" cy="86" r="11"/><circle class="pg-k" cx="88" cy="86" r="11"/><circle class="pg-p" cx="34" cy="86" r="4"/><circle class="pg-p" cx="88" cy="86" r="4"/><path class="pg-n pg-lo" d="M4 100H116"/>'
+    )
+    picto("drive", "drive", "conducir", car, po)
+    steam = '<path class="pg-n" stroke="var(--pg-orange,#f28c28)" d="M44 34q-5 -6 0 -12t0 -12M60 32q-5 -6 0 -12t0 -12M76 34q-5 -6 0 -12t0 -12"/>'
+    pot = '<path class="pg-r" d="M24 58h72v30a14 14 0 0 1 -14 14H38a14 14 0 0 1 -14 -14Z"/><path class="pg-n" d="M24 66h-8M96 66h8M28 58q32 -14 64 0"/><circle class="pg-k" cx="60" cy="48" r="3"/><path class="pg-n" d="M12 110H108"/>'
+    picto("cook", "cook", "cocinar", steam + pot, po)
+    picto("speak", "speak", "hablar", ground() + person(36, 76) + bubble(58, 8, "EN", 44), po)
+    ball = '<circle class="pg-p" cx="60" cy="56" r="36"/><path class="pg-k" d="M60 42l13 9l-5 15h-16l-5 -15Z"/><path class="pg-n" d="M60 42V20M73 51l20 -7M68 66l12 16M52 66l-12 16M47 51l-20 -7"/>'
+    picto("football", "football", "fútbol", '<path class="pg-a" d="M4 100h112v12H4Z"/>' + ball, po)
+    picto(
+        "window", "window", "ventana", '<rect class="pg-b" x="22" y="14" width="76" height="92" rx="4"/><rect class="pg-p" x="30" y="22" width="60" height="76"/>' + sun(44, 39, 5) + '<path class="pg-n" stroke-width="5" d="M60 22V98M30 60H90"/>', po
+    )
+
+    # Shopping
+    co = "Compras"
+
+    def tag(fill: str, text: str, size: int, light: bool = False) -> str:
+        ink = ' style="fill:var(--surface,#fff)"' if light else ""
+        return f'<path class="{fill}" d="M16 62L46 32H100a6 6 0 0 1 6 6v48a6 6 0 0 1 -6 6H46Z"/><circle class="pg-p" cx="38" cy="62" r="6"/><text class="pg-t"{ink} x="76" y="{62 + size // 3}" font-size="{size}">{text}</text>'
+
+    awning = '<path class="pg-r" d="M10 26h100l-6 20H16Z"/><path class="pg-n" stroke="var(--surface,#fff)" stroke-width="5" d="M31 29l-2 14M50 29v14M70 29v14M89 29l2 14"/>'
+    picto(
+        "shop",
+        "shop",
+        "tienda",
+        ground()
+        + '<rect class="pg-p" x="16" y="46" width="88" height="58"/>'
+        + awning
+        + '<rect class="pg-b" x="24" y="60" width="20" height="22"/><rect class="pg-b" x="76" y="60" width="20" height="22"/><rect class="pg-a" x="50" y="70" width="20" height="34"/>',
+        co,
+    )
+    picto("how-much", "How much is it?", "¿Cuánto cuesta?", tag("pg-s", "?", 34), co)
+    picto(
+        "money",
+        "money",
+        "dinero",
+        '<rect class="pg-a" x="10" y="28" width="80" height="50" rx="4"/><circle class="pg-p" cx="50" cy="53" r="12"/><circle class="pg-s" cx="84" cy="82" r="22"/><text class="pg-t" x="84" y="90" font-size="22">€</text>',
+        co,
+    )
+    picto(
+        "buy",
+        "buy",
+        "comprar",
+        '<rect class="pg-s" x="64" y="16" width="12" height="36" rx="6" transform="rotate(15 70 34)"/><circle class="pg-r" cx="46" cy="40" r="9"/><path class="pg-o" d="M24 46h72l6 60H18Z"/><path class="pg-n" d="M44 56V42a16 16 0 0 1 32 0V56"/>',
+        co,
+    )
+    picto("expensive", "expensive", "caro", tag("pg-r", "€€€", 22, light=True), co)
+    picto("cheap", "cheap", "barato", tag("pg-a", "€", 30, light=True), co)
+    shirt = '<path class="pg-a" d="M40 20L14 34l10 22l12 -6V104h48V50l12 6l10 -22L80 20q-20 14 -40 0Z"/><text class="pg-t" style="fill:var(--surface,#fff)" x="60" y="86" font-size="30">M</text>'
+    picto("size", "size", "talla", shirt, co)
+    picto(
+        "card", "card", "tarjeta", '<rect class="pg-b" x="12" y="30" width="96" height="62" rx="8"/><rect class="pg-s" x="24" y="48" width="20" height="16" rx="3"/><path class="pg-n" stroke="var(--surface,#fff)" d="M24 78h14M46 78h14M68 78h14"/>', co
+    )
+
     (OUT / "index.json").write_text(json.dumps(CATALOGUE, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{len(CATALOGUE)} pictograms in {OUT}")
 

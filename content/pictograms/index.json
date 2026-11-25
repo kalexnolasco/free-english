@@ -418,5 +418,170 @@
     "en": "Do they…?",
     "es": "¿ellos…? (pregunta)",
     "group": "Preguntas"
+  },
+  "bank": {
+    "en": "bank",
+    "es": "banco",
+    "group": "Ciudad"
+  },
+  "supermarket": {
+    "en": "supermarket",
+    "es": "supermercado",
+    "group": "Ciudad"
+  },
+  "hospital": {
+    "en": "hospital",
+    "es": "hospital",
+    "group": "Ciudad"
+  },
+  "school": {
+    "en": "school",
+    "es": "colegio",
+    "group": "Ciudad"
+  },
+  "park": {
+    "en": "park",
+    "es": "parque",
+    "group": "Ciudad"
+  },
+  "station": {
+    "en": "station",
+    "es": "estación",
+    "group": "Ciudad"
+  },
+  "restaurant": {
+    "en": "restaurant",
+    "es": "restaurante",
+    "group": "Ciudad"
+  },
+  "pharmacy": {
+    "en": "pharmacy",
+    "es": "farmacia",
+    "group": "Ciudad"
+  },
+  "town": {
+    "en": "town",
+    "es": "ciudad, pueblo",
+    "group": "Ciudad"
+  },
+  "excuse-me": {
+    "en": "Excuse me",
+    "es": "perdone, disculpe",
+    "group": "Direcciones"
+  },
+  "turn-left": {
+    "en": "turn left",
+    "es": "gira a la izquierda",
+    "group": "Direcciones"
+  },
+  "turn-right": {
+    "en": "turn right",
+    "es": "gira a la derecha",
+    "group": "Direcciones"
+  },
+  "straight-on": {
+    "en": "go straight on",
+    "es": "sigue todo recto",
+    "group": "Direcciones"
+  },
+  "next-to": {
+    "en": "next to",
+    "es": "al lado de",
+    "group": "Direcciones"
+  },
+  "opposite": {
+    "en": "opposite",
+    "es": "enfrente de",
+    "group": "Direcciones"
+  },
+  "between": {
+    "en": "between",
+    "es": "entre",
+    "group": "Direcciones"
+  },
+  "map": {
+    "en": "map",
+    "es": "mapa",
+    "group": "Direcciones"
+  },
+  "can": {
+    "en": "can",
+    "es": "poder, saber",
+    "group": "Poder"
+  },
+  "cant": {
+    "en": "can't",
+    "es": "no poder, no saber",
+    "group": "Poder"
+  },
+  "swim": {
+    "en": "swim",
+    "es": "nadar",
+    "group": "Poder"
+  },
+  "drive": {
+    "en": "drive",
+    "es": "conducir",
+    "group": "Poder"
+  },
+  "cook": {
+    "en": "cook",
+    "es": "cocinar",
+    "group": "Poder"
+  },
+  "speak": {
+    "en": "speak",
+    "es": "hablar",
+    "group": "Poder"
+  },
+  "football": {
+    "en": "football",
+    "es": "fútbol",
+    "group": "Poder"
+  },
+  "window": {
+    "en": "window",
+    "es": "ventana",
+    "group": "Poder"
+  },
+  "shop": {
+    "en": "shop",
+    "es": "tienda",
+    "group": "Compras"
+  },
+  "how-much": {
+    "en": "How much is it?",
+    "es": "¿Cuánto cuesta?",
+    "group": "Compras"
+  },
+  "money": {
+    "en": "money",
+    "es": "dinero",
+    "group": "Compras"
+  },
+  "buy": {
+    "en": "buy",
+    "es": "comprar",
+    "group": "Compras"
+  },
+  "expensive": {
+    "en": "expensive",
+    "es": "caro",
+    "group": "Compras"
+  },
+  "cheap": {
+    "en": "cheap",
+    "es": "barato",
+    "group": "Compras"
+  },
+  "size": {
+    "en": "size",
+    "es": "talla",
+    "group": "Compras"
+  },
+  "card": {
+    "en": "card",
+    "es": "tarjeta",
+    "group": "Compras"
   }
 }

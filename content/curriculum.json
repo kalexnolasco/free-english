@@ -7,8 +7,8 @@
   {"id": "06", "month": 2, "month_title": "El día a día", "title": "Daily routine", "title_es": "La rutina diaria", "lesson": "a1-routine"},
   {"id": "07", "month": 2, "month_title": "El día a día", "title": "Food and drink", "title_es": "Comida y bebida", "lesson": "a1-food"},
   {"id": "08", "month": 2, "month_title": "El día a día", "title": "Questions with do", "title_es": "Preguntas con do", "lesson": "a1-do"},
-  {"id": "09", "month": 3, "month_title": "Salir a la calle", "title": "Places in town", "title_es": "Lugares de la ciudad"},
-  {"id": "10", "month": 3, "month_title": "Salir a la calle", "title": "Directions", "title_es": "Cómo llegar"},
-  {"id": "11", "month": 3, "month_title": "Salir a la calle", "title": "Can and can't", "title_es": "Poder y no poder"},
-  {"id": "12", "month": 3, "month_title": "Salir a la calle", "title": "Shopping", "title_es": "Ir de compras"}
+  {"id": "09", "month": 3, "month_title": "Salir a la calle", "title": "Places in town", "title_es": "Lugares de la ciudad", "lesson": "a1-places"},
+  {"id": "10", "month": 3, "month_title": "Salir a la calle", "title": "Directions", "title_es": "Cómo llegar", "lesson": "a1-directions"},
+  {"id": "11", "month": 3, "month_title": "Salir a la calle", "title": "Can and can't", "title_es": "Poder y no poder", "lesson": "a1-can"},
+  {"id": "12", "month": 3, "month_title": "Salir a la calle", "title": "Shopping", "title_es": "Ir de compras", "lesson": "a1-shopping"}
 ]
