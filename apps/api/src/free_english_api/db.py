@@ -1,7 +1,7 @@
 """The learners' database: accounts, sign-ins, sessions and progress (PostgreSQL; SQLite in tests).
 
-The schema is created with `create_all` on start-up. Before the first real deployment it moves to versioned
-migrations; until then a change of a table here means recreating the local database.
+The schema is versioned with Alembic (`migrations/`, run by `python -m free_english_api.migrate`). A change of a
+model here needs a new migration in the same commit; tests/test_migrations.py fails otherwise.
 """
 
 from __future__ import annotations
@@ -93,9 +93,7 @@ class ProgressItem(Base):
 def make_engine(url: str) -> Engine:
     if url.startswith("postgresql://"):
         url = "postgresql+psycopg://" + url.removeprefix("postgresql://")
-    engine = create_engine(url, pool_pre_ping=True)
-    Base.metadata.create_all(engine)
-    return engine
+    return create_engine(url, pool_pre_ping=True)
 
 
 class Database:

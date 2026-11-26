@@ -168,15 +168,19 @@ free english is free for everyone from day one: no premium tier, no paywall, no 
   The pages are `/cuenta/` (sign in, data, export, delete) and `/privacidad/`.
 - **Data we keep:** the e-mail address, a display name, the provider's user id, and the learning history. Nothing
   else, no tracking. A learner can export and delete their account and everything in it.
-- Built and tested locally on 2026-11-25 (PostgreSQL and Mailpit from `compose.yaml`). Still to settle: the
-  Hetzner server for the API and PostgreSQL, the API's address (for example `api.english.kalexnolasco.com`), the
-  SMTP account for the mails, the GitHub and Google OAuth apps, and versioned migrations instead of `create_all`.
+- Built and tested locally on 2026-11-25; the production stack in `deploy/` tried locally on 2026-11-26. The
+  schema is versioned with Alembic (`apps/api/src/free_english_api/migrations/`). Still to settle: the Hetzner
+  server, the DNS name `api.english.kalexnolasco.com`, the SMTP account for the mails, and the GitHub and Google
+  OAuth apps.
 
 ## Deployment
 
 The web app is live as a static site on **GitHub Pages** (`.github/workflows/pages.yml`, domain
-`english.kalexnolasco.com` from `apps/web/public/CNAME`), built on every push to `main`. The API, PostgreSQL and
-the object store are not deployed yet; they will run on our own server (see [Accounts](#accounts)).
+`english.kalexnolasco.com` from `apps/web/public/CNAME`), built on every push to `main`; the repository variable
+`PUBLIC_API_URL` switches its accounts on. The API, PostgreSQL, Caddy (HTTPS) and a daily backup run on one Hetzner
+server from `deploy/compose.yaml`, following [deploy/README.md](deploy/README.md). The API image
+(`apps/api/Dockerfile`) migrates the schema (Alembic) on start and runs unprivileged and read-only. The object store
+is not deployed yet.
 
 ## Quality
 
@@ -197,5 +201,5 @@ the object store are not deployed yet; they will run on our own server (see [Acc
 | Object store | S3 or Cloudflare R2 | `storageProvider: none` |
 | Web hosting | GitHub Pages (decided) | live |
 | Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / e-mail link (decided) | built, local only |
-| API server | Hetzner (decided), machine not created yet | none |
+| API server | Hetzner (decided): `deploy/` ready and tried locally | server not created yet |
 | Verification mail | which SMTP account sends it | none |

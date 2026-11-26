@@ -1,0 +1,11 @@
+# The API behind HTTPS. Caddy gets and renews the certificate by itself once the DNS name points here.
+{$API_DOMAIN} {
+	encode zstd gzip
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+		-Server
+	}
+	reverse_proxy api:8000
+}

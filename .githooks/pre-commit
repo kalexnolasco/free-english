@@ -6,7 +6,7 @@ set -u
 patron='-----BEGIN [A-Z ]*PRIVATE KEY-----|^\+\s*PrivateKey\s*=|sig=[A-Za-z0-9_%-]{20,}|\b(glpat|ghp|gho|ghu|ghs|github_pat|xox[abpr])[-_][A-Za-z0-9_-]{16,}|\bsk-(ant-|proj-)?[A-Za-z0-9_-]{20,}|\bAKIA[0-9A-Z]{16}\b|\bAIza[0-9A-Za-z_-]{35}\b|\bpul-[0-9a-f]{40}\b|aws_secret_access_key\s*=\s*\S{20,}'
 mal=$(git diff --cached --name-only -z --diff-filter=ACM | while IFS= read -r -d '' f; do
   case "$f" in
-    .env.example) ;;
+    .env.example|*/.env.example) ;;
     .env|*/.env|.env.*|*/.env.*) printf '%s\n' "$f"; continue ;;
   esac
   git diff --cached -U0 -- "$f" | grep -E '^\+' | grep -qE -- "$patron" && printf '%s\n' "$f"

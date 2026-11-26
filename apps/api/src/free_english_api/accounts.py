@@ -131,6 +131,7 @@ def sign_in(db: Session, provider: str, subject: str, email: str, name: str) -> 
 
 
 def start_session(db: Session, user: User, response: Response, settings: Settings) -> None:
+    db.execute(delete(LoginSession).where(LoginSession.expires_at < now()))  # housekeeping, cheap
     value = secrets.token_urlsafe(32)
     db.add(LoginSession(digest=digest(value), user_id=user.id, expires_at=now() + timedelta(days=SESSION_DAYS)))
     db.commit()
@@ -194,6 +195,7 @@ def email_start(body: EmailStart, db: Db, settings: Config, background: Backgrou
     """Always answers the same, so nobody can learn which addresses have an account."""
     if not enabled(settings)["email"]:
         raise HTTPException(status_code=503, detail="sign-in by e-mail is not configured")
+    db.execute(delete(EmailLink).where(EmailLink.expires_at < now() - timedelta(days=1)))  # housekeeping
     recent = db.scalar(select(EmailLink).where(EmailLink.email == body.email).order_by(EmailLink.created_at.desc()).limit(1))
     if recent is None or aware(recent.created_at) < now() - LINK_COOLDOWN:
         value = secrets.token_urlsafe(32)

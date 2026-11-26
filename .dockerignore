@@ -1,0 +1,12 @@
+# Only what the API image needs goes into the build context.
+*
+!pyproject.toml
+!uv.lock
+!apps/api/
+!packages/srs/
+!tools/media/pyproject.toml
+!infra/pyproject.toml
+!content/lessons/
+**/__pycache__
+**/.pytest_cache
+**/tests

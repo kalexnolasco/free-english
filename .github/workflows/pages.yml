@@ -28,6 +28,9 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm build
+        env:
+          # Repository variable; unset = a site without accounts. Set it once the API answers on Hetzner.
+          PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist
