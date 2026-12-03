@@ -1,5 +1,5 @@
 {
-  "about": "Where each lesson comes from. CEFR descriptors are summarised in Spanish (scale, level, page of the 2020 Companion Volume), not quoted. Checked against the official documents on 2026-11-25. 'Nivel' notes say where a source puts a point above A1.",
+  "about": "Where each lesson comes from. CEFR descriptors are summarised in Spanish (scale, level, page of the 2020 Companion Volume), not quoted. Checked against the official documents on 2026-11-25. 'Nivel' notes say where a source puts a point at another level. A2 to B2 (2026-12-03) are summarised without page numbers and still need checking against the PDFs.",
   "sources": [
     {
       "id": "cefr",
@@ -44,17 +44,23 @@
         "MCER, Conversación A1 (p. 74): saludar, despedirse y preguntar cómo está alguien.",
         "MCER, Adecuación sociolingüística A1 (p. 137): fórmulas de cortesía básicas: saludos, despedidas, presentaciones, please y thank you."
       ],
-      "inventory": ["Core Inventory A1: función «Greetings» y «Giving personal information»."]
+      "inventory": [
+        "Core Inventory A1: función «Greetings» y «Giving personal information»."
+      ]
     },
     "a1-numbers": {
       "cefr": [
         "MCER, Intercambio de información A1 (p. 79): expresar números, cantidades y precios de forma limitada.",
         "MCER, Comprender a un interlocutor A1 (p. 73): entender datos personales como el nombre y la edad."
       ],
-      "inventory": ["Core Inventory A1: función «Understanding and using numbers» (con «How old are you?»)."]
+      "inventory": [
+        "Core Inventory A1: función «Understanding and using numbers» (con «How old are you?»)."
+      ]
     },
     "a1-to-be": {
-      "cefr": ["MCER, Corrección gramatical A1 (p. 132): control limitado de unas pocas estructuras sencillas aprendidas."],
+      "cefr": [
+        "MCER, Corrección gramatical A1 (p. 132): control limitado de unas pocas estructuras sencillas aprendidas."
+      ],
       "inventory": [
         "Core Inventory A1: gramática «To be, including question + negatives».",
         "English Grammar Profile: be en negativa, en pregunta y como verbo copulativo, A1. Nivel de las respuestas cortas (Yes, I am): sin confirmar."
@@ -71,11 +77,17 @@
       ]
     },
     "a1-time": {
-      "cefr": ["MCER, Intercambio de información A1 (p. 79): decir la hora con expresiones hechas y la parte del día."],
-      "inventory": ["Core Inventory A1: función «Telling the time»; gramática «Prepositions of time» (in, on, at)."]
+      "cefr": [
+        "MCER, Intercambio de información A1 (p. 79): decir la hora con expresiones hechas y la parte del día."
+      ],
+      "inventory": [
+        "Core Inventory A1: función «Telling the time»; gramática «Prepositions of time» (in, on, at)."
+      ]
     },
     "a1-routine": {
-      "cefr": ["MCER, Interacción oral general A1 (p. 72): preguntar y responder sobre uno mismo y sus rutinas diarias."],
+      "cefr": [
+        "MCER, Interacción oral general A1 (p. 72): preguntar y responder sobre uno mismo y sus rutinas diarias."
+      ],
       "inventory": [
         "Core Inventory A1: función «Describing habits and routines»; gramática «Present simple».",
         "English Grammar Profile: presente simple en afirmativa, negativa y para hábitos, A1."
@@ -86,17 +98,23 @@
         "MCER, Obtener bienes y servicios A1 (p. 78): pedir comida y bebida con expresiones básicas.",
         "MCER, Conversación informal A1 (p. 75): decir lo que gusta y lo que no (comidas, deportes)."
       ],
-      "inventory": ["Core Inventory A1: vocabulario «Food and drink»; gramática «I'd like» y «like/love/hate»."]
+      "inventory": [
+        "Core Inventory A1: vocabulario «Food and drink»; gramática «I'd like» y «like/love/hate»."
+      ]
     },
     "a1-do": {
-      "cefr": ["MCER, Intercambio de información A1 (p. 79): hacer y responder preguntas sencillas sobre temas conocidos."],
+      "cefr": [
+        "MCER, Intercambio de información A1 (p. 79): hacer y responder preguntas sencillas sobre temas conocidos."
+      ],
       "inventory": [
         "Core Inventory A1: gramática «Questions» («Do you like…?», «What is your name?»).",
         "Nivel: English Grammar Profile pone las preguntas con do y con what, where, when en A2. Aquí se adelantan porque el Core Inventory las da en A1."
       ]
     },
     "a1-places": {
-      "cefr": ["MCER, Comprender avisos e instrucciones A1 (p. 51): entender dónde está algo si se dice despacio y claro."],
+      "cefr": [
+        "MCER, Comprender avisos e instrucciones A1 (p. 51): entender dónde está algo si se dice despacio y claro."
+      ],
       "inventory": [
         "Core Inventory A1: gramática «There is / there are» y «Prepositions of place»; tema «Things in the town, shops and shopping».",
         "English Grammar Profile: there is / there are, A1."
@@ -107,20 +125,332 @@
         "MCER, Comprender avisos e instrucciones A1 (p. 51): seguir indicaciones cortas y sencillas.",
         "Nivel: MCER, Intercambio de información (p. 79) pone en A2 pedir y dar indicaciones con un mapa; en A1 basta con entenderlas."
       ],
-      "inventory": ["Core Inventory A1: función «Directions» (turn right, straight ahead). Nivel de next to, opposite y between por separado: sin confirmar."]
+      "inventory": [
+        "Core Inventory A1: función «Directions» (turn right, straight ahead). Nivel de next to, opposite y between por separado: sin confirmar."
+      ]
     },
     "a1-can": {
-      "cefr": ["MCER, Corrección gramatical A1 (p. 132): estructuras sencillas de un repertorio aprendido."],
+      "cefr": [
+        "MCER, Corrección gramatical A1 (p. 132): estructuras sencillas de un repertorio aprendido."
+      ],
       "inventory": [
         "Core Inventory A1: «Can/can't» para la capacidad y «Can/could» funcional («Can I use your phone?»).",
         "Nivel: English Grammar Profile pone can para capacidad, peticiones y en negativa en A1; can para pedir permiso no aparece en A1 (sin confirmar si es A2)."
       ]
     },
     "a1-shopping": {
-      "cefr": ["MCER, Obtener bienes y servicios A1 (p. 78): manejar números, cantidades, precios y la hora; preguntar el precio figura en A2."],
+      "cefr": [
+        "MCER, Obtener bienes y servicios A1 (p. 78): manejar números, cantidades, precios y la hora; preguntar el precio figura en A2."
+      ],
       "inventory": [
         "Core Inventory A1: función «Understanding and using prices»; gramática «Adjectives: common and demonstrative»; tema «Shopping».",
         "Nivel: English Grammar Profile pone «this» en A1 y «that» en A2."
+      ]
+    },
+    "a2-was-were": {
+      "cefr": [
+        "MCER, Corrección gramatical A2: usa correctamente algunas estructuras sencillas, aunque todavía comete errores básicos de forma sistemática."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Past simple» del verbo to be (was / were); función «Describing past experiences»."
+      ]
+    },
+    "a2-past-regular": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias A2: describe actividades pasadas y experiencias personales con frases sencillas."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Past simple» (verbos regulares) y expresiones de tiempo pasado (yesterday, last…, ago)."
+      ]
+    },
+    "a2-past-irregular": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias A2: cuenta en una lista sencilla de frases lo que hizo, como un fin de semana o unas vacaciones."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Past simple» con los verbos irregulares de uso frecuente."
+      ]
+    },
+    "a2-last-weekend": {
+      "cefr": [
+        "MCER, Conversación A2: participa en intercambios breves y pregunta y responde sobre lo que se hizo en el tiempo libre o el fin de semana."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Past simple» en preguntas y negativas con did; función «Describing past experiences»."
+      ]
+    },
+    "a2-weather": {
+      "cefr": [
+        "MCER, Conversación A2: entabla charla social breve sobre temas cotidianos, como el tiempo."
+      ],
+      "inventory": [
+        "Core Inventory A2: tema «Weather»; uso de It's + adjetivo y del pasado para hablar del tiempo."
+      ]
+    },
+    "a2-going-to": {
+      "cefr": [
+        "MCER, Intercambio de información A2: pregunta y responde sobre planes y qué hacer el fin de semana o en el tiempo libre."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Future: going to»; función «Making arrangements / talking about plans»."
+      ]
+    },
+    "a2-comparatives": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias A2: hace comparaciones breves y sencillas entre personas, lugares y objetos."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Comparatives» (-er, more, than; better, worse); función «Comparing»."
+      ]
+    },
+    "a2-superlatives": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias A2: explica qué le gusta o no de algo y describe personas, lugares y objetos con lenguaje sencillo."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Superlatives» (the -est, the most; the best, the worst)."
+      ]
+    },
+    "a2-right-now": {
+      "cefr": [
+        "MCER, Intercambio de información A2: intercambia información sencilla sobre actividades cotidianas y lo que está pasando."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Present continuous» y su contraste con el presente simple."
+      ]
+    },
+    "a2-travel": {
+      "cefr": [
+        "MCER, Obtener bienes y servicios A2: consigue información sencilla sobre viajes, usa el transporte público (autobuses, trenes, taxis) y compra billetes."
+      ],
+      "inventory": [
+        "Core Inventory A2: tema «Travel and transport»; función «Asking for and giving travel information»."
+      ]
+    },
+    "a2-hotel": {
+      "cefr": [
+        "MCER, Obtener bienes y servicios A2: pide y entiende lo básico en los servicios del día a día, como un alojamiento."
+      ],
+      "inventory": [
+        "Core Inventory A2: función «Making requests» y «Making offers» con would like; tema «Hotel / accommodation»."
+      ]
+    },
+    "a2-health": {
+      "cefr": [
+        "MCER, Obtener bienes y servicios A2: explica al médico qué le pasa de forma sencilla, señalando lo que le duele."
+      ],
+      "inventory": [
+        "Core Inventory A2: gramática «Should» para dar consejos; temas «Health» y «Body»."
+      ]
+    },
+    "b1-ever": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias B1: contar experiencias propias con cierto detalle, describiendo sentimientos y reacciones.",
+        "MCER, Conversación B1: participar sin preparación en conversaciones sobre temas conocidos o de interés personal."
+      ],
+      "inventory": [
+        "Core Inventory: gramática «Present perfect» para experiencias y contraste «Present perfect/past simple». Nivel: el present perfect básico puede estar ya en A2 (sin confirmar); el contraste con el pasado es B1."
+      ]
+    },
+    "b1-for-since": {
+      "cefr": [
+        "MCER, Intercambio de información B1: dar y pedir información concreta y detallada sobre temas cotidianos."
+      ],
+      "inventory": [
+        "Core Inventory: gramática «Present perfect» con for/since y with already/yet/just. Nivel exacto (A2 o B1): sin confirmar."
+      ]
+    },
+    "b1-was-doing": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias B1: narrar una historia o un suceso relacionando los hechos en orden.",
+        "MCER, Corrección gramatical B1: usar con razonable corrección un repertorio de estructuras frecuentes en situaciones predecibles."
+      ],
+      "inventory": [
+        "Core Inventory B1: gramática «Past continuous» y función «Narrating». Nivel: el pasado continuo puede aparecer ya en A2 (sin confirmar)."
+      ]
+    },
+    "b1-will": {
+      "cefr": [
+        "MCER, Conversación B1: expresar y reaccionar a sentimientos y actitudes; hablar de planes y expectativas.",
+        "MCER, Cooperación orientada a objetivos B1: ofrecer ayuda y comprometerse a hacer algo en una tarea común."
+      ],
+      "inventory": [
+        "Core Inventory: gramática «Future: will and going to (prediction)» y «Modals: might, may, will, probably». Nivel de will para promesas y ofrecimientos: sin confirmar."
+      ]
+    },
+    "b1-if-rains": {
+      "cefr": [
+        "MCER, Discusión informal (entre amigos) B1: explicar brevemente por qué algo es un problema y plantear qué pasaría con distintas opciones."
+      ],
+      "inventory": [
+        "Core Inventory B1: gramática «Zero and 1st conditional»."
+      ]
+    },
+    "b1-work": {
+      "cefr": [
+        "MCER, Intercambio de información B1: dar y pedir información detallada sobre la propia vida, el estudio o el trabajo.",
+        "MCER, Entrevistar y ser entrevistado B1: dar información concreta en una entrevista, con algo de ayuda si hace falta."
+      ],
+      "inventory": [
+        "Core Inventory: vocabulario «Work and jobs»; gramática «Modals: must/have to». Nivel de have to (A2 o B1): sin confirmar."
+      ]
+    },
+    "b1-must-might": {
+      "cefr": [
+        "MCER, Comprender instrucciones B1: entender instrucciones y normas sencillas y detalladas.",
+        "MCER, Corrección gramatical B1: comunicarse con razonable corrección en contextos conocidos."
+      ],
+      "inventory": [
+        "Core Inventory B1: gramática «Modals: must/have to» y «Modals: might, may, will, probably»."
+      ]
+    },
+    "b1-used-to": {
+      "cefr": [
+        "MCER, Monólogo sostenido: describir experiencias B1: describir con cierto detalle hechos, costumbres y experiencias del pasado."
+      ],
+      "inventory": [
+        "Core Inventory: gramática «Used to». Nivel (A2 o B1): sin confirmar."
+      ]
+    },
+    "b1-enjoy-doing": {
+      "cefr": [
+        "MCER, Conversación B1: expresar gustos, preferencias, deseos y planes en una conversación sobre temas cotidianos."
+      ],
+      "inventory": [
+        "Core Inventory: gramática «Verb + -ing/infinitive» (gerunds). Nivel de cada verbo (enjoy, mind, look forward to): sin confirmar."
+      ]
+    },
+    "b1-who-which": {
+      "cefr": [
+        "MCER, Coherencia y cohesión B1: enlazar elementos sencillos en una secuencia de ideas relacionadas.",
+        "MCER, Compensar B1: describir algo concreto cuya palabra no se recuerda, o usar una palabra sencilla parecida."
+      ],
+      "inventory": [
+        "Core Inventory: gramática «Relative clauses» (who, which, that, where). Nivel exacto: sin confirmar."
+      ]
+    },
+    "b1-passive": {
+      "cefr": [
+        "MCER, Intercambio de información B1: comprender y dar información sobre hechos, lugares y objetos.",
+        "MCER, Corrección gramatical B1: usar con razonable corrección estructuras frecuentes."
+      ],
+      "inventory": [
+        "Core Inventory B1: gramática «Simple passive»."
+      ]
+    },
+    "b1-opinions": {
+      "cefr": [
+        "MCER, Discusión informal (entre amigos) B1: dar o pedir opiniones personales y expresar acuerdo o desacuerdo con educación.",
+        "MCER, Conversación B1: expresar creencias, opiniones, acuerdo y desacuerdo con cortesía."
+      ],
+      "inventory": [
+        "Core Inventory B1: funciones «Giving opinions» y «Agreeing and disagreeing». Nivel: sin confirmar en qué nivel aparece cada una por primera vez."
+      ]
+    },
+    "b2-if-i-had": {
+      "cefr": [
+        "MCER, Corrección gramatical B2: buen control gramatical; los errores ocasionales no impiden entender.",
+        "MCER, Conversación B2: comentar, explicar y defender puntos de vista, también sobre situaciones hipotéticas."
+      ],
+      "inventory": [
+        "Core Inventory: «Conditionals, 2nd and 3rd» figura en B1; en B2 se amplía con los condicionales mixtos. Nivel: se trabaja aquí como repaso y ampliación de B2."
+      ]
+    },
+    "b2-if-i-had-known": {
+      "cefr": [
+        "MCER, Corrección gramatical B2: buen control gramatical; los errores ocasionales no impiden entender.",
+        "MCER, Expresión oral (monólogo, experiencias) B2: describir con detalle experiencias y reacciones, y especular sobre causas y consecuencias."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Mixed conditionals»; el tercer condicional aparece ya en B1 («Conditionals, 2nd and 3rd»)."
+      ]
+    },
+    "b2-wish": {
+      "cefr": [
+        "MCER, Conversación B2: expresar con matices el grado de emoción y subrayar la importancia personal de hechos y experiencias."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Wish»."
+      ]
+    },
+    "b2-had-done": {
+      "cefr": [
+        "MCER, Expresión oral (monólogo, experiencias) B2: relatar experiencias y acontecimientos con detalle, ordenando los hechos.",
+        "MCER, Escritura creativa B2: escribir relatos claros y detallados de hechos y experiencias, reales o imaginarios."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Narrative tenses» y «Past perfect continuous»; el pasado perfecto simple figura ya en B1."
+      ]
+    },
+    "b2-reported": {
+      "cefr": [
+        "MCER, Mediación (transmitir información concreta) B2: transmitir con fiabilidad información detallada que otra persona ha dicho.",
+        "MCER, Corrección gramatical B2: buen control gramatical; los errores ocasionales no impiden entender."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Reported speech»; en B1 figura con un repertorio de tiempos más reducido."
+      ]
+    },
+    "b2-future-forms": {
+      "cefr": [
+        "MCER, Corrección gramatical B2: buen control gramatical; los errores ocasionales no impiden entender.",
+        "MCER, Riqueza gramatical / alcance lingüístico general B2: suficiente variedad de recursos para hablar de planes y expectativas sin buscar mucho las palabras."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Future continuous» y «Future perfect»."
+      ]
+    },
+    "b2-must-have": {
+      "cefr": [
+        "MCER, Conversación informal B2: dar y razonar opiniones, evaluar alternativas y hacer hipótesis.",
+        "MCER, Corrección gramatical B2: buen control gramatical; los errores ocasionales no impiden entender."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Modals in the past» (deducción y crítica); en B1 figuran «must/can't» para deducir en presente."
+      ]
+    },
+    "b2-phrasal-verbs": {
+      "cefr": [
+        "MCER, Riqueza de vocabulario B2: buen repertorio de vocabulario sobre temas generales y de su especialidad; varía la formulación para no repetirse."
+      ],
+      "inventory": [
+        "Core Inventory B2: gramática «Phrasal verbs, especially splitting»; en B1, «Phrasal verbs, extended»."
+      ]
+    },
+    "b2-linkers": {
+      "cefr": [
+        "MCER, Coherencia y cohesión B2: usar un número limitado de conectores para enlazar frases en un discurso claro y coherente.",
+        "MCER, Escritura de informes y ensayos B2: desarrollar un argumento, con razones a favor y en contra."
+      ],
+      "inventory": [
+        "Core Inventory B2: discurso «Linkers» (contraste y consecuencia: although, in spite of, despite, whereas, therefore)."
+      ]
+    },
+    "b2-formal-email": {
+      "cefr": [
+        "MCER, Correspondencia B2: escribir cartas y correos formales e informales, adaptando el registro al destinatario.",
+        "MCER, Adecuación sociolingüística B2: expresarse con seguridad, claridad y cortesía en un registro formal o informal según la situación."
+      ],
+      "inventory": [
+        "Core Inventory B2: géneros «Formal letters/e-mails» y funciones «Complaining» y «Requesting»."
+      ]
+    },
+    "b2-meetings": {
+      "cefr": [
+        "MCER, Discusión formal y reuniones B2: participar activamente en discusiones formales, aclarar, defender y matizar sus opiniones.",
+        "MCER, Tomar la palabra B2: intervenir en una discusión con las expresiones adecuadas para tomar la palabra."
+      ],
+      "inventory": [
+        "Core Inventory B2: funciones «Managing interaction (interrupting, changing topic, resuming)» y «Expressing agreement and disagreement»."
+      ]
+    },
+    "b2-idioms": {
+      "cefr": [
+        "MCER, Riqueza de vocabulario B2: buen repertorio léxico, incluidas algunas expresiones idiomáticas frecuentes.",
+        "MCER, Comprensión de conversaciones entre nativos B2: seguir conversaciones animadas, aunque con dificultad ante un uso muy idiomático."
+      ],
+      "inventory": [
+        "Core Inventory B2: léxico «Colloquial language» e «Idioms». Nivel: el inventario no da una lista cerrada de expresiones; la selección es nuestra."
       ]
     }
   }
