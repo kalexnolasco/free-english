@@ -1,47 +1,55 @@
 ---
 import Base from "../../layouts/Base.astro";
-import Picto from "../../components/Picto.astro";
-import catalogue from "../../../../../content/pictograms/index.json";
-
-const entries = Object.entries(catalogue).map(([slug, data]) => ({ slug, ...data }));
-const groups = [...new Set(entries.map((entry) => entry.group))];
 ---
 
 <Base title="Catálogo de dibujos" description="Todos los dibujos de free-english, libres para reutilizar.">
   <div class="intro">
     <h1>Catálogo de dibujos</h1>
     <p>
-      {entries.length} dibujos, uno por cada palabra de las lecciones. En verde va siempre lo que la palabra nombra; en
-      gris, lo que solo acompaña. Son libres: puedes copiarlos y cambiarlos (CC BY-SA 4.0).
+      <span data-count>Los</span> dibujos, uno por cada palabra de las lecciones. En verde va siempre lo que la palabra
+      nombra; en gris, lo que solo acompaña. Son libres: puedes copiarlos y cambiarlos (CC BY-SA 4.0).
     </p>
   </div>
-  {
-    groups.map((group) => (
-      <section>
-        <h2>{group}</h2>
-        <ul class="sheet">
-          {entries
-            .filter((entry) => entry.group === group)
-            .map((entry) => (
-              <li>
-                <Picto name={entry.slug} decorative />
-                <span class="en" lang="en">{entry.en}</span>
-                <span class="es">{entry.es}</span>
-              </li>
-            ))}
-        </ul>
-      </section>
-    ))
-  }
+  <div data-catalogue><p class="loading label">Cargando los dibujos…</p></div>
 </Base>
+
+<script>
+  import { getCatalogue, h, picto, unavailable } from "../../scripts/course";
+
+  const root = document.querySelector<HTMLElement>("[data-catalogue]")!;
+  getCatalogue()
+    .then((catalogue) => {
+      const entries = Object.entries(catalogue).map(([slug, data]) => ({ slug, ...data }));
+      const count = document.querySelector("[data-count]");
+      if (count) count.textContent = String(entries.length);
+      const groups = [...new Set(entries.map((entry) => entry.group))];
+      root.replaceChildren(
+        ...groups.map((group) =>
+          h(
+            "section",
+            {},
+            h("h2", {}, group),
+            h(
+              "ul",
+              { class: "sheet" },
+              ...entries
+                .filter((entry) => entry.group === group)
+                .map((entry) => h("li", {}, picto(entry.slug), h("span", { class: "en", lang: "en" }, entry.en), h("span", { class: "es" }, entry.es))),
+            ),
+          ),
+        ),
+      );
+    })
+    .catch(() => unavailable(root, "los dibujos"));
+</script>
 
 <style>
   .intro { max-width: 40rem; }
   h1 { font-size: clamp(2.25rem, 1.4rem + 4vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: var(--space-4); }
   .intro p { color: var(--text-muted); font-size: var(--text-lg); line-height: 1.4; margin: 0; }
-  h2 { margin-top: var(--space-12); }
-  .sheet { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--border); }
-  .sheet li { display: grid; gap: 2px; padding: var(--space-3); background: var(--surface); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .en { font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; margin-top: var(--space-2); }
-  .es { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.3; }
+  [data-catalogue] :global(h2) { margin-top: var(--space-12); }
+  [data-catalogue] :global(.sheet) { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); border-top: 1px solid var(--ink); border-left: 1px solid var(--border); }
+  [data-catalogue] :global(.sheet li) { display: grid; gap: 2px; padding: var(--space-3); background: var(--surface); border-right: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  [data-catalogue] :global(.en) { font-weight: 650; letter-spacing: -0.01em; line-height: 1.2; margin-top: var(--space-2); }
+  [data-catalogue] :global(.es) { color: var(--text-muted); font-size: var(--text-sm); line-height: 1.3; }
 </style>

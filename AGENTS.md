@@ -18,7 +18,9 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
 ## Conventions
 
 - One lesson = one Markdown file in `content/lessons/<level>/`; its `id` starts with the level (`a1-…`). The lesson
-  schema lives twice, Pydantic (`apps/api/.../content.py`) and Zod (`apps/web/src/content.config.ts`): change both.
+  schema is Pydantic (`apps/api/.../content.py`); the web reads lessons only from the API, and its TypeScript types for
+  the API's answers are in `apps/web/src/scripts/course.ts`: change both. Every lesson is also listed in
+  `content/curriculum.json`.
 - Content is CC BY-SA 4.0: never paste text, audio or images you do not have the right to relicense that way.
 - Typed Python everywhere; dataclasses or Pydantic models, no bare dicts across module boundaries.
 - All times are UTC and timezone-aware (`packages/srs` refuses naive datetimes).

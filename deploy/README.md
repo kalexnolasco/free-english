@@ -1,9 +1,9 @@
 # Deploying the API on Hetzner
 
-The accounts API, its PostgreSQL, Caddy (HTTPS) and a daily backup on one small server. The web app stays on
-GitHub Pages; it only needs the API's address at build time.
+The API (the course and the accounts), its PostgreSQL, Caddy (HTTPS) and a daily backup on one small server. The
+web app stays on GitHub Pages; it only needs the API's address at build time, and gets every lesson from the API.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-11-26
+> **Owner:** maintainer · **Last reviewed:** 2026-12-03
 
 ```mermaid
 flowchart LR
@@ -67,13 +67,14 @@ gh variable set PUBLIC_API_URL --repo kalexnolasco/free-english --body https://a
 gh workflow run pages.yml --repo kalexnolasco/free-english   # or push to main
 ```
 
-Without that variable the site builds with no account at all, as today.
+Without that variable the site has no API: no lessons and no account. Set it only once `/health` answers.
 
 ## 6. Day to day
 
 | Task | Command (in `deploy/`) |
 |---|---|
-| Update after a push | `git pull && docker compose up -d --build` |
+| New or edited lessons | `git pull` (the API reads `../content` from the clone; nothing to rebuild) |
+| Update the code after a push | `git pull && docker compose up -d --build` |
 | Logs | `docker compose logs -f api caddy` |
 | Status | `docker compose ps` |
 | Backups | `ls backups/` (one `.sql.gz` a day, 14 days kept) |

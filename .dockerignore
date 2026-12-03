@@ -6,7 +6,7 @@
 !packages/srs/
 !tools/media/pyproject.toml
 !infra/pyproject.toml
-!content/lessons/
+!content/
 **/__pycache__
 **/.pytest_cache
 **/tests

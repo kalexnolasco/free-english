@@ -35,12 +35,14 @@ def inline(text: str) -> str:
 
 
 def load_lessons() -> list[dict]:
+    """The illustrated lessons: a deck is built only when every word has its drawing (A2 to B2 have none yet)."""
     lessons = []
     for path in sorted((CONTENT / "lessons").glob("*/*.md")):
         _, front, body = path.read_text(encoding="utf-8").split("---", 2)
         meta = yaml.safe_load(front)
         meta["body"] = body
-        lessons.append(meta)
+        if all(item.get("image") for item in meta.get("vocabulary", [])):
+            lessons.append(meta)
     return sorted(lessons, key=lambda m: (m["level"], m["order"]))
 
 

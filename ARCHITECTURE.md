@@ -3,17 +3,19 @@
 How free-english fits together: the pieces of the monorepo, what each one owns and depends on, and how a lesson
 travels from a Markdown file to a learner's phone. For whoever needs the whole picture before touching one part.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-11-24
+> **Owner:** maintainer · **Last reviewed:** 2026-12-03
 
 ## Context and scope
 
-free-english is a free, open web app to learn English from A1 to B2. It is one monorepo: a static, offline-first web
-app (Astro, a PWA), a small API (FastAPI) for what must live on a server (progress, spaced repetition, voice), and
+free-english is a free, open web app to learn English from A1 to B2. It is one monorepo: a static web app (Astro, a
+PWA), a small API (FastAPI) that serves the course and keeps what must live on a server (accounts, progress, spaced
+repetition, voice), and
 the course itself as plain Markdown files that anyone can read, fix and reuse under CC BY-SA 4.0. The code is MIT for
 now (see [Pending decisions](#pending-decisions)).
 
-The app must work without a connection: lessons and exercises are static files the browser caches, and the API is
-only needed to sync progress and for voice features.
+The web app is a shell: the course (plan, lessons, drawings) comes from the API, so a lesson written or fixed on the
+server is live at once, with no rebuild of the site (decided 2026-12-03). The service worker keeps the last answer
+of each course request, so a lesson opened once still opens without a connection; a lesson never opened needs one.
 
 ## Parts
 
@@ -36,7 +38,6 @@ flowchart LR
 
     L -->|"uses"| WEB
     WEB -->|"HTTPS / JSON"| API
-    CONTENT -->|"built into pages"| WEB
     CONTENT -->|"read at runtime"| API
     UI --> WEB
     SRS --> API
@@ -64,8 +65,8 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 
 | Part | Responsibility | Stack | Code |
 |---|---|---|---|
-| `apps/web` | The learner's app: lists the lessons, renders each one with its vocabulary and exercises, checks answers in the browser, works offline (service worker). Built as static files. | Astro 5, TypeScript, Zod (content collections) | `apps/web/` |
-| `apps/api` | The server side: `/health`, the lesson catalogue (`/lessons`, `/lessons/{id}`), the review scheduler (`/reviews/schedule`), the optional accounts (`/auth/*`, `/me`, `/me/progress`) and the voice/AI interfaces. | FastAPI, Pydantic 2, SQLAlchemy 2, Python ≥ 3.12, uv, ruff | `apps/api/` |
+| `apps/web` | The learner's app: fetches the plan and each lesson from the API, renders the bench and the exercises, checks answers in the browser, keeps what it has seen for offline use (service worker). Built as static files. | Astro 5, TypeScript | `apps/web/` |
+| `apps/api` | The server side: `/health`, the course (`/curriculum`, `/lessons`, `/lessons/{id}` with the notes as HTML and the lesson's audio, `/pictograms`), the review scheduler (`/reviews/schedule`), the optional accounts (`/auth/*`, `/me`, `/me/progress`) and the voice/AI interfaces. | FastAPI, Pydantic 2, SQLAlchemy 2, Python ≥ 3.12, uv, ruff | `apps/api/` |
 | PostgreSQL | Learners, their logins, sessions and progress (review cards next). Local: `compose.yaml`. | PostgreSQL 17 | `compose.yaml` |
 | `content/` | The course: one Markdown file per lesson with YAML frontmatter (id, level, objectives, vocabulary, exercises, licence). The single source for web, API and media. | Markdown, YAML | `content/lessons/<level>/` |
 | `packages/srs` | Spaced repetition: a dependency-free FSRS-5 scheduler (rating → new stability, difficulty and due date). | Python | `packages/srs/` |
@@ -79,7 +80,7 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 ### Dependencies between parts
 
 - `apps/api` → `packages/srs` (workspace dependency) and reads `content/`.
-- `apps/web` → `packages/ui` (pnpm workspace) and reads `content/` at build time.
+- `apps/web` → `packages/ui` (pnpm workspace) and the API (`PUBLIC_API_URL`, fixed at build time); it never reads `content/`.
 - `tools/media` reads `content/`; it does not import the API.
 - `packages/srs` and `packages/ui` depend on nothing of ours.
 
@@ -102,9 +103,10 @@ license: CC-BY-SA-4.0
 authors: [ … ]
 ```
 
-The body below the frontmatter is the lesson text in Markdown. The schema is defined twice and kept in step: Pydantic
-in `apps/api/src/free_english_api/content.py` (enforced by `tests/test_content.py` on every lesson) and Zod in
-`apps/web/src/content.config.ts` (enforced by `astro build`).
+The body below the frontmatter is the lesson text in Markdown. The schema is Pydantic, in
+`apps/api/src/free_english_api/content.py`, enforced by `tests/test_content.py` on every lesson; the web's types
+for the API's answers are in `apps/web/src/scripts/course.ts`. The plan, month by month, is `content/curriculum.json`
+(48 entries, A1 to B2).
 
 ## Flows
 
@@ -115,8 +117,10 @@ sequenceDiagram
     participant B as Browser (PWA)
     participant SW as Service worker
     participant API as apps/api
-    B->>SW: GET /lessons/a1-greetings/
-    SW-->>B: cached page (or network, then cache)
+    B->>SW: GET /leccion/?id=a1-greetings
+    SW-->>B: the page shell (cached)
+    B->>API: GET /lessons/a1-greetings
+    API-->>B: lesson JSON (SW keeps a copy for offline)
     B->>B: answer exercises, checked locally
     B->>API: POST /reviews/schedule {card, rating}
     API-->>B: next card state (stability, difficulty, due)
@@ -177,9 +181,11 @@ free english is free for everyone from day one: no premium tier, no paywall, no 
 
 The web app is live as a static site on **GitHub Pages** (`.github/workflows/pages.yml`, domain
 `english.kalexnolasco.com` from `apps/web/public/CNAME`), built on every push to `main`; the repository variable
-`PUBLIC_API_URL` switches its accounts on. The API, PostgreSQL, Caddy (HTTPS) and a daily backup run on one Hetzner
+`PUBLIC_API_URL` points it at the API, which serves the lessons and the accounts: since the course moved to the API
+(2026-12-03) the site needs it, so this change ships together with the API going live. The API, PostgreSQL, Caddy (HTTPS) and a daily backup run on one Hetzner
 server from `deploy/compose.yaml`, following [deploy/README.md](deploy/README.md). The API image
-(`apps/api/Dockerfile`) migrates the schema (Alembic) on start and runs unprivileged and read-only. The object store
+(`apps/api/Dockerfile`) migrates the schema (Alembic) on start and runs unprivileged and read-only. It reads the
+course from the clone (`../content`, mounted read-only), so a `git pull` publishes lessons. The object store
 is not deployed yet.
 
 ## Quality

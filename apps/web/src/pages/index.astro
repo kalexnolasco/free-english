@@ -1,13 +1,5 @@
 ---
-import { getCollection } from "astro:content";
 import Base from "../layouts/Base.astro";
-import Bench from "../components/Bench.astro";
-
-const levels = ["A1", "A2", "B1", "B2"] as const;
-const lessons = (await getCollection("lessons")).sort(
-  (a, b) => levels.indexOf(a.data.level) - levels.indexOf(b.data.level) || a.data.order - b.data.order,
-);
-const first = lessons[0];
 ---
 
 <Base title="Inglés desde cero">
@@ -19,14 +11,9 @@ const first = lessons[0];
     </p>
   </div>
 
-  {first && <Bench lesson={first} heading="h2" />}
-  {
-    first && (
-      <p class="go">
-        <a class="pill primary" href={`/lessons/${first.id}/`}>Abrir la lección completa</a>
-      </p>
-    )
-  }
+  <div data-first-bench>
+    <p class="loading label" aria-live="polite">Cargando la primera lección…</p>
+  </div>
 
   <section class="prose how">
     <h2>Cómo se usa el banco</h2>
@@ -51,11 +38,26 @@ const first = lessons[0];
   </section>
 </Base>
 
+<script>
+  import { renderBench, setupBench } from "../scripts/bench";
+  import { getLesson, getLessons, h, lessonUrl, unavailable } from "../scripts/course";
+
+  const root = document.querySelector<HTMLElement>("[data-first-bench]")!;
+  getLessons()
+    .then((lessons) => getLesson(lessons[0].id))
+    .then((lesson) => {
+      const bench = renderBench(lesson, "h2");
+      root.replaceChildren(bench, h("p", { class: "go" }, h("a", { class: "pill primary", href: lessonUrl(lesson.id) }, "Abrir la lección completa")));
+      setupBench(bench);
+    })
+    .catch(() => unavailable(root));
+</script>
+
 <style>
   .intro { max-width: 46rem; margin-bottom: var(--space-8); }
   h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: var(--space-4); }
   .intro p { max-width: 36rem; font-size: var(--text-lg); line-height: 1.4; color: var(--text-muted); margin: 0; }
-  .go { margin: var(--space-4) 0 0; }
+  [data-first-bench] :global(.go) { margin: var(--space-4) 0 0; }
   .how dl { margin: 0; display: grid; }
   .how dl div { display: grid; gap: var(--space-1) var(--space-6); padding: var(--space-4) 0; border-top: 1px solid var(--border); }
   .how dt { font-weight: 650; letter-spacing: -0.01em; }

@@ -22,7 +22,7 @@ FROM python:3.12-slim
 RUN useradd --system --uid 10001 --home /app api
 WORKDIR /app
 COPY --from=build /app/.venv /app/.venv
-COPY content/lessons /app/content/lessons
+COPY content /app/content
 ENV PATH=/app/.venv/bin:$PATH PYTHONUNBUFFERED=1 FREE_ENGLISH_CONTENT_DIR=/app/content
 USER api
 EXPOSE 8000

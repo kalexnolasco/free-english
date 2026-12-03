@@ -1,0 +1,76 @@
+---
+// One lesson, any lesson: /leccion/?id=a2-weather. The page is a shell; the lesson comes from the API, so a lesson
+// written after this build shows up all the same.
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Lección">
+  <div data-lesson-page>
+    <p class="loading label" aria-live="polite">Cargando la lección…</p>
+  </div>
+</Base>
+
+<script>
+  import { renderBench, setupBench } from "../../scripts/bench";
+  import { fig, getLesson, h, lessonUrl, unavailable } from "../../scripts/course";
+  import { renderExercise } from "../../scripts/exercise";
+
+  const root = document.querySelector<HTMLElement>("[data-lesson-page]")!;
+  const id = new URLSearchParams(location.search).get("id") ?? "";
+
+  async function show() {
+    if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) return unavailable(root, "esta lección: falta su nombre en la dirección");
+    let lesson;
+    try {
+      lesson = await getLesson(id);
+    } catch {
+      return unavailable(root);
+    }
+    document.title = `${lesson.title} · free english`;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", lesson.summary);
+
+    const bench = renderBench(lesson);
+    const notes = h("section", { class: "prose notes" }, h("h2", {}, "Apuntes"));
+    const body = document.createElement("div");
+    body.innerHTML = lesson.body_html; // rendered by the API from the repo's Markdown, raw HTML disabled
+    notes.append(...body.childNodes);
+
+    const presentation = h("p", { class: "next", hidden: true }, h("a", { class: "pill", href: `/presentaciones/${lesson.id}.html` }, "Ver la presentación de esta lección"));
+    fetch(`/presentaciones/${lesson.id}.html`, { method: "HEAD" })
+      .then((reply) => (presentation.hidden = !reply.ok))
+      .catch(() => {});
+
+    const parts: (Node | null)[] = [
+      bench,
+      h("section", { class: "prose" }, h("h2", {}, "Qué vas a saber hacer"), h("ul", { class: "goals" }, ...lesson.objectives.map((o) => h("li", {}, o)))),
+      notes,
+      lesson.exercises.length > 0
+        ? h("section", {}, h("h2", {}, "Banco de pruebas"), ...lesson.exercises.map((exercise, index) => renderExercise(exercise, lesson.id, index + 1)))
+        : null,
+      presentation,
+      lesson.next
+        ? h("p", { class: "next" }, h("a", { class: "pill primary", href: lessonUrl(lesson.next.id) }, `Siguiente: ${lesson.next.level} · Fig. ${fig(lesson.next.order)} · ${lesson.next.title}`))
+        : null,
+      h("p", { class: "label license" }, `Nivel ${lesson.level} · ${lesson.license} · ${lesson.authors.join(", ")}`),
+    ];
+    root.replaceChildren(...parts.filter((part): part is Node => part !== null));
+    setupBench(bench);
+  }
+
+  void show();
+</script>
+
+<style>
+  [data-lesson-page] :global(.goals) { margin: 0; padding: 0; list-style: none; }
+  [data-lesson-page] :global(.goals li) { padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+  [data-lesson-page] :global(.notes h1) { display: none; }
+  [data-lesson-page] :global(.notes h2 ~ h2) { font-size: var(--text-lg); margin-top: var(--space-8); margin-bottom: var(--space-2); }
+  [data-lesson-page] :global(.notes table) { border-collapse: collapse; width: 100%; margin: var(--space-4) 0; font-variant-numeric: tabular-nums; }
+  [data-lesson-page] :global(.notes th) { font-family: var(--font-mono); font-size: var(--text-label); font-weight: 400; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); }
+  [data-lesson-page] :global(.notes th), [data-lesson-page] :global(.notes td) { border-bottom: 1px solid var(--border); padding: var(--space-2) var(--space-4) var(--space-2) 0; text-align: left; vertical-align: top; }
+  [data-lesson-page] :global(.notes td:not(:first-child)) { font-weight: 600; }
+  [data-lesson-page] :global(.notes blockquote) { margin: var(--space-6) 0; padding: var(--space-3) var(--space-4); background: var(--accent-soft); border-radius: var(--radius); }
+  [data-lesson-page] :global(.notes blockquote p) { margin: 0; }
+  [data-lesson-page] :global(.next) { margin: var(--space-8) 0 0; }
+  [data-lesson-page] :global(.license) { margin: var(--space-12) 0 0; }
+</style>

@@ -33,6 +33,9 @@ services:
       FREE_ENGLISH_DATABASE_URL: postgresql://free_english:${POSTGRES_PASSWORD}@postgres:5432/free_english
     depends_on:
       postgres: { condition: service_healthy }
+    # The course is read from the clone, so `git pull` publishes a new or edited lesson with no rebuild.
+    volumes:
+      - ../content:/app/content:ro
     read_only: true
     tmpfs: [/tmp]
     cap_drop: [ALL]

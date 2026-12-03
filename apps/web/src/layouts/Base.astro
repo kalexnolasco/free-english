@@ -2,14 +2,13 @@
 import "@fontsource-variable/bricolage-grotesque";
 import "@fontsource-variable/martian-mono";
 import "@free-english/ui/tokens.css";
-import Syllabus from "../components/Syllabus.astro";
+import "../styles/lesson.css";
 
 interface Props {
   title: string;
   description?: string;
-  current?: string;
 }
-const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin conexión.", current } = Astro.props;
+const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin conexión." } = Astro.props;
 const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
 ---
 
@@ -49,7 +48,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
         <slot />
       </main>
       <aside id="temario" class="side" aria-label="Temario">
-        <Syllabus current={current} />
+        <div class="syllabus" data-syllabus><p class="loading label">Cargando el temario…</p></div>
       </aside>
     </div>
     <footer class="foot">
@@ -62,14 +61,18 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       <p><a href="/privacidad/">Privacidad</a></p>
     </footer>
     <script>
-      import { startSync, whoami } from "../scripts/account";
+      import { API, startSync, whoami } from "../scripts/account";
+      import { paint, renderSyllabus } from "../scripts/syllabus";
+      const syllabus = document.querySelector<HTMLElement>("[data-syllabus]");
+      if (syllabus) void renderSyllabus(syllabus, new URLSearchParams(location.search).get("id") ?? undefined);
+      document.addEventListener("free-english:progress", () => paint());
       void whoami().then((account) => {
         const link = document.querySelector<HTMLAnchorElement>("[data-account-link]");
         if (link && account) link.textContent = "Mi cuenta";
       });
       void startSync();
       if ("serviceWorker" in navigator && import.meta.env.PROD) {
-        window.addEventListener("load", () => navigator.serviceWorker.register("/sw.js"));
+        window.addEventListener("load", () => navigator.serviceWorker.register(`/sw.js?api=${encodeURIComponent(API)}`));
       }
     </script>
   </body>

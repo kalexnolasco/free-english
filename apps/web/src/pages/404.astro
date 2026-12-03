@@ -1,0 +1,14 @@
+---
+// GitHub Pages serves this for any missing path. Old lesson links (/lessons/<id>/) go to the lesson page.
+import Base from "../layouts/Base.astro";
+---
+
+<Base title="No encontrada">
+  <h1>Esta página no existe.</h1>
+  <p><a class="pill primary" href="/">Ir al inicio</a></p>
+</Base>
+
+<script>
+  const old = location.pathname.match(/^\/lessons\/([a-z0-9]+(?:-[a-z0-9]+)*)\/?$/);
+  if (old) location.replace(`/leccion/?id=${old[1]}`);
+</script>
