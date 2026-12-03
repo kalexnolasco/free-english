@@ -40,6 +40,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
         <a href="/pictograms/">Dibujos</a>
         <a href="/presentaciones/">Presentaciones</a>
         <a href="/presentaciones/ruta.html">Ruta</a>
+        {accounts && <a href="/practicar/">Practicar</a>}
         {accounts && <a href="/cuenta/" data-account-link>Entrar</a>}
       </nav>
     </header>
@@ -55,8 +56,8 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       <p class="motto">Compartir es vivir.</p>
       <p class="label">free english · un proyecto de kalexnolasco</p>
       <p>
-        Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. Gratis y
-        libre para todos, sin anuncios y sin nada de pago. La cuenta es opcional y funciona sin conexión una vez abierta.
+        Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El curso es gratis y
+        libre para todos, sin anuncios. La cuenta es opcional; practicar con los agentes es el plan premium.
       </p>
       <p><a href="/privacidad/">Privacidad</a></p>
     </footer>

@@ -100,7 +100,7 @@ export function unavailable(where: HTMLElement, what = "la lección"): void {
   where.replaceChildren(
     h(
       "div",
-      { class: "notice" },
+      { class: "load-error" },
       h("p", {}, `No he podido cargar ${what}.`),
       h("p", { class: "muted" }, "Comprueba la conexión y vuelve a intentarlo. Lo que ya abriste antes se ve sin conexión."),
     ),

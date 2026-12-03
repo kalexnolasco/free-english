@@ -21,6 +21,10 @@ def _env(name: str) -> str | None:
     return os.environ.get(f"FREE_ENGLISH_{name}") or None
 
 
+def _list(raw: str | None) -> tuple[str, ...]:
+    return tuple(part.strip() for part in (raw or "").split(",") if part.strip())
+
+
 WEB_URL = "http://localhost:4321"
 API_URL = "http://localhost:8000"
 MAIL_FROM = "free english <no-reply@localhost>"
@@ -45,6 +49,29 @@ class Settings:
     smtp_password: str | None = None
     smtp_starttls: bool = True
     mail_from: str = MAIL_FROM
+    # Premium agents. Without an OpenRouter key they answer with a local fake model that costs nothing.
+    agents_enabled: bool = True  # the kill switch: false refuses every agent request at once
+    agents_disabled: tuple[str, ...] = ()  # single agents switched off by id
+    agents_monthly_budget_usd: float = 20.0  # all learners together; past it every agent request is refused
+    openrouter_api_key: str | None = None
+    agent_model: str = "openai/gpt-4o-mini"
+    agent_price_in: float = 0.15  # USD per million input tokens of agent_model; check OpenRouter before going live
+    agent_price_out: float = 0.60  # USD per million output tokens
+    # Stripe (test mode first). The premium plan is sold only when all three are set.
+    stripe_api_key: str | None = None
+    stripe_webhook_key: str | None = None
+    stripe_price_id: str | None = None
+    # Who may read the governance report (/admin/governance).
+    admin_emails: tuple[str, ...] = ()
+
+    @property
+    def agents_live(self) -> bool:
+        """True only with a key: the agents then call OpenRouter and spend money."""
+        return bool(self.openrouter_api_key)
+
+    @property
+    def billing(self) -> bool:
+        return bool(self.stripe_api_key and self.stripe_webhook_key and self.stripe_price_id)
 
     @property
     def cookie_secure(self) -> bool:
@@ -69,6 +96,17 @@ class Settings:
             smtp_password=_env("SMTP_PASSWORD"),
             smtp_starttls=(_env("SMTP_STARTTLS") or "true").lower() != "false",
             mail_from=_env("MAIL_FROM") or MAIL_FROM,
+            agents_enabled=(_env("AGENTS_ENABLED") or "true").lower() != "false",
+            agents_disabled=_list(_env("AGENTS_DISABLED")),
+            agents_monthly_budget_usd=float(_env("AGENTS_MONTHLY_BUDGET_USD") or 20.0),
+            openrouter_api_key=_env("OPENROUTER_API_KEY"),
+            agent_model=_env("AGENT_MODEL") or "openai/gpt-4o-mini",
+            agent_price_in=float(_env("AGENT_PRICE_IN") or 0.15),
+            agent_price_out=float(_env("AGENT_PRICE_OUT") or 0.60),
+            stripe_api_key=_env("STRIPE_API_KEY"),
+            stripe_webhook_key=_env("STRIPE_WEBHOOK_KEY"),
+            stripe_price_id=_env("STRIPE_PRICE_ID"),
+            admin_emails=tuple(e.lower() for e in _list(_env("ADMIN_EMAILS"))),
         )
 
 

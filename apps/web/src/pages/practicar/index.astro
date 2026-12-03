@@ -1,0 +1,294 @@
+---
+// Premium practice: talk in writing with the course's specialised agents, within the plan's limits.
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Practicar" description="Practica tu inglés hablando con agentes especializados del curso (plan premium).">
+  <div class="practice" data-practice>
+    <h1>Practicar</h1>
+    <p class="lead">
+      Conversa en inglés con agentes que conocen el curso: uno para charlar, otro que hace de camarero o de
+      entrevistador, otro que repasa una lección y un corrector. El curso sigue siendo gratis; practicar con los agentes
+      es el plan premium.
+    </p>
+    <p class="status" data-status role="status" hidden></p>
+    <div data-body><p class="loading label">Cargando…</p></div>
+  </div>
+</Base>
+
+<script>
+  import { API, api, postJson, whoami } from "../../scripts/account";
+  import { getLessons, h, type Summary } from "../../scripts/course";
+
+  interface PlanView {
+    plan: string;
+    name: string;
+    status: string | null;
+    renews_or_ends: string | null;
+    agents: boolean;
+    usage: { messages_today: number; tokens_this_month: number };
+    limits: { messages_per_day: number; tokens_per_month: number; input_chars: number };
+    can_subscribe: boolean;
+    can_manage: boolean;
+    model_is_fake: boolean;
+  }
+  interface AgentInfo { id: string; name: string; description: string; needs_lesson: boolean; needs_scenario: boolean; corrects: boolean }
+  interface ScenarioInfo { id: string; name: string; min_level: string }
+  interface Turn { role: "learner" | "agent" | "feedback"; text: string }
+  interface Conversation { id: string; agent: string; level: string; lesson: string | null; scenario: string | null; created_at: string; turns: Turn[] }
+
+  const LEVELS = ["A1", "A2", "B1", "B2"];
+  const root = document.querySelector<HTMLElement>("[data-practice]")!;
+  const body = root.querySelector<HTMLElement>("[data-body]")!;
+  const status = root.querySelector<HTMLElement>("[data-status]")!;
+  let plan: PlanView;
+  let agents: AgentInfo[] = [];
+  let scenarios: ScenarioInfo[] = [];
+  let lessons: Summary[] = [];
+
+  const say = (text: string) => {
+    status.textContent = text;
+    status.hidden = !text;
+  };
+  async function problem(reply: Response): Promise<string> {
+    const data = await reply.json().catch(() => null);
+    return data?.detail?.message ?? "Algo ha fallado. Inténtalo otra vez.";
+  }
+  const percent = (used: number, limit: number) => (limit ? Math.min(100, Math.round((used / limit) * 100)) : 0);
+
+  function planBox(): HTMLElement {
+    const box = h("section", { class: "plan" });
+    const title = h("p", { class: "label" }, `Tu plan · ${plan.name}`);
+    if (plan.agents) {
+      const meter = (label: string, used: number, limit: number) =>
+        h(
+          "div",
+          { class: "meter" },
+          h("span", {}, `${label}: ${used.toLocaleString("es")} de ${limit.toLocaleString("es")}`),
+          h("span", { class: "bar", role: "progressbar", "aria-valuemin": 0, "aria-valuemax": 100, "aria-valuenow": percent(used, limit) }, h("span", { style: `width:${percent(used, limit)}%` })),
+        );
+      box.append(
+        title,
+        meter("Mensajes hoy", plan.usage.messages_today, plan.limits.messages_per_day),
+        meter("Uso del mes (tokens)", plan.usage.tokens_this_month, plan.limits.tokens_per_month),
+      );
+      if (plan.renews_or_ends) box.append(h("p", { class: "small" }, `Periodo pagado hasta el ${new Date(plan.renews_or_ends).toLocaleDateString("es")}.`));
+      if (plan.can_manage) {
+        const manage = h("button", { type: "button", class: "pill" }, "Gestionar o cancelar la suscripción");
+        manage.addEventListener("click", () => go("/billing/portal"));
+        box.append(manage);
+      }
+    } else {
+      box.append(title, h("p", {}, "Con el plan premium practicas con todos los agentes, con un límite generoso de mensajes al día."));
+      if (plan.can_subscribe) {
+        const buy = h("button", { type: "button", class: "pill primary" }, "Hacerme premium");
+        buy.addEventListener("click", () => go("/billing/checkout"));
+        box.append(buy, h("p", { class: "small" }, "El pago se hace en la página segura de Stripe. Puedes cancelar cuando quieras."));
+      } else {
+        box.append(h("p", { class: "small" }, "El plan premium todavía no está a la venta."));
+      }
+    }
+    if (plan.model_is_fake) box.append(h("p", { class: "small test" }, "Modo de prueba: los agentes contestan con un modelo local que no cuesta nada."));
+    return box;
+  }
+
+  async function go(path: string) {
+    say("Abriendo Stripe…");
+    const reply = await postJson(path, {}).catch(() => null);
+    if (!reply?.ok) return say(reply ? await problem(reply) : "Sin conexión.");
+    location.href = ((await reply.json()) as { url: string }).url;
+  }
+
+  function chooser(): HTMLElement {
+    const form = h("form", { class: "chooser" });
+    const level = h("select", { name: "level", id: "level" }, ...LEVELS.map((l) => h("option", { value: l }, l)));
+    const scenario = h("select", { name: "scenario", id: "scenario" });
+    const lesson = h("select", { name: "lesson", id: "lesson" }, ...lessons.map((l) => h("option", { value: l.id }, `${l.level} · ${l.title}`)));
+    const fillScenarios = () =>
+      scenario.replaceChildren(...scenarios.filter((s) => LEVELS.indexOf(s.min_level) <= LEVELS.indexOf(level.value)).map((s) => h("option", { value: s.id }, s.name)));
+    level.addEventListener("change", fillScenarios);
+    fillScenarios();
+    const scenarioRow = h("div", { class: "field", hidden: true }, h("label", { for: "scenario" }, "Situación"), scenario);
+    const lessonRow = h("div", { class: "field", hidden: true }, h("label", { for: "lesson" }, "Lección"), lesson);
+    const cards = h(
+      "div",
+      { class: "agents", role: "radiogroup", "aria-label": "Agente" },
+      ...agents.map((agent, index) =>
+        h(
+          "label",
+          { class: "agent" },
+          h("input", { type: "radio", name: "agent", value: agent.id, checked: index === 0 }),
+          h("span", { class: "name" }, agent.name),
+          h("span", { class: "small" }, agent.description),
+        ),
+      ),
+    );
+    const sync = () => {
+      const chosen = agents.find((a) => a.id === new FormData(form).get("agent"));
+      scenarioRow.hidden = !chosen?.needs_scenario;
+      lessonRow.hidden = !chosen?.needs_lesson;
+    };
+    cards.addEventListener("change", sync);
+    form.append(
+      h("h2", {}, "Elige con quién practicar"),
+      cards,
+      h("div", { class: "row" }, h("div", { class: "field" }, h("label", { for: "level" }, "Tu nivel"), level), scenarioRow, lessonRow),
+      h("button", { type: "submit", class: "pill primary" }, "Empezar"),
+    );
+    queueMicrotask(sync);
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const data = new FormData(form);
+      const chosen = agents.find((a) => a.id === data.get("agent"));
+      const reply = await postJson("/practice/conversations", {
+        agent: data.get("agent"),
+        level: data.get("level"),
+        scenario: chosen?.needs_scenario ? data.get("scenario") : null,
+        lesson: chosen?.needs_lesson ? data.get("lesson") : null,
+      }).catch(() => null);
+      if (!reply?.ok) return say(reply ? await problem(reply) : "Sin conexión.");
+      say("");
+      openChat((await reply.json()) as Conversation);
+    });
+    return form;
+  }
+
+  function label(conversation: Conversation): string {
+    const agent = agents.find((a) => a.id === conversation.agent)?.name ?? conversation.agent;
+    const extra = conversation.scenario ? scenarios.find((s) => s.id === conversation.scenario)?.name : conversation.lesson ? lessons.find((l) => l.id === conversation.lesson)?.title : null;
+    return [agent, extra, conversation.level].filter(Boolean).join(" · ");
+  }
+
+  function bubble(turn: Turn): HTMLElement {
+    const who = { learner: "Tú", agent: "Agente", feedback: "Corrección" }[turn.role];
+    return h("li", { class: `turn ${turn.role}` }, h("span", { class: "label" }, who), h("p", { lang: turn.role === "feedback" ? "es" : "en" }, turn.text));
+  }
+
+  function openChat(conversation: Conversation) {
+    const list = h("ol", { class: "chat", "aria-live": "polite" }, ...conversation.turns.map(bubble));
+    const input = h("textarea", { name: "text", rows: 3, lang: "en", maxlength: plan.limits.input_chars || 800, required: true, placeholder: "Escribe en inglés…", "aria-label": "Tu mensaje" });
+    const send = h("button", { type: "submit", class: "pill primary" }, "Enviar");
+    const form = h("form", { class: "composer" }, input, send);
+    const back = h("button", { type: "button", class: "pill" }, "Volver");
+    back.addEventListener("click", () => void render());
+    input.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" && !event.shiftKey) {
+        event.preventDefault();
+        form.requestSubmit();
+      }
+    });
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      send.disabled = true;
+      list.append(bubble({ role: "learner", text }));
+      const waiting = h("li", { class: "turn agent waiting" }, h("span", { class: "label" }, "Agente"), h("p", {}, "…"));
+      list.append(waiting);
+      input.value = "";
+      const reply = await postJson(`/practice/conversations/${conversation.id}/turns`, { text }).catch(() => null);
+      waiting.remove();
+      send.disabled = false;
+      if (!reply?.ok) {
+        list.lastElementChild?.remove();
+        input.value = text;
+        return say(reply ? await problem(reply) : "Sin conexión.");
+      }
+      say("");
+      const out = (await reply.json()) as { reply: string; feedback: string | null; usage: PlanView["usage"] };
+      list.append(bubble({ role: "agent", text: out.reply }));
+      if (out.feedback) list.append(bubble({ role: "feedback", text: out.feedback }));
+      plan.usage = out.usage;
+      input.focus();
+    });
+    body.replaceChildren(h("div", { class: "head" }, h("h2", {}, label(conversation)), back), list, form);
+    input.focus();
+  }
+
+  async function history(): Promise<HTMLElement | null> {
+    const reply = await api("/practice/conversations").catch(() => null);
+    if (!reply?.ok) return null;
+    const rows = (await reply.json()) as Conversation[];
+    if (rows.length === 0) return null;
+    return h(
+      "section",
+      { class: "past" },
+      h("h2", {}, "Tus conversaciones"),
+      h(
+        "ul",
+        {},
+        ...rows.map((row) => {
+          const open = h("button", { type: "button", class: "link" }, label(row));
+          open.addEventListener("click", async () => {
+            const full = await api(`/practice/conversations/${row.id}`).then((r) => r.json() as Promise<Conversation>).catch(() => null);
+            if (full) openChat(full);
+          });
+          return h("li", {}, open, h("span", { class: "small" }, new Date(row.created_at).toLocaleString("es")));
+        }),
+      ),
+    );
+  }
+
+  async function render() {
+    const planReply = await api("/me/plan").catch(() => null);
+    if (!planReply?.ok) return body.replaceChildren(h("p", {}, "No he podido cargar tu plan. Inténtalo otra vez."));
+    plan = (await planReply.json()) as PlanView;
+    const parts: (Node | null)[] = [planBox()];
+    if (plan.agents) parts.push(chooser(), await history());
+    body.replaceChildren(...parts.filter((p): p is Node => p !== null));
+  }
+
+  async function main() {
+    const paid = new URLSearchParams(location.search).get("pago");
+    if (paid === "ok") say("¡Gracias! En cuanto Stripe confirme el pago, tu plan pasa a premium.");
+    if (paid === "cancelado") say("Has cancelado el pago. No se ha cobrado nada.");
+    if (!API) return body.replaceChildren(h("p", {}, "La práctica con agentes no está disponible en este sitio todavía."));
+    if (!(await whoami())) {
+      return body.replaceChildren(h("p", {}, "Para practicar con los agentes necesitas una cuenta."), h("a", { class: "pill primary", href: "/cuenta/" }, "Entrar o crear la cuenta"));
+    }
+    const catalogue = await api("/agents").then((r) => r.json()).catch(() => null);
+    agents = catalogue?.agents ?? [];
+    scenarios = catalogue?.scenarios ?? [];
+    lessons = await getLessons().catch(() => []);
+    await render();
+  }
+
+  void main();
+</script>
+
+<style>
+  .practice { max-width: 48rem; }
+  h1 { font-size: clamp(2.25rem, 1.4rem + 4vw, 4rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; margin-bottom: var(--space-4); }
+  .lead { color: var(--text-muted); font-size: var(--text-lg); line-height: 1.4; }
+  .status { padding: var(--space-3) var(--space-4); background: var(--accent-soft); border-radius: var(--radius); }
+  [data-practice] :global(.small) { font-size: var(--text-sm); color: var(--text-muted); }
+  [data-practice] :global(.plan) { display: grid; gap: var(--space-3); justify-items: start; padding: var(--space-4); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--surface); margin: var(--space-6) 0; }
+  [data-practice] :global(.plan p) { margin: 0; }
+  [data-practice] :global(.test) { padding: var(--space-1) var(--space-2); background: var(--signal); color: var(--signal-ink); border-radius: 2px; }
+  [data-practice] :global(.meter) { display: grid; gap: var(--space-1); width: 100%; font-size: var(--text-sm); }
+  [data-practice] :global(.bar) { display: block; height: 0.5rem; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-pill); overflow: hidden; }
+  [data-practice] :global(.bar span) { display: block; height: 100%; background: var(--accent); }
+  [data-practice] :global(.agents) { display: grid; gap: var(--space-2); grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); margin-bottom: var(--space-4); }
+  [data-practice] :global(.agent) { position: relative; display: grid; gap: var(--space-1); padding: var(--space-3); border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); cursor: pointer; }
+  [data-practice] :global(.agent input) { position: absolute; opacity: 0; }
+  [data-practice] :global(.agent:has(input:checked)) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+  [data-practice] :global(.agent:has(input:focus-visible)) { outline: 2px solid var(--focus); outline-offset: 2px; }
+  [data-practice] :global(.agent .name) { font-weight: 650; }
+  [data-practice] :global(.row) { display: flex; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-4); }
+  [data-practice] :global(.field) { display: grid; gap: var(--space-1); }
+  [data-practice] :global(.field[hidden]) { display: none; }
+  [data-practice] :global(select), [data-practice] :global(textarea) { font: inherit; min-height: 2.75rem; padding: var(--space-2) var(--space-3); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--bg); max-width: 100%; }
+  [data-practice] :global(.head) { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-3); }
+  [data-practice] :global(.head h2) { margin: var(--space-8) 0 var(--space-4); }
+  [data-practice] :global(.chat) { list-style: none; margin: 0 0 var(--space-4); padding: 0; display: grid; gap: var(--space-3); }
+  [data-practice] :global(.turn) { max-width: 85%; padding: var(--space-3) var(--space-4); border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+  [data-practice] :global(.turn p) { margin: var(--space-1) 0 0; }
+  [data-practice] :global(.turn.learner) { justify-self: end; background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  [data-practice] :global(.turn.learner .label) { color: inherit; opacity: 0.7; }
+  [data-practice] :global(.turn.feedback) { background: var(--accent-soft); border-color: transparent; font-size: var(--text-sm); }
+  [data-practice] :global(.composer) { display: grid; gap: var(--space-2); justify-items: end; }
+  [data-practice] :global(.composer textarea) { width: 100%; resize: vertical; }
+  [data-practice] :global(.past ul) { list-style: none; padding: 0; margin: 0; }
+  [data-practice] :global(.past li) { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) 0; border-top: 1px solid var(--border); }
+  [data-practice] :global(.link) { background: none; border: 0; padding: 0; color: var(--accent); text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; text-align: left; }
+</style>

@@ -13,7 +13,7 @@ course anyone can read, improve and reuse.
 | Piece | What it does |
 |---|---|
 | `apps/web` | The app: an Astro site that installs as a PWA; it asks the API for the course, and a lesson seen once opens offline |
-| `apps/api` | FastAPI service: serves the course (plan, lessons, drawings), optional accounts (GitHub, Google, e-mail link), synced progress, spaced repetition, (later) voice |
+| `apps/api` | FastAPI service: serves the course (plan, lessons, drawings), optional accounts (GitHub, Google, e-mail link), synced progress, spaced repetition, and the premium practice agents (LangGraph) with their governance and Stripe billing |
 | `content/` | The course, one Markdown file per lesson (A1, A2, B1, B2, 12 each), CC BY-SA 4.0; read by the API at runtime |
 | `packages/srs` | FSRS-5 spaced-repetition scheduler (Python, no dependencies) |
 | `packages/ui` | Design tokens in CSS (one light theme, kalexnolasco brand) |
@@ -74,10 +74,31 @@ API is live.
 A change to a table in `db.py` needs a migration in the same commit: `uv run python -m free_english_api.migrate
 revision "what changed"` (a test fails otherwise).
 
+## Premium practice locally
+
+The course is free; practising in writing with the course's agents is the premium plan. Locally everything runs
+without spending money: with no OpenRouter key the agents answer with a fake local model, and with no Stripe keys
+the plan is not sold, so give it by hand:
+
+```bash
+set -a && . ./.env && set +a
+uv run python -m free_english_api.governance grant you@example.com premium   # or free
+uv run python -m free_english_api.governance report                          # spend, budget, turns by outcome
+```
+
+Then open http://localhost:4321/practicar/. The agents (`agents/specs.py`) are four specialists: free chat,
+role-play scenarios, a lesson review and a corrector; the first three also get a coach that points out mistakes in
+Spanish. Each turn is a LangGraph graph (`agents/graph.py`: guard, specialist, coach). The limits per plan are in
+`plans.py`; `governance.py` checks the kill switch, the plan, the monthly budget of all learners and the learner's
+daily and monthly limits before a turn, and writes one ledger row (never the text) after it. Stripe in test mode:
+set the three `FREE_ENGLISH_STRIPE_*` values and forward the webhooks with
+`stripe listen --forward-to localhost:8000/billing/webhook`.
+
 ## Layout
 
 ```text
-apps/api/        FastAPI app (src/free_english_api: course, accounts, db, mail) and its tests
+apps/api/        FastAPI app (src/free_english_api: course, accounts, db, mail, plans, governance, practice,
+                 billing, agents/) and its tests
 apps/web/        Astro app; a shell that fetches the course from the API (src/scripts/course.ts)
 content/         lessons/<level>/<slug>.md, curriculum.json (the plan), pictograms, audio.json, the content LICENSE
 packages/srs/    FSRS-5 scheduler and its tests

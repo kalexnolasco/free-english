@@ -1,4 +1,5 @@
-"""The learners' database: accounts, sign-ins, sessions and progress (PostgreSQL; SQLite in tests).
+"""The learners' database: accounts, sign-ins, sessions, progress, the premium plan and the agents' ledger
+(PostgreSQL; SQLite in tests).
 
 The schema is versioned with Alembic (`migrations/`, run by `python -m free_english_api.migrate`). A change of a
 model here needs a new migration in the same commit; tests/test_migrations.py fails otherwise.
@@ -10,7 +11,7 @@ import uuid
 from collections.abc import Iterator
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, ForeignKey, String, UniqueConstraint, create_engine
+from sqlalchemy import DateTime, Float, ForeignKey, Integer, String, Text, UniqueConstraint, create_engine
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
@@ -88,6 +89,77 @@ class ProgressItem(Base):
     lesson: Mapped[str] = mapped_column(String(80), primary_key=True)
     item: Mapped[str] = mapped_column(String(200), primary_key=True)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Subscription(Base):
+    """The learner's plan. No row means free. Stripe is the source of truth; its webhooks keep this row in step."""
+
+    __tablename__ = "subscriptions"
+
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    plan: Mapped[str] = mapped_column(String(16), default="free")
+    # Stripe's status: active, trialing, past_due, canceled, unpaid, incomplete… or "manual" for a grant by hand.
+    status: Mapped[str] = mapped_column(String(24), default="active")
+    stripe_customer_id: Mapped[str | None] = mapped_column(String(64), index=True, default=None)
+    stripe_subscription_id: Mapped[str | None] = mapped_column(String(64), index=True, default=None)
+    current_period_end: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), default=None)
+    updated_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, onupdate=now)
+
+
+class Conversation(Base):
+    """One practice session with one agent. Deleted with the account."""
+
+    __tablename__ = "conversations"
+
+    id: Mapped[str] = mapped_column(String(36), primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    agent: Mapped[str] = mapped_column(String(32))
+    level: Mapped[str] = mapped_column(String(2))
+    lesson: Mapped[str | None] = mapped_column(String(80), default=None)
+    scenario: Mapped[str | None] = mapped_column(String(32), default=None)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class Message(Base):
+    """A turn: the learner's text, the agent's reply, or the agent's feedback on the learner's English."""
+
+    __tablename__ = "messages"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    conversation_id: Mapped[str] = mapped_column(ForeignKey("conversations.id", ondelete="CASCADE"), index=True)
+    role: Mapped[str] = mapped_column(String(16))  # learner, agent, feedback
+    text: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
+
+
+class AgentRun(Base):
+    """The governance ledger: one row per request to an agent, allowed or not, with what it cost.
+
+    Kept when the account is deleted, without the user, so the month's spend stays right. Never holds the text.
+    """
+
+    __tablename__ = "agent_runs"
+
+    id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"), index=True, default=None)
+    agent: Mapped[str] = mapped_column(String(32))
+    # ok, or why it was refused: disabled, plan, limit_day, limit_month, budget, guard, error
+    outcome: Mapped[str] = mapped_column(String(16))
+    model: Mapped[str] = mapped_column(String(80), default="")
+    input_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column(Integer, default=0)
+    cost_usd: Mapped[float] = mapped_column(Float, default=0.0)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now, index=True)
+
+
+class StripeEvent(Base):
+    """Stripe webhook events already applied: Stripe may send one more than once."""
+
+    __tablename__ = "stripe_events"
+
+    id: Mapped[str] = mapped_column(String(80), primary_key=True)
+    kind: Mapped[str] = mapped_column(String(64))
+    received_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=now)
 
 
 def make_engine(url: str) -> Engine:

@@ -56,6 +56,10 @@ as an unprivileged user in a read-only container.
 | `FREE_ENGLISH_SMTP_*`, `FREE_ENGLISH_MAIL_FROM` | the mail account that sends the sign-in links (any SMTP provider with STARTTLS on 587) |
 | `FREE_ENGLISH_GITHUB_CLIENT_*` | GitHub → Settings → Developer settings → OAuth Apps → New. Homepage `https://english.kalexnolasco.com`, callback `https://api.english.kalexnolasco.com/auth/github/callback` |
 | `FREE_ENGLISH_GOOGLE_CLIENT_*` | Google Cloud console → APIs & Services → Credentials → OAuth client (Web). Redirect URI `https://api.english.kalexnolasco.com/auth/google/callback`; the consent screen asks for the privacy page `https://english.kalexnolasco.com/privacidad/` |
+| `FREE_ENGLISH_OPENROUTER_API_KEY`, `FREE_ENGLISH_AGENT_*` | the premium agents' model; without the key they use a free local fake model. Set the model's real prices (USD per million tokens) so the budget is right |
+| `FREE_ENGLISH_AGENTS_MONTHLY_BUDGET_USD`, `…_ENABLED`, `…_DISABLED` | governance: the month's spend cap for all learners, the kill switch, agents switched off |
+| `FREE_ENGLISH_STRIPE_*` | Stripe → Developers: the API key, a Product with a monthly Price (its id), and a webhook to `https://api.english.kalexnolasco.com/billing/webhook` with the events `checkout.session.completed` and `customer.subscription.*` (its signing key) |
+| `FREE_ENGLISH_ADMIN_EMAILS` | who may read `/admin/governance` |
 
 A way in shows up on `/cuenta/` only when its values are set, so the API can go live with e-mail alone and add
 GitHub or Google later (`docker compose up -d` after editing `.env`).
@@ -78,6 +82,8 @@ Without that variable the site has no API: no lessons and no account. Set it onl
 | Logs | `docker compose logs -f api caddy` |
 | Status | `docker compose ps` |
 | Backups | `ls backups/` (one `.sql.gz` a day, 14 days kept) |
+| Agents: spend and limits | `docker compose exec api python -m free_english_api.governance report` |
+| Give premium by hand | `docker compose exec api python -m free_english_api.governance grant <email> premium` |
 | Restore a backup | `gunzip -c backups/<file>.sql.gz \| docker compose exec -T postgres psql -U free_english -d free_english` (into an empty database) |
 
 Copy the backups off the server as well (a Hetzner Storage Box, or `rsync` to another machine): a backup on the

@@ -5,7 +5,10 @@ import Base from "../../layouts/Base.astro";
 <Base title="Privacidad" description="Qué datos guarda free english, para qué y cómo borrarlos.">
   <article class="prose">
     <h1>Privacidad</h1>
-    <p>free english es gratis y libre para todos. No hay publicidad, ni nada de pago, ni rastreo.</p>
+    <p>
+      El curso de free english es gratis y libre para todos. No hay publicidad ni rastreo. Lo único de pago es practicar
+      con los agentes (plan premium).
+    </p>
 
     <h2>Sin cuenta</h2>
     <p>
@@ -26,10 +29,27 @@ import Base from "../../layouts/Base.astro";
       con nadie, y no usamos cookies de terceros.
     </p>
 
+    <h2>Si practicas con los agentes (premium)</h2>
+    <ul>
+      <li>
+        guardamos tus conversaciones con los agentes para que puedas retomarlas, y un registro de uso sin el texto
+        (qué agente, cuántas palabras de modelo y cuánto costó) para aplicar los límites del plan;
+      </li>
+      <li>
+        lo que escribes a un agente se envía a OpenRouter, que lo pasa al modelo de lenguaje que contesta; no le
+        enviamos tu correo ni tu nombre. No escribas datos personales en la conversación;
+      </li>
+      <li>
+        el pago lo gestiona Stripe en su propia página: tu tarjeta nunca llega a free english. Guardamos solo el
+        identificador de cliente y de suscripción de Stripe y el estado de tu plan.
+      </li>
+    </ul>
+
     <h2>Tus derechos</h2>
     <p>
-      En <a href="/cuenta/">tu cuenta</a> puedes descargar todos tus datos en un fichero y borrar la cuenta con todo su
-      historial en cualquier momento.
+      En <a href="/cuenta/">tu cuenta</a> puedes descargar todos tus datos (también tus conversaciones) en un fichero
+      y borrar la cuenta con todo su historial en cualquier momento. Al borrarla se cancela la suscripción, y el
+      registro de uso se queda sin nada que te identifique.
     </p>
 
     <h2>Quién lo gestiona</h2>

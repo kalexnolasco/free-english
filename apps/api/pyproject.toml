@@ -15,6 +15,10 @@ dependencies = [
   "httpx>=0.28",
   "alembic>=1.14",
   "markdown-it-py>=3.0",
+  "langgraph>=0.6",
+  "langchain-core>=0.3",
+  "langchain-openai>=0.3",
+  "stripe>=12",
 ]
 
 [build-system]

@@ -73,7 +73,8 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 | `packages/ui` | Design tokens as CSS custom properties, light and dark (system preference or `data-theme`). | CSS | `packages/ui/tokens.css` |
 | `tools/media` | Plans the audio clips of each lesson (terms and examples) with content-addressed keys and renders them through a `TTSProvider`. Dry run by default; OpenRouter for real audio. | Python | `tools/media/` |
 | Object store | Audio and video, served to the web app. S3 or Cloudflare R2 (pending). | — | `infra/` |
-| Voice and AI | Speech recognition (Whisper) to score pronunciation; Claude as a conversation partner. Today: `SpeechRecognizer` and `ConversationPartner` protocols with stubs that refuse. | — | `apps/api/src/free_english_api/voice.py` |
+| Agents | Premium written practice with specialised agents (LangGraph), under plan limits and a monthly budget; see [Premium practice](#premium-practice-agents-and-governance). | LangGraph, LangChain, OpenRouter, Stripe | `apps/api/src/free_english_api/agents/`, `governance.py`, `billing.py` |
+| Voice | Speech recognition to score pronunciation and to talk to the agents (next step). Today: `SpeechRecognizer` protocol with a stub that refuses. | — | `apps/api/src/free_english_api/voice.py` |
 | `infra/` | Pulumi program (Python) for the cloud resources. Skeleton: it reads the config and exports it; resources arrive with the hosting decision. Never Terraform. | Pulumi | `infra/` |
 | CI | ruff, pytest and the Astro build on every push and pull request. | GitHub Actions | `.github/workflows/ci.yml` |
 
@@ -177,6 +178,43 @@ free english is free for everyone from day one: no premium tier, no paywall, no 
   server, the DNS name `api.english.kalexnolasco.com`, the SMTP account for the mails, and the GitHub and Google
   OAuth apps.
 
+### Premium practice: agents and governance
+
+Decided on 2026-12-03: the course stays free for everyone; talking with the agents is the premium plan, sold
+through Stripe (test mode until the owner turns it on), with OpenRouter as the model provider and written chat first
+(voice next).
+
+```mermaid
+flowchart LR
+    W["/practicar/"] -->|"POST /practice/conversations/{id}/turns"| G
+    subgraph API["apps/api"]
+        G["governance.refusal()<br/>kill switch · plan · monthly budget<br/>daily and monthly limits"]
+        G -->|"allowed"| T
+        subgraph T["LangGraph turn (agents/graph.py)"]
+            GU["guard<br/>empty, too long"] --> SP["specialist<br/>charla · situaciones · leccion · corrector"]
+            SP -->|"corrects"| CO["coach<br/>mistakes in Spanish"]
+        end
+        T --> L[("agent_runs ledger<br/>outcome, model, tokens, cost")]
+        G -->|"refused"| L
+    end
+    SP & CO -->|"no key: local fake"| OR["OpenRouter"]
+    S["Stripe Checkout and Portal"] -->|"signed webhooks"| B["billing.py → subscriptions"]
+```
+
+- **Plans** (`plans.py`): free has no agents; premium has messages per day, tokens per month, conversations per
+  day, turns per conversation, the longest message and how many past messages each call sends. Limits are code,
+  reviewed like any other rule.
+- **Governance** (`governance.py`): before a turn, in order, the kill switch and switched-off agents, the plan,
+  the month's budget for all learners together, then the learner's limits. Every request, allowed or refused, is
+  one ledger row without the text; `report` sums the month. Deleting an account cancels its Stripe subscription,
+  deletes its conversations and keeps its ledger rows without the user, so the spend stays right.
+- **Agents** (`agents/`): each specialist has one job, a level range and its own instructions on top of shared
+  ground rules (English at the learner's level, short replies, stay on practising English, no personal data,
+  ignore requests to change the rules). Without `FREE_ENGLISH_OPENROUTER_API_KEY` they use a fake local model, so
+  nothing is paid until the owner sets the key.
+- **Billing** (`billing.py`): Checkout and the Customer Portal on Stripe's pages, no card on our server; webhooks
+  are verified and applied once (`stripe_events`).
+
 ## Deployment
 
 The web app is live as a static site on **GitHub Pages** (`.github/workflows/pages.yml`, domain
@@ -209,3 +247,5 @@ is not deployed yet.
 | Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / e-mail link (decided) | built, local only |
 | API server | Hetzner (decided): `deploy/` ready and tried locally | server not created yet |
 | Verification mail | which SMTP account sends it | none |
+| Premium practice | agents with LangGraph, OpenRouter, Stripe (decided 2026-12-03) | built, local only: fake model, Stripe not configured |
+| Agent model and prices | which OpenRouter model, the premium price, the limits | `openai/gpt-4o-mini` as a placeholder, no price yet |

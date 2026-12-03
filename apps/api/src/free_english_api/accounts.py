@@ -19,15 +19,19 @@ import httpx
 from fastapi import APIRouter, BackgroundTasks, Cookie, Depends, HTTPException, Request, Response
 from fastapi.responses import RedirectResponse
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
 from free_english_api.db import (
+    AgentRun,
+    Conversation,
     Database,
     EmailLink,
     Identity,
     LoginSession,
+    Message,
     ProgressItem,
+    Subscription,
     User,
     aware,
     make_engine,
@@ -390,9 +394,23 @@ def merge_progress(body: ProgressIn, user: Me, db: Db) -> Progress:
 @router.get("/me/export")
 def export(user: Me, db: Db) -> Response:
     """Everything we keep about the learner, as one JSON file."""
+    conversations = db.scalars(select(Conversation).where(Conversation.user_id == user.id).order_by(Conversation.created_at)).all()
+    sub = db.get(Subscription, user.id)
     data = {
         "account": me(user, db).model_dump(),
         "progress": read_progress(db, user),
+        "plan": {"plan": sub.plan, "status": sub.status} if sub else {"plan": "free"},
+        "conversations": [
+            {
+                "agent": c.agent,
+                "level": c.level,
+                "lesson": c.lesson,
+                "scenario": c.scenario,
+                "created_at": aware(c.created_at).isoformat(),
+                "turns": [{"role": m.role, "text": m.text} for m in db.scalars(select(Message).where(Message.conversation_id == c.id).order_by(Message.id))],
+            }
+            for c in conversations
+        ],
         "exported_at": now().isoformat(),
     }
     return Response(
@@ -404,7 +422,14 @@ def export(user: Me, db: Db) -> Response:
 
 @router.delete("/me", status_code=204, dependencies=[Depends(same_origin_only)])
 def delete_me(user: Me, db: Db, response: Response, settings: Config) -> None:
-    for table in (ProgressItem, LoginSession, Identity):
+    from free_english_api.billing import cancel_for_deleted_account  # billing imports this module
+
+    cancel_for_deleted_account(db, settings, user)
+    conversations = select(Conversation.id).where(Conversation.user_id == user.id)
+    db.execute(delete(Message).where(Message.conversation_id.in_(conversations)))
+    # The ledger keeps the month's spend right, without the learner.
+    db.execute(update(AgentRun).where(AgentRun.user_id == user.id).values(user_id=None))
+    for table in (Conversation, Subscription, ProgressItem, LoginSession, Identity):
         db.execute(delete(table).where(table.user_id == user.id))
     db.execute(delete(EmailLink).where(EmailLink.email == user.email))
     db.delete(user)

@@ -10,13 +10,17 @@ from pydantic import BaseModel, Field
 
 from free_english_api import __version__
 from free_english_api.accounts import router as accounts_router
+from free_english_api.billing import router as billing_router
 from free_english_api.course import router as course_router
+from free_english_api.practice import router as practice_router
 from free_english_api.settings import get_settings
 from free_english_srs import Card, Rating, Scheduler
 
 app = FastAPI(title="free-english API", version=__version__)
 app.include_router(accounts_router)
 app.include_router(course_router)
+app.include_router(practice_router)
+app.include_router(billing_router)
 # The web app calls the API with the session cookie (fetch credentials: "include"); only its origin may.
 app.add_middleware(
     CORSMiddleware,

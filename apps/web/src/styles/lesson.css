@@ -137,6 +137,6 @@
 /* Loading and errors */
 .loading { min-height: 24rem; display: grid; place-items: center; border: 1px dashed var(--border); border-radius: var(--radius); color: var(--text-muted); }
 .syllabus .loading { min-height: 6rem; }
-.notice { padding: var(--space-4); border: 1px solid var(--danger); border-radius: var(--radius); }
-.notice p { margin: 0 0 var(--space-2); font-weight: 600; }
-.notice .muted { margin: 0; font-weight: 400; color: var(--text-muted); }
+.load-error { padding: var(--space-4); border: 1px solid var(--danger); border-radius: var(--radius); }
+.load-error p { margin: 0 0 var(--space-2); font-weight: 600; }
+.load-error .muted { margin: 0; font-weight: 400; color: var(--text-muted); }
