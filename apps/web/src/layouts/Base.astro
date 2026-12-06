@@ -72,7 +72,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
         if (link && account) link.textContent = "Mi cuenta";
       });
       void startSync();
-      if ("serviceWorker" in navigator && import.meta.env.PROD) {
+      if ("serviceWorker" in navigator && import.meta.env.PROD && !import.meta.env.PUBLIC_APP) {
         window.addEventListener("load", () => navigator.serviceWorker.register(`/sw.js?api=${encodeURIComponent(API)}`));
       }
     </script>

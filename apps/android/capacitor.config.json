@@ -1,0 +1,8 @@
+{
+  "appId": "com.kalexnolasco.freeenglish",
+  "appName": "free english",
+  "webDir": "../web/dist-app",
+  "android": {
+    "allowMixedContent": false
+  }
+}

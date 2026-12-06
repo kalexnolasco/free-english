@@ -1,6 +1,6 @@
 # free-english
 
-A free, open web app to learn English, from A1 to B2 (48 lessons). Lessons, exercises and spaced repetition, with a
+A free, open web app (and Android app) to learn English, from A1 to B2 (48 lessons). Lessons, exercises and spaced repetition, with a
 course anyone can read, improve and reuse.
 
 > **Owner:** maintainer · **Last reviewed:** 2026-12-03
@@ -13,6 +13,7 @@ course anyone can read, improve and reuse.
 | Piece | What it does |
 |---|---|
 | `apps/web` | The app: an Astro site that installs as a PWA; it asks the API for the course, and a lesson seen once opens offline |
+| `apps/android` | The Android app (Capacitor): the same web, with the whole course inside, so it works with no connection ([guide](apps/android/README.md)) |
 | `apps/api` | FastAPI service: serves the course (plan, lessons, drawings), optional accounts (GitHub, Google, e-mail link), synced progress, spaced repetition, and the premium practice agents (LangGraph) with their governance and Stripe billing |
 | `content/` | The course, one Markdown file per lesson (A1, A2, B1, B2, 12 each), CC BY-SA 4.0; read by the API at runtime |
 | `packages/srs` | FSRS-5 spaced-repetition scheduler (Python, no dependencies) |
@@ -97,12 +98,14 @@ set the three `FREE_ENGLISH_STRIPE_*` values and forward the webhooks with
 ## Layout
 
 ```text
+apps/android/    Capacitor project for the Android app (android/ is the Gradle project; dist/ gets the APK)
 apps/api/        FastAPI app (src/free_english_api: course, accounts, db, mail, plans, governance, practice,
                  billing, agents/) and its tests
 apps/web/        Astro app; a shell that fetches the course from the API (src/scripts/course.ts)
 content/         lessons/<level>/<slug>.md, curriculum.json (the plan), pictograms, audio.json, the content LICENSE
 packages/srs/    FSRS-5 scheduler and its tests
 packages/ui/     tokens.css
+tools/app/       Android app build: course snapshot, icons, build.sh
 tools/media/     TTS planner/renderer and its tests
 videos/          one folder per video (HTML + GSAP scenes); renders and media are not versioned
 deploy/          production compose, Caddyfile, backup script and the Hetzner guide
@@ -142,6 +145,10 @@ The site is static and lives at https://english.kalexnolasco.com. Every push to 
 `.github/workflows/pages.yml`, which builds `apps/web` and publishes `apps/web/dist` on GitHub Pages
 (`apps/web/public/CNAME` holds the domain). DNS, at the registrar: a CNAME record `english` pointing to
 `kalexnolasco.github.io`. The lesson audio under `apps/web/public/audio` is versioned so the site can play it.
+
+The Android app is built with `bash tools/app/build.sh` (the APK lands in `apps/android/dist/`); the guide is
+[apps/android/README.md](apps/android/README.md). It carries a copy of the course, so a new lesson reaches the app
+with a new APK.
 
 ## Contributing
 

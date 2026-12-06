@@ -1,6 +1,15 @@
 // The course comes from the API (apps/api, course.py): the plan, each lesson and its drawings. A lesson added on the
 // server shows up here with no rebuild. The service worker keeps the last answers, so a page seen once opens offline.
+// The Android app (apps/android) is built with PUBLIC_COURSE_URL set to a snapshot of those answers shipped inside it
+// (tools/app/snapshot.py), so the whole course works with no connection and no server.
 import { API } from "./account";
+
+const SNAPSHOT = (import.meta.env.PUBLIC_COURSE_URL ?? "").replace(/\/$/, "");
+/** Where a course answer lives: the API, or the snapshot's file for the same path (/lessons/x -> /lessons/x.json). */
+function courseUrl(path: string): string | null {
+  if (SNAPSHOT) return `${SNAPSHOT}${path}${path.endsWith(".svg") ? "" : ".json"}`;
+  return API ? `${API}${path}` : null;
+}
 
 export interface Part {
   en: string;
@@ -47,8 +56,9 @@ export interface Entry {
 export type Catalogue = Record<string, { en: string; es: string; group: string }>;
 
 async function get<T>(path: string): Promise<T> {
-  if (!API) throw new Error("no API");
-  const reply = await fetch(`${API}${path}`);
+  const url = courseUrl(path);
+  if (!url) throw new Error("no API");
+  const reply = await fetch(url);
   if (!reply.ok) throw new Error(`${reply.status}`);
   return reply.json() as Promise<T>;
 }
@@ -81,8 +91,9 @@ export function h<K extends keyof HTMLElementTagNameMap>(
 /** A drawing inlined so it takes the theme's colours (its own <style> is dropped; classes pg-* live in Base.astro). */
 export function picto(name: string): HTMLElement {
   const holder = h("span", { class: "picto", "aria-hidden": "true" });
-  if (API)
-    fetch(`${API}/pictograms/${encodeURIComponent(name)}.svg`)
+  const url = courseUrl(`/pictograms/${encodeURIComponent(name)}.svg`);
+  if (url)
+    fetch(url)
       .then((reply) => (reply.ok ? reply.text() : ""))
       .then((svg) => {
         const doc = new DOMParser().parseFromString(svg, "image/svg+xml");

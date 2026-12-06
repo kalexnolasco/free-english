@@ -66,6 +66,7 @@ sketch is [docs/architecture-draft.svg](docs/architecture-draft.svg).
 | Part | Responsibility | Stack | Code |
 |---|---|---|---|
 | `apps/web` | The learner's app: fetches the plan and each lesson from the API, renders the bench and the exercises, checks answers in the browser, keeps what it has seen for offline use (service worker). Built as static files. | Astro 5, TypeScript | `apps/web/` |
+| `apps/android` | The Android app (decided 2026-12-06): the same web wrapped by Capacitor, built with `PUBLIC_COURSE_URL=/curso` so it reads a snapshot of the course answers shipped inside the APK (`tools/app/snapshot.py`, made from the API's own router). No connection needed; accounts and premium practice need the API. | Capacitor 8, Android SDK 36, Java 21 | `apps/android/`, `tools/app/` |
 | `apps/api` | The server side: `/health`, the course (`/curriculum`, `/lessons`, `/lessons/{id}` with the notes as HTML and the lesson's audio, `/pictograms`), the review scheduler (`/reviews/schedule`), the optional accounts (`/auth/*`, `/me`, `/me/progress`) and the voice/AI interfaces. | FastAPI, Pydantic 2, SQLAlchemy 2, Python ≥ 3.12, uv, ruff | `apps/api/` |
 | PostgreSQL | Learners, their logins, sessions and progress (review cards next). Local: `compose.yaml`. | PostgreSQL 17 | `compose.yaml` |
 | `content/` | The course: one Markdown file per lesson with YAML frontmatter (id, level, objectives, vocabulary, exercises, licence). The single source for web, API and media. | Markdown, YAML | `content/lessons/<level>/` |
@@ -244,6 +245,7 @@ is not deployed yet.
 | Video provider | OpenRouter (decided) | not built yet |
 | Object store | S3 or Cloudflare R2 | `storageProvider: none` |
 | Web hosting | GitHub Pages (decided) | live |
+| Android app | Capacitor APK with the course inside, package `com.kalexnolasco.freeenglish` (decided 2026-12-06) | built and signed locally; not on Google Play |
 | Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / e-mail link (decided) | built, local only |
 | API server | Hetzner (decided): `deploy/` ready and tried locally | server not created yet |
 | Verification mail | which SMTP account sends it | none |
