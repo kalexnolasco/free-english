@@ -1,0 +1,19 @@
+# Monthly, grouped updates: one pull request per ecosystem. CI has to pass before merging.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }
+  - package-ecosystem: uv
+    directory: /
+    schedule: { interval: monthly }
+    groups: { python: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: monthly }
+    groups: { web: { patterns: ["*"] } }
+    ignore:
+      # Capacitor 9 needs Node 24; move both together, by hand
+      - dependency-name: "@capacitor/*"
+        update-types: ["version-update:semver-major"]

@@ -1,0 +1,64 @@
+name: Release
+
+# Push a tag vX.Y.Z (the version in package.json, pyproject.toml and build.gradle, see CONTRIBUTING.md) and this
+# builds the Android APK and publishes a GitHub release with it, its SHA-256 and the CHANGELOG section.
+# Signing: repository secrets ANDROID_KEYSTORE_BASE64 (the .jks, base64) and ANDROID_KEY_PASSWORD. Without them the
+# APK comes out unsigned and the release says so; never commit the key.
+on:
+  push:
+    tags: ["v*.*.*"]
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: The tag matches the version in the repo
+        run: |
+          version="$(sed -n 's/.*versionName "\(.*\)"/\1/p' apps/android/android/app/build.gradle)"
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "::error::tag $GITHUB_REF_NAME, build.gradle says $version"; exit 1; }
+          echo "VERSION=$version" >> "$GITHUB_ENV"
+      - uses: astral-sh/setup-uv@v6
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: uv sync --locked
+      - run: uv run pytest
+      - run: pnpm install --frozen-lockfile
+      - name: Signing key (from secrets, into the runner's temp folder only)
+        env:
+          KEYSTORE: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE" ] || [ -z "$PASSWORD" ]; then echo "SIGNED=no" >> "$GITHUB_ENV"; exit 0; fi
+          dir="$RUNNER_TEMP/signing"; mkdir -m 700 "$dir"
+          printf '%s' "$KEYSTORE" | base64 -d > "$dir/release.jks"
+          printf '%s' "$PASSWORD" > "$dir/release.pass"
+          printf 'storeFile=%s\nkeyAlias=free-english\npasswordFile=%s\n' "$dir/release.jks" "$dir/release.pass" > "$dir/signing.properties"
+          echo "FREE_ENGLISH_SIGNING=$dir/signing.properties" >> "$GITHUB_ENV"
+          echo "SIGNED=yes" >> "$GITHUB_ENV"
+      - name: Build the release APK
+        run: bash tools/app/build.sh release
+      - name: Publish the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd apps/android/dist
+          apk="free-english-$VERSION-release.apk"
+          sha256sum "$apk" > "$apk.sha256"
+          # The CHANGELOG section of this version, up to the next version heading or the link list
+          awk -v v="$VERSION" '$0 ~ "^## \\[" v "\\]" {on=1; next} on && (/^## \[/ || /^\[[^]]*\]: /) {exit} on' "$GITHUB_WORKSPACE/CHANGELOG.md" > notes.md
+          if [ "$SIGNED" = no ]; then printf '\n> Unsigned build: Android will not install it until it is signed.\n' >> notes.md; fi
+          gh release create "$GITHUB_REF_NAME" "$apk" "$apk.sha256" --title "free english $VERSION" --notes-file notes.md
+      - name: Remove the signing key
+        if: always()
+        run: rm -rf "$RUNNER_TEMP/signing"

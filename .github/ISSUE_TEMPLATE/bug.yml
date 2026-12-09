@@ -1,0 +1,32 @@
+name: Something does not work / Algo no funciona
+description: A bug in the web, the Android app or the API. Puedes escribir en español.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / Qué pasó
+      description: What you did, what you expected and what you saw instead.
+    validations: { required: true }
+  - type: input
+    id: where
+    attributes:
+      label: Where / Dónde
+      description: The page address, or the app screen (e.g. /leccion/?id=a2-weather).
+    validations: { required: true }
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform / Plataforma
+      options: [Web on a computer, Web on a phone, Android app, API]
+    validations: { required: true }
+  - type: input
+    id: device
+    attributes:
+      label: Browser or phone / Navegador o móvil
+      placeholder: Firefox 133, Pixel 7 with Android 15…
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshot or anything else / Captura u otra cosa
+      description: Never paste passwords, tokens or personal data. / Nunca pegues contraseñas ni datos personales.

@@ -1,6 +1,6 @@
 # AGENTS.md · free-english
 
-> **Owner:** maintainer · **Last reviewed:** 2026-11-24
+> **Owner:** maintainer · **Last reviewed:** 2026-12-09
 
 Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.md); the workflow,
 [CONTRIBUTING.md](CONTRIBUTING.md). There is no `CLAUDE.md`: Claude Code reads this file.
@@ -12,7 +12,8 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
   are in `.ruff.toml` (a strict rule set). Do not loosen a rule to make a change pass.
 - Tests: `uv run pytest` from the root runs every suite (`pytest.ini` lists them). Tests touch no network, database or
   paid service; anything that would is marked `integration`.
-- Front end: `pnpm install`, `pnpm build` (pnpm workspace: `apps/web`, `packages/ui`).
+- Front end: `pnpm install`, `pnpm check` (types), `pnpm build` (pnpm workspace: `apps/web`, `packages/ui`,
+  `apps/android`). The APK: `bash tools/app/build.sh debug` (needs Java 21 and the Android SDK).
 - Hooks, once per clone: `git config core.hooksPath .githooks`.
 
 ## Conventions
@@ -25,6 +26,8 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
 - Typed Python everywhere; dataclasses or Pydantic models, no bare dicts across module boundaries.
 - All times are UTC and timezone-aware (`packages/srs` refuses naive datetimes).
 - English for code, comments, docs and commits. One README, in English.
+- A user-visible change adds a line under `## [Unreleased]` in `CHANGELOG.md`. The version lives in five files
+  (CONTRIBUTING.md, Changelog and releases); never bump one alone.
 - A new or changed lesson also updates `content/course-graph.json` (requires, teaches, uses) and
   `content/references.json` (CEFR and Core Inventory, summarised in Spanish, never quoted at length); then
   `uv run python tools/slides/build.py`. Mark anything a source puts above the lesson's level.
@@ -39,6 +42,6 @@ Only what the code does not tell you. The map is [ARCHITECTURE.md](ARCHITECTURE.
 - No paid API calls (TTS, speech, LLM) from tests or CI: providers sit behind interfaces with free stubs. Paid
   audio and video go through OpenRouter, only from the command line with `--yes`; the key stays outside the repo.
 - No HeyGen sign-in, generation or credits, and no HyperFrames `publish`, `share` or cloud render.
-- No `pulumi up`, no deploy, no push, no new remote without the maintainer's explicit order.
+- No `pulumi up`, no deploy, no push, no tag, no release, no new remote without the maintainer's explicit order.
 - Commits: `:emoji: [TYPE] Subject in English`, short English body, only your paths
   (`git commit -m "…" -- <paths>`), no AI co-author trailer.

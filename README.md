@@ -1,12 +1,19 @@
 # free-english
 
+[![CI](https://github.com/kalexnolasco/free-english/actions/workflows/ci.yml/badge.svg)](https://github.com/kalexnolasco/free-english/actions/workflows/ci.yml)
+[![Code licence: MIT](https://img.shields.io/badge/code-MIT-0b0f0c)](LICENSE)
+[![Content licence: CC BY-SA 4.0](https://img.shields.io/badge/content-CC%20BY--SA%204.0-2fbf6b)](content/LICENSE)
+![Version 0.1.0](https://img.shields.io/badge/version-0.1.0-0b0f0c)
+
 A free, open web app (and Android app) to learn English, from A1 to B2 (48 lessons). Lessons, exercises and spaced repetition, with a
 course anyone can read, improve and reuse.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-12-03
+> **Owner:** maintainer · **Last reviewed:** 2026-12-09
 
 > [!NOTE]
-> Early skeleton. "free-english" is a provisional name, and the code licence is provisionally MIT.
+> Version 0.1.0, not released yet: the whole A1–B2 course works on the web and in the Android app; accounts and
+> premium practice wait for the API to go live. "free-english" is a provisional name, and the code licence is
+> provisionally MIT. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 
 ## What it is
 
@@ -110,7 +117,8 @@ tools/media/     TTS planner/renderer and its tests
 videos/          one folder per video (HTML + GSAP scenes); renders and media are not versioned
 deploy/          production compose, Caddyfile, backup script and the Hetzner guide
 infra/           Pulumi.yaml, __main__.py, src/free_english_infra
-tests/           repo-wide tests: every lesson validates, the secret hook works
+tests/           repo-wide tests: every lesson validates, the secret hook works, one version everywhere
+.github/         CI, Pages and release workflows, Dependabot, issue forms and the pull request template
 ```
 
 ## Writing a lesson
@@ -148,11 +156,14 @@ The site is static and lives at https://english.kalexnolasco.com. Every push to 
 
 The Android app is built with `bash tools/app/build.sh` (the APK lands in `apps/android/dist/`); the guide is
 [apps/android/README.md](apps/android/README.md). It carries a copy of the course, so a new lesson reaches the app
-with a new APK.
+with a new APK. Pushing a tag `vX.Y.Z` publishes a GitHub release with the APK
+(`.github/workflows/release.yml`; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md#changelog-and-releases)).
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). Agents (and humans in a hurry): [AGENTS.md](AGENTS.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md). Agents (and humans in a hurry): [AGENTS.md](AGENTS.md). Bugs, mistakes in a
+lesson and ideas: open an issue, it has a form for each (Spanish is fine). Security problems, privately:
+[SECURITY.md](SECURITY.md). Everyone follows the [code of conduct](CODE_OF_CONDUCT.md).
 
 ## Licence
 

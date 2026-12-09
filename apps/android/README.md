@@ -3,7 +3,7 @@
 The Android app: the same web as `apps/web`, wrapped by [Capacitor](https://capacitorjs.com/) 8, with the whole
 course inside (48 lessons, their drawings and audio). It works with no connection and no server.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-12-06
+> **Owner:** maintainer · **Last reviewed:** 2026-12-09
 
 | | |
 |---|---|
@@ -56,3 +56,10 @@ passwordFile=/home/<you>/.config/free-english/android-release.pass
 All three files are `0600`, with a copy in the password manager. Losing the key means the app can no longer be
 updated on phones that have it (or on Google Play), so keep the copy. Without the file the release build comes out
 unsigned.
+
+For the release workflow (a tag `vX.Y.Z` builds the APK on GitHub, see CONTRIBUTING.md), the same key goes into two
+repository secrets, set by the maintainer in the repository settings: `ANDROID_KEYSTORE_BASE64`, the output of
+`base64 -w0 android-release.jks`, and `ANDROID_KEY_PASSWORD`, the content of the `.pass` file. The workflow writes
+them to the runner's temporary folder for the build and deletes them afterwards.
+
+CI builds a debug APK on every push and pull request; download it from the run's artifacts to try a change.

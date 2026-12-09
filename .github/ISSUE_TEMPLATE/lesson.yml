@@ -1,0 +1,21 @@
+name: Mistake in a lesson / Error en una lección
+description: A wrong word, translation, explanation, exercise, drawing or audio.
+labels: [content]
+body:
+  - type: input
+    id: lesson
+    attributes:
+      label: Lesson / Lección
+      placeholder: A2 · Going to (or the file, content/lessons/a2/going-to.md)
+    validations: { required: true }
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong / Qué está mal
+      description: Copy the exact text if you can.
+    validations: { required: true }
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say / Qué debería decir
+      description: And, if you have one, a source (dictionary, grammar book, CEFR).

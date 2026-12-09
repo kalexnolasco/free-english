@@ -1,0 +1,15 @@
+name: Idea / Propuesta
+description: A new lesson, exercise type or feature.
+labels: [idea]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea / La idea
+      description: What you would add and who it helps.
+    validations: { required: true }
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / Área
+      options: [Course content, Web, Android app, Premium practice, Other]

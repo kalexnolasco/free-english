@@ -40,4 +40,33 @@ jobs:
         with:
           node-version: 22
       - run: pnpm install --frozen-lockfile
+      - name: astro check (types)
+        run: pnpm check
       - run: pnpm build
+
+  android:
+    name: Android APK (debug)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: uv sync --locked
+      - run: pnpm install --frozen-lockfile
+      - name: Build (web for the app, course snapshot, Capacitor, Gradle)
+        run: bash tools/app/build.sh debug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: free-english-debug-apk
+          path: apps/android/dist/*.apk
+          retention-days: 14

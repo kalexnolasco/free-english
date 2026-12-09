@@ -2,12 +2,15 @@
 
 How to work on free-english: branches, commits, checks, documentation and licences.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-11-24
+> **Owner:** maintainer · **Last reviewed:** 2026-12-09
 
 ## Branches
 
 `main` is always green. Work on a short branch (`feat/<slug>`, `fix/<slug>`, `content/<level>-<slug>`) and open a
-pull request into `main`. CI (ruff, pytest, the Astro build) must pass before merging.
+pull request into `main` (the template lists what to check). CI must pass before merging: ruff, pytest, the Astro
+type check and build, and a debug build of the Android APK. Bugs, lesson mistakes and ideas go in an issue, through
+its form; security problems never do (see [SECURITY.md](SECURITY.md)). Everyone follows the
+[code of conduct](CODE_OF_CONDUCT.md).
 
 ## Commits
 
@@ -28,7 +31,7 @@ A short body, in English, optional: why, not what.
 uv run ruff check
 uv run ruff format --check
 uv run pytest
-pnpm build            # when you touch apps/web, packages/ui or content/
+pnpm check && pnpm build   # when you touch apps/web, packages/ui or content/
 ```
 
 ## Secrets
@@ -53,6 +56,25 @@ If it stops a false positive, rewrite the value so it does not look like a secre
 
 Every page carries `> **Owner:** <role> · **Last reviewed:** YYYY-MM-DD` under its lead. A change updates the pages it
 makes untrue in the same pull request: the README when usage changes, ARCHITECTURE.md when a piece or a flow changes.
+
+## Changelog and releases
+
+A change a learner or a contributor would notice gets a line under `## [Unreleased]` in [CHANGELOG.md](CHANGELOG.md)
+(Added, Changed, Fixed, Removed), in the same pull request.
+
+There is one version for the whole app, [SemVer](https://semver.org/): `pyproject.toml`, `apps/api/pyproject.toml`,
+`apps/web/package.json`, `apps/android/package.json` and `versionName` in `apps/android/android/app/build.gradle`
+(`tests/test_release.py` fails if they differ). To release:
+
+1. Raise the version in those five places, and `versionCode` by one (Android refuses an update with the same code).
+2. In `CHANGELOG.md`, rename `## [Unreleased]` to `## [X.Y.Z] - YYYY-MM-DD`, add a new empty `## [Unreleased]` above
+   it, and update the compare links at the bottom.
+3. Commit (`:bookmark: [REL] Version X.Y.Z`), then tag and push the tag: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+
+`.github/workflows/release.yml` checks the tag against the version, runs the tests, builds the APK and publishes a
+GitHub release with the APK, its SHA-256 and the CHANGELOG section. It signs the APK with the repository secrets
+`ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PASSWORD` (the same key as `apps/android/README.md`); without them the APK
+is unsigned and the release says so.
 
 ## Licences
 

@@ -11,15 +11,17 @@ mode="${1:-release}"
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 export ANDROID_HOME="${ANDROID_HOME:-$HOME/Android/Sdk}"
 export COREPACK_ENABLE_DOWNLOAD_PROMPT=0
+# pnpm when it is on PATH (CI), else the one corepack pins from package.json
+if command -v pnpm >/dev/null; then pnpm=(pnpm); else pnpm=(corepack pnpm); fi
 
 cd "$root/apps/web"
 rm -rf dist-app
-PUBLIC_COURSE_URL=/curso PUBLIC_APP=1 corepack pnpm exec astro build --outDir dist-app
+PUBLIC_COURSE_URL=/curso PUBLIC_APP=1 "${pnpm[@]}" exec astro build --outDir dist-app
 cd "$root"
 uv run python tools/app/snapshot.py apps/web/dist-app/curso
 
 cd "$root/apps/android"
-corepack pnpm exec cap sync android
+"${pnpm[@]}" exec cap sync android
 cd android
 task="assemble${mode^}"
 ./gradlew --no-daemon -q "$task"
