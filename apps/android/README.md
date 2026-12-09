@@ -21,7 +21,10 @@ course inside (48 lessons, their drawings and audio). It works with no connectio
 3. `cap sync` copies the result into the Gradle project, and Gradle builds the APK.
 
 `MainActivity.java` serves each folder's `index.html` (`/leccion/`, `/practicar/`…): Capacitor's local server would
-otherwise answer every such path with the home page, as single-page apps want.
+otherwise answer every such path with the home page, as single-page apps want. It also makes Android's back gesture
+go back a page (on the first page it leaves the app) and gives the status bar dark icons on the light sheet.
+
+Tried on an emulator (Android 16, Pixel 6 profile, 2026-12-09): home, syllabus, a lesson, the drawings, back.
 
 Accounts and premium practice need the API, so the app shows them as not available until it is built with
 `PUBLIC_API_URL` pointing at the live API. A new lesson reaches the app with a new APK.

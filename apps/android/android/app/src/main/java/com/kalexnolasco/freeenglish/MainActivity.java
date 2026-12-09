@@ -5,6 +5,8 @@ import android.os.Bundle;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
+import androidx.activity.OnBackPressedCallback;
+import androidx.core.view.WindowCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.BridgeWebViewClient;
 import java.io.IOException;
@@ -31,6 +33,24 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         );
+        // Android's back gesture goes back a page, as in a browser; on the first page it leaves the app.
+        getOnBackPressedDispatcher().addCallback(
+            this,
+            new OnBackPressedCallback(true) {
+                @Override
+                public void handleOnBackPressed() {
+                    WebView web = bridge.getWebView();
+                    if (web.canGoBack()) {
+                        web.goBack();
+                    } else {
+                        setEnabled(false);
+                        getOnBackPressedDispatcher().onBackPressed();
+                    }
+                }
+            }
+        );
+        // Dark status bar icons: the page is a light sheet.
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView()).setAppearanceLightStatusBars(true);
     }
 
     private WebResourceResponse folderPage(Uri url) {
