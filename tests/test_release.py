@@ -42,6 +42,13 @@ def test_play_store_listing_fits_google_s_rules():
     assert 0 < len((listing / f"changelogs/{code}.txt").read_text(encoding="utf-8").strip()) <= 500
 
 
+def test_the_app_has_the_name_of_its_listing():
+    title = (ROOT / "apps/android/store/es-ES/title.txt").read_text(encoding="utf-8").strip()
+    strings = (ROOT / "apps/android/android/app/src/main/res/values/strings.xml").read_text(encoding="utf-8")
+    assert f'name="app_name">{title}<' in strings
+    assert json.loads((ROOT / "apps/android/capacitor.config.json").read_text(encoding="utf-8"))["appName"] == title
+
+
 def test_the_app_asks_nothing_of_google_fonts():
     pages = [*(ROOT / "apps/web/public").rglob("*.html"), ROOT / "tools/slides/build.py"]
     assert [p.name for p in pages if "fonts.g" in p.read_text(encoding="utf-8")] == []

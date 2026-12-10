@@ -1,5 +1,7 @@
 # free english for Android
 
+On the phone and on Google Play the app is called **Inglés pieza a pieza**: Google refuses the word "free" in a name.
+
 The Android app: the same web as `apps/web`, wrapped by [Capacitor](https://capacitorjs.com/) 8, with the whole
 course inside (48 lessons, their drawings and audio). It works with no connection and no server.
 
@@ -10,6 +12,7 @@ course inside (48 lessons, their drawings and audio). It works with no connectio
 | Package | `com.kalexnolasco.freeenglish` |
 | Version | `versionName` and `versionCode` in `android/app/build.gradle` (raise both for every release) |
 | Android | 7.0 or newer (minSdk 24), built against Android 16 (SDK 36) |
+| Name | `store/es-ES/title.txt`, `strings.xml` and `capacitor.config.json` (a test keeps them equal) |
 | Brand | kalexnolasco: the web icon on the ink background, the sheet colour on the splash screen |
 
 ## How it works

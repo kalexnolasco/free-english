@@ -31,6 +31,13 @@ jobs:
         env:
           # Repository variable; unset = a site without accounts. Set it once the API answers on Hetzner.
           PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
+          PUBLIC_COURSE_URL: ${{ vars.PUBLIC_API_URL == '' && '/curso' || '' }}
+      # Until the API is live the site carries its own copy of the course, as the Android app does.
+      - uses: astral-sh/setup-uv@v6
+        if: vars.PUBLIC_API_URL == ''
+      - name: Course snapshot
+        if: vars.PUBLIC_API_URL == ''
+        run: uv sync --locked && uv run python tools/app/snapshot.py apps/web/dist/curso
       - uses: actions/upload-pages-artifact@v3
         with:
           path: apps/web/dist

@@ -7,10 +7,10 @@ las páginas de Google el 2026-12-10; si un formulario pregunta otra cosa, manda
 
 ## Antes de empezar
 
-1. **Elegir el nombre.** Google no admite «free» ni «gratis» en el nombre de la app ni en el del desarrollador. La
-   ficha lleva «Inglés pieza a pieza» como propuesta. Se cambia en `es-ES/title.txt`.
+1. **El nombre** es «Inglés pieza a pieza» (elegido el 2026-12-10). Google no admite «free» ni «gratis» en el nombre de la
+   app ni en el del desarrollador: como desarrollador, pon «kalexnolasco».
 2. **Decidir si el identificador se queda.** `com.kalexnolasco.freeenglish` no se puede cambiar nunca después de subirlo.
-3. **Publicar la política de privacidad.** Google pide una dirección pública. Al subir el repositorio a GitHub queda en
+3. **Publicar la política de privacidad.** Google pide una dirección pública. Está en
    `https://github.com/kalexnolasco/free-english/blob/main/PRIVACY.md`.
 4. **Copia de la clave de firma** en el gestor de contraseñas (ver [README](../README.md#signing-key)).
 5. **12 personas con Android y cuenta de Google.** Una cuenta personal nueva tiene que hacer una prueba cerrada con al

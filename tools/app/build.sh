@@ -23,6 +23,10 @@ cd "$root"
 # Accounts, premium practice and the site's own files mean nothing inside the app without an API.
 if [ -z "${PUBLIC_API_URL:-}" ]; then rm -rf apps/web/dist-app/{cuenta,practicar}; fi
 rm -f apps/web/dist-app/{sw.js,CNAME}
+# The app's name is the one on Google Play, which refuses the word "free"; the project and the web keep theirs.
+name="$(cat apps/android/store/es-ES/title.txt)"
+grep -rlE 'free (<b>)?english' --include=*.html --include=*.js --include=*.webmanifest apps/web/dist-app |
+  xargs sed -i "s/free english/$name/g; s#free <b>english</b>#$name#g"
 uv run python tools/app/snapshot.py apps/web/dist-app/curso
 
 cd "$root/apps/android"

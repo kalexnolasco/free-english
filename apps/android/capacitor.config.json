@@ -1,6 +1,6 @@
 {
   "appId": "com.kalexnolasco.freeenglish",
-  "appName": "free english",
+  "appName": "Inglés pieza a pieza",
   "webDir": "../web/dist-app",
   "android": {
     "allowMixedContent": false

@@ -19,8 +19,8 @@ course anyone can read, improve and reuse.
 
 | Piece | What it does |
 |---|---|
-| `apps/web` | The app: an Astro site that installs as a PWA; it asks the API for the course, and a lesson seen once opens offline; spaced repetition («Repasar») runs in the browser |
-| `apps/android` | The Android app (Capacitor): the same web, with the whole course inside, so it works with no connection ([guide](apps/android/README.md)) |
+| `apps/web` | The app: an Astro site that installs as a PWA; it asks the API for the course (or, until the API is live, reads a copy published with the site), and a lesson seen once opens offline; spaced repetition («Repasar») runs in the browser |
+| `apps/android` | The Android app (Capacitor): the same web, with the whole course inside, so it works with no connection; on the phone it is called «Inglés pieza a pieza» ([guide](apps/android/README.md)) |
 | `apps/api` | FastAPI service: serves the course (plan, lessons, drawings), optional accounts (GitHub, Google, e-mail link), synced progress, spaced repetition, and the premium practice agents (LangGraph) with their governance and Stripe billing |
 | `content/` | The course, one Markdown file per lesson (A1, A2, B1, B2, 12 each), CC BY-SA 4.0; read by the API at runtime |
 | `packages/srs` | FSRS-5 spaced-repetition scheduler (Python, no dependencies); the reference for its TypeScript port in the web (`scripts/fsrs.ts`), and a test keeps both in step |
@@ -77,8 +77,8 @@ pnpm dev                              # http://localhost:4321/cuenta/
 The sign-in link mails land in Mailpit; nothing leaves the machine. GitHub and Google show up only when their OAuth
 app values are in `.env` (callbacks `http://localhost:8000/auth/github/callback` and `…/auth/google/callback`).
 Use `localhost`, not `127.0.0.1`, in both addresses: the session cookie needs them on the same site. The live
-site on GitHub Pages gets `PUBLIC_API_URL` from a repository variable; the lessons need it, so set it only once the
-API is live.
+site on GitHub Pages gets `PUBLIC_API_URL` from a repository variable: set it only once the API is live. Until then
+the site has no accounts and carries its own copy of the course.
 A change to a table in `db.py` needs a migration in the same commit: `uv run python -m free_english_api.migrate
 revision "what changed"` (a test fails otherwise).
 
