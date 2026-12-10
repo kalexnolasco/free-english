@@ -11,13 +11,13 @@
     "check": "astro check"
   },
   "dependencies": {
-    "@fontsource-variable/bricolage-grotesque": "^5.2.0",
-    "@fontsource-variable/martian-mono": "^5.2.0",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^5.3.1",
     "@free-english/ui": "workspace:*",
-    "astro": "^5.13.0"
+    "astro": "^7.4.14"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
-    "typescript": "^5.9.2"
+    "typescript": "^7.0.2"
   }
 }
