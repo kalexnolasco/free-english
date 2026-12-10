@@ -1,0 +1,203 @@
+---
+// Spaced repetition: the words the learner has met, one card at a time. All of it runs in the browser (scripts/review.ts).
+import Base from "../../layouts/Base.astro";
+---
+
+<Base title="Repasar" description="Repasa las palabras que ya has visto, cada una justo antes de que se te olvide.">
+  <h1>Repasar</h1>
+  <p class="lead">Cada palabra vuelve justo antes de que se te olvide: las que sabes tardan más, las que fallas vuelven hoy mismo.</p>
+  <div data-review>
+    <p class="loading label" aria-live="polite">Buscando tus palabras…</p>
+  </div>
+</Base>
+
+<script>
+  import { getLesson, h, lessonUrl, picto, unavailable, type Item, type Lesson } from "../../scripts/course";
+  import type { Rating } from "../../scripts/fsrs";
+  import { review } from "../../scripts/fsrs";
+  import { lastLesson } from "../../scripts/last";
+  import { due, isEmpty, nextDue, rate, until, type Due } from "../../scripts/review";
+  import { hush, say } from "../../scripts/voice";
+
+  type Job = Due & { item: Item; audio: Lesson["audio"] };
+
+  const root = document.querySelector<HTMLElement>("[data-review]")!;
+  const RATINGS: [Rating, string][] = [
+    [1, "No la sabía"],
+    [2, "Me ha costado"],
+    [3, "Bien"],
+    [4, "Fácil"],
+  ];
+  let player: HTMLAudioElement | null = null;
+  let queue: Job[] = [];
+  let done = 0;
+  let missed = 0;
+
+  function quiet() {
+    player?.pause();
+    player = null;
+    hush();
+  }
+
+  function listen(job: Job, text: string, status: HTMLElement) {
+    quiet();
+    status.textContent = "";
+    const voice = () => say({ text, lang: "en-US", onfail: () => (status.textContent = "No hay voz en inglés en este dispositivo.") });
+    const src = job.audio.us?.[text];
+    if (!src) return voice();
+    const clip = new Audio(`/${src}`);
+    player = clip;
+    clip.onerror = () => player === clip && voice();
+    clip.play().catch(() => {});
+  }
+
+  function show() {
+    quiet();
+    const job = queue[0];
+    if (!job) return finish();
+    const { item } = job;
+    const status = h("p", { class: "status", role: "status" });
+    const answer = h(
+      "div",
+      { class: "answer", hidden: true },
+      h("p", { class: "term", lang: "en", tabindex: "-1" }, item.term),
+      item.example ? h("p", { class: "example", lang: "en" }, item.example) : null,
+      item.example_translations.es ? h("p", { class: "muted" }, item.example_translations.es) : null,
+      h(
+        "div",
+        { class: "ways" },
+        sound("Oír palabra", item.term),
+        item.example && item.example !== item.term ? sound("Oír frase", item.example) : null,
+      ),
+      status,
+      h("p", { class: "label ask" }, "¿La sabías?"),
+      h(
+        "div",
+        { class: "ratings", role: "group", "aria-label": "¿La sabías?" },
+        ...RATINGS.map(([rating, text]) => {
+          const when = rating === 1 ? "en un momento" : until(review(job.card, rating, Date.now()).due);
+          const button = h("button", { type: "button", class: "rating", "data-rating": rating }, h("span", {}, text), h("span", { class: "label" }, when));
+          button.addEventListener("click", () => answered(job, rating));
+          return button;
+        }),
+      ),
+    );
+    const reveal = h("button", { type: "button", class: "pill primary" }, "Ver la respuesta");
+    reveal.addEventListener("click", () => {
+      answer.hidden = false;
+      reveal.hidden = true;
+      answer.querySelector<HTMLElement>(".term")?.focus({ preventScroll: true });
+      answer.scrollIntoView({ block: "nearest" }); // the four buttons in reach on a phone
+      listen(job, item.term, status);
+    });
+    const card = h(
+      "section",
+      { class: "card", "aria-label": "Palabra" },
+      h("p", { class: "label" }, `${job.card.reps === 0 ? "Palabra nueva" : "Repaso"} · ${queue.length === 1 ? "queda 1" : `quedan ${queue.length}`}`),
+      item.image ? picto(item.image) : null,
+      h("p", { class: "label ask" }, "¿Cómo se dice en inglés?"),
+      h("p", { class: "question" }, item.translations.es ?? ""),
+      reveal,
+      answer,
+    );
+    root.replaceChildren(card);
+
+    function sound(text: string, phrase: string) {
+      const button = h("button", { type: "button", class: "pill" }, text);
+      button.addEventListener("click", () => listen(job, phrase, status));
+      return button;
+    }
+  }
+
+  function answered(job: Job, rating: Rating) {
+    const card = rate(job, rating);
+    queue.shift();
+    if (rating === 1) {
+      missed += 1;
+      queue.push({ ...job, card }); // again before the session ends
+    } else done += 1;
+    show();
+  }
+
+  function finish() {
+    const more = due().length;
+    const next = nextDue();
+    root.replaceChildren(
+      h(
+        "section",
+        { class: "card end" },
+        h("h2", {}, done > 0 ? "Repaso terminado" : "Hoy no te toca repasar"),
+        done > 0
+          ? h("p", {}, `${done === 1 ? "1 palabra repasada" : `${done} palabras repasadas`}${missed > 0 ? `, con ${missed === 1 ? "1 fallo" : `${missed} fallos`} por el camino` : ", sin un fallo"}.`)
+          : null,
+        next ? h("p", { class: "muted" }, `La próxima vuelve dentro de ${until(next)}.`) : null,
+        h(
+          "div",
+          { class: "ways" },
+          more > 0 && done > 0 ? again(more) : null,
+          h("a", { class: more > 0 && done > 0 ? "pill" : "pill primary", href: lastLesson() ? lessonUrl(lastLesson()!) : "/" }, "Seguir con el curso"),
+        ),
+      ),
+    );
+  }
+
+  function again(more: number) {
+    const button = h("button", { type: "button", class: "pill primary" }, more === 1 ? "Repasar 1 más" : `Repasar ${more} más`);
+    button.addEventListener("click", () => void start());
+    return button;
+  }
+
+  async function start() {
+    done = missed = 0;
+    if (isEmpty()) {
+      root.replaceChildren(
+        h(
+          "section",
+          { class: "card end" },
+          h("h2", {}, "Todavía no tienes palabras"),
+          h("p", {}, "Escucha las piezas de una lección o supera una de sus pruebas, y sus palabras aparecerán aquí."),
+          h("div", { class: "ways" }, h("a", { class: "pill primary", href: "/" }, "Ir a la primera lección")),
+        ),
+      );
+      return;
+    }
+    const jobs = due();
+    const ids = [...new Set(jobs.map((job) => job.lesson))];
+    const lessons = new Map((await Promise.all(ids.map((id) => getLesson(id).catch(() => null)))).filter((l) => l !== null).map((l) => [l.id, l]));
+    if (ids.length > 0 && lessons.size === 0) return unavailable(root, "tus palabras");
+    queue = jobs.flatMap((job) => {
+      const lesson = lessons.get(job.lesson);
+      const item = lesson?.vocabulary.find((word) => word.term === job.term);
+      return lesson && item ? [{ ...job, item, audio: lesson.audio }] : []; // a lesson not seen offline, or a word since removed
+    });
+    show();
+  }
+
+  void start();
+</script>
+
+<style>
+  h1 { font-size: var(--text-xl); margin-bottom: var(--space-2); }
+  .lead { max-width: var(--measure); color: var(--text-muted); margin-bottom: var(--space-6); }
+  [data-review] :global(.card) { max-width: var(--measure); border: 1px solid var(--ink); border-radius: var(--radius); background: var(--surface); padding: var(--space-6) var(--space-4); }
+  [data-review] :global(.card h2) { margin: 0 0 var(--space-3); font-size: var(--text-lg); }
+  [data-review] :global(.card > .label) { margin: 0 0 var(--space-4); }
+  [data-review] :global(.picto) { width: 8rem; margin-bottom: var(--space-4); }
+  [data-review] :global(.ask) { margin: 0 0 var(--space-2); }
+  [data-review] :global(.question) { font-size: var(--text-xl); font-weight: 650; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 var(--space-6); overflow-wrap: break-word; }
+  [data-review] :global(.answer) { border-top: 1px solid var(--border); padding-top: var(--space-4); }
+  [data-review] :global(.term) { font-size: var(--text-xl); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; color: var(--accent); margin: 0 0 var(--space-3); overflow-wrap: break-word; }
+  [data-review] :global(.term:focus) { outline: none; }
+  [data-review] :global(.example) { margin: 0; font-weight: 550; }
+  [data-review] :global(.muted) { color: var(--text-muted); }
+  [data-review] :global(.status) { margin: var(--space-2) 0 var(--space-4); font-size: var(--text-sm); color: var(--danger); }
+  [data-review] :global(.ways) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  [data-review] :global(.ratings) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
+  [data-review] :global(.rating) { display: grid; gap: 2px; justify-items: center; min-height: 3.5rem; padding: var(--space-2); border: 1px solid var(--ink); border-radius: var(--radius); background: transparent; font-weight: 600; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
+  [data-review] :global(.rating .label) { text-transform: none; letter-spacing: 0; }
+  [data-review] :global(.rating:hover) { background: var(--ink); color: var(--bg); }
+  [data-review] :global(.rating:hover .label) { color: inherit; }
+  @media (min-width: 40rem) {
+    [data-review] :global(.ratings) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+</style>

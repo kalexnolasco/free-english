@@ -23,6 +23,7 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
+        registerPlugin(VoicePlugin.class);
         super.onCreate(savedInstanceState);
         bridge.setWebViewClient(
             new BridgeWebViewClient(bridge) {

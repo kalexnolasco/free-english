@@ -3,7 +3,7 @@
 The Android app: the same web as `apps/web`, wrapped by [Capacitor](https://capacitorjs.com/) 8, with the whole
 course inside (48 lessons, their drawings and audio). It works with no connection and no server.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-12-09
+> **Owner:** maintainer · **Last reviewed:** 2026-12-10
 
 | | |
 |---|---|
@@ -24,7 +24,11 @@ course inside (48 lessons, their drawings and audio). It works with no connectio
 otherwise answer every such path with the home page, as single-page apps want. It also makes Android's back gesture
 go back a page (on the first page it leaves the app) and gives the status bar dark icons on the light sheet.
 
-Tried on an emulator (Android 16, Pixel 6 profile, 2026-12-09): home, syllabus, a lesson, the drawings, back.
+`VoicePlugin.java` gives the web the phone's text-to-speech voice: Android's WebView has no Web Speech API, so
+phrases with no recorded clip would be silent. The web uses it through `apps/web/src/scripts/voice.ts`.
+
+Tried on an emulator (Android 16, Pixel 6 profile, 2026-12-09): home, syllabus, a lesson, the drawings, back. The emulator has no
+voice installed: the voice was tried with a stand-in engine (2026-12-10), not yet with a real one.
 
 Accounts and premium practice need the API, so the app shows them as not available until it is built with
 `PUBLIC_API_URL` pointing at the live API. A new lesson reaches the app with a new APK.

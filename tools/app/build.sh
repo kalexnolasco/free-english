@@ -16,7 +16,8 @@ if command -v pnpm >/dev/null; then pnpm=(pnpm); else pnpm=(corepack pnpm); fi
 
 cd "$root/apps/web"
 rm -rf dist-app
-PUBLIC_COURSE_URL=/curso PUBLIC_APP=1 "${pnpm[@]}" exec astro build --outDir dist-app
+# The API only when asked for by name: never the localhost one a developer has in apps/web/.env
+PUBLIC_API_URL="${PUBLIC_API_URL:-}" PUBLIC_COURSE_URL=/curso PUBLIC_APP=1 "${pnpm[@]}" exec astro build --outDir dist-app
 cd "$root"
 uv run python tools/app/snapshot.py apps/web/dist-app/curso
 

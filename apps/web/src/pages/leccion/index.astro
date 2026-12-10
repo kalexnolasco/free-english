@@ -14,6 +14,8 @@ import Base from "../../layouts/Base.astro";
   import { renderBench, setupBench } from "../../scripts/bench";
   import { fig, getLesson, h, lessonUrl, unavailable } from "../../scripts/course";
   import { renderExercise } from "../../scripts/exercise";
+  import { remember } from "../../scripts/last";
+  import { enroll } from "../../scripts/review";
 
   const root = document.querySelector<HTMLElement>("[data-lesson-page]")!;
   const id = new URLSearchParams(location.search).get("id") ?? "";
@@ -55,6 +57,11 @@ import Base from "../../layouts/Base.astro";
     ];
     root.replaceChildren(...parts.filter((part): part is Node => part !== null));
     setupBench(bench);
+    remember(lesson.id);
+    // A test passed: the lesson's words are worth reviewing, even those never played.
+    document.addEventListener("free-english:progress", (event) => {
+      if ((event as CustomEvent<{ kind: string } | null>).detail?.kind === "passed") enroll(lesson.id, lesson.vocabulary.map((item) => item.term));
+    });
   }
 
   void show();

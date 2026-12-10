@@ -1,9 +1,9 @@
 // Offline support. The site's own pages and assets: pre-cache the shell, then stale-while-revalidate.
 // The course from the API (lessons, plan, drawings): network first so a new lesson shows at once, the last answer
 // when offline. The API's origin comes in the registration URL (?api=…). Bump VERSION to drop old caches.
-const VERSION = "v6";
+const VERSION = "v7";
 const CACHE = `free-english-${VERSION}`;
-const SHELL = ["/", "/leccion/", "/manifest.webmanifest", "/icon.svg"];
+const SHELL = ["/", "/leccion/", "/repasar/", "/manifest.webmanifest", "/icon.svg"];
 const API = new URL(self.location.href).searchParams.get("api") || "";
 const API_ORIGIN = API ? new URL(API).origin : "";
 const COURSE = /^\/(lessons|curriculum|pictograms)(\/|$)/;

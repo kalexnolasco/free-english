@@ -3,6 +3,7 @@ import Base from "../layouts/Base.astro";
 ---
 
 <Base title="Inglés desde cero">
+  <section class="resume" data-resume aria-label="Tu curso" hidden></section>
   <div class="intro">
     <h1>Inglés desde cero, pieza a pieza.</h1>
     <p>
@@ -40,7 +41,43 @@ import Base from "../layouts/Base.astro";
 
 <script>
   import { renderBench, setupBench } from "../scripts/bench";
-  import { getLesson, getLessons, h, lessonUrl, unavailable } from "../scripts/course";
+  import { fig, getLesson, getLessons, h, lessonUrl, unavailable, type Lesson } from "../scripts/course";
+  import { lastLesson } from "../scripts/last";
+  import { count, has } from "../scripts/progress";
+  import { due } from "../scripts/review";
+
+  // Someone who comes back: the lesson they left (or the next one, once its tests are passed) and today's words.
+  async function resume(where: HTMLElement) {
+    const id = lastLesson();
+    let lesson: Lesson | null = id ? await getLesson(id).catch(() => null) : null;
+    if (lesson?.next && lesson.exercises.length > 0 && lesson.exercises.every((exercise) => has("passed", lesson!.id, exercise.id))) {
+      lesson = await getLesson(lesson.next.id).catch(() => null);
+    }
+    const words = due().length;
+    if (!lesson && words === 0) return;
+    where.replaceChildren(
+      h("h2", {}, lesson ? "Sigue donde lo dejaste" : "Tu repaso de hoy"),
+      ...(lesson
+        ? [
+            h(
+              "p",
+              { class: "what" },
+              h("span", { class: "label" }, `${lesson.level} · Fig. ${fig(lesson.order)}`),
+              h("strong", { lang: "en" }, lesson.title),
+              h("span", { class: "muted" }, `${count("heard", lesson.id)} de ${lesson.vocabulary.length} piezas oídas, ${count("passed", lesson.id)} de ${lesson.exercises.length} pruebas superadas`),
+            ),
+          ]
+        : []),
+      h(
+        "div",
+        { class: "ways" },
+        lesson && h("a", { class: "pill primary", href: lessonUrl(lesson.id) }, "Seguir con la lección"),
+        words > 0 && h("a", { class: lesson ? "pill" : "pill primary", href: "/repasar/" }, words === 1 ? "Repasar 1 palabra" : `Repasar ${words} palabras`),
+      ),
+    );
+    where.hidden = false;
+  }
+  void resume(document.querySelector<HTMLElement>("[data-resume]")!);
 
   const root = document.querySelector<HTMLElement>("[data-first-bench]")!;
   getLessons()
@@ -54,6 +91,12 @@ import Base from "../layouts/Base.astro";
 </script>
 
 <style>
+  .resume { border: 1px solid var(--ink); border-radius: var(--radius); background: var(--surface); padding: var(--space-4); margin-bottom: var(--space-8); }
+  .resume :global(h2) { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+  .resume :global(.what) { display: grid; gap: var(--space-1); margin-bottom: var(--space-4); }
+  .resume :global(strong) { font-size: var(--text-lg); letter-spacing: -0.02em; line-height: 1.2; }
+  .resume :global(.muted) { color: var(--text-muted); font-size: var(--text-sm); }
+  .resume :global(.ways) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   .intro { max-width: 46rem; margin-bottom: var(--space-8); }
   h1 { font-size: clamp(2.5rem, 1.5rem + 5vw, 4.75rem); font-weight: 700; letter-spacing: -0.04em; line-height: 0.98; margin-bottom: var(--space-4); }
   .intro p { max-width: 36rem; font-size: var(--text-lg); line-height: 1.4; color: var(--text-muted); margin: 0; }

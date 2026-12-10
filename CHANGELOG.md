@@ -19,12 +19,14 @@ The first version: the whole course from A1 to B2, on the web and as an Android 
 - **Audio:** recorded voices for the A1 lessons, US and UK accents.
 - **Web:** an installable app (PWA) in Spanish with the kalexnolasco brand; a lesson seen once opens offline; the
   lessons come from the API, so a new lesson needs no rebuild.
-- **Spaced repetition:** an FSRS-5 scheduler for the review sessions.
+- **Spaced repetition:** a review page («Repasar») that brings each word back just before it is forgotten (FSRS-5);
+  it runs in the browser, with no account and no connection. The home page offers the lesson left half-way.
 - **Accounts (optional, free):** sign in with GitHub, Google or an e-mail link to keep progress on every device;
   export and delete everything at any time.
 - **Premium practice:** written practice with four specialised agents (chat, role-play, lesson review, corrector) and
   a coach that points out mistakes in Spanish, with plan limits, a monthly budget and a kill switch; Stripe billing.
-- **Android app:** the whole course inside the APK, works with no connection; back gesture and the brand's icons.
+- **Android app:** the whole course inside the APK, works with no connection; back gesture, the brand's icons, and the
+  phone's own voice for the phrases with no recorded audio.
 - **Slides and videos:** an animated slide deck for each A1 lesson and narrated lesson videos.
 - **Production:** one Hetzner server with the API, PostgreSQL, Caddy (HTTPS) and daily backups; the static site on
   GitHub Pages.

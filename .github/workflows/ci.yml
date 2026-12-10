@@ -21,6 +21,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
+      - uses: actions/setup-node@v4 # a test runs the web's scheduler, in TypeScript, against the Python one
+        with:
+          node-version: 22
       - name: Install the workspace (locked)
         run: uv sync --locked
       - name: ruff check

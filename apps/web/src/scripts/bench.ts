@@ -1,8 +1,9 @@
 // The bench: one lesson's phrases as parts you can play, slow down and take apart.
 // The voice is recorded audio (content/audio.json, made by tools/media through OpenRouter) when the file exists,
-// and the browser's own voice (Web Speech API) otherwise. Styles: styles/lesson.css.
+// and the device's own voice (voice.ts) otherwise. Styles: styles/lesson.css.
 import { fig, h, picto, type Lesson } from "./course";
 import { count, has, mark } from "./progress";
+import { hush, say } from "./voice";
 
 /** The bench's DOM for one lesson; call setupBench on it once it is in the page. */
 export function renderBench(lesson: Lesson, heading: "h1" | "h2" = "h1"): HTMLElement {
@@ -116,7 +117,6 @@ export function setupBench(bench: HTMLElement): void {
   const pieces = [...bench.querySelectorAll<HTMLElement>(".piece")];
   const tabs = [...bench.querySelectorAll<HTMLButtonElement>(".tray button")];
   const state = bench.querySelector<HTMLElement>("[data-state]");
-  const synth = "speechSynthesis" in window ? window.speechSynthesis : null;
   let current = 0;
   let slow = false;
   let accent = 0;
@@ -141,7 +141,7 @@ export function setupBench(bench: HTMLElement): void {
   }
 
   function stop() {
-    synth?.cancel();
+    hush();
     if (player) {
       player.pause();
       player = null;
@@ -185,36 +185,29 @@ export function setupBench(bench: HTMLElement): void {
       idle();
     };
     clip.onerror = () => {
-      if (player === clip) speak(text, parts); // file missing (not rendered yet): fall back to the browser voice
+      if (player === clip) speak(text, parts); // file missing (not rendered yet): fall back to the device's voice
     };
     clip.play().catch(() => {});
   }
 
   function speak(text: string, parts: HTMLElement[] = []) {
     const term = pieces[current].dataset.term ?? "";
-    if (!synth) return setState("Sin audio para esta pieza", "fail");
-    synth.cancel();
-    const utterance = new SpeechSynthesisUtterance(text);
-    const lang = ACCENTS[accent].lang;
-    const voices = synth.getVoices();
-    const voice = voices.find((v) => v.lang.replace("_", "-") === lang) ?? voices.find((v) => v.lang.startsWith("en"));
-    if (voice) utterance.voice = voice;
-    utterance.lang = lang;
-    utterance.rate = slow ? 0.6 : 0.95;
-    utterance.onstart = () => setState(slow ? "Sonando, despacio" : "Sonando", "live");
-    utterance.onboundary = (event) => {
-      let active: HTMLElement | undefined;
-      for (const part of parts) if (Number(part.dataset.start) <= event.charIndex) active = part;
-      parts.forEach((part) => part.classList.toggle("on", part === active));
-    };
-    utterance.onend = () => {
-      mark("heard", lesson, term);
-      idle();
-    };
-    utterance.onerror = (event) => {
-      if (event.error !== "canceled" && event.error !== "interrupted") setState("Este navegador no tiene voz en inglés", "fail");
-    };
-    synth.speak(utterance);
+    say({
+      text,
+      lang: ACCENTS[accent].lang,
+      slow,
+      onstart: () => setState(slow ? "Sonando, despacio" : "Sonando", "live"),
+      onat: (index) => {
+        let active: HTMLElement | undefined;
+        for (const part of parts) if (Number(part.dataset.start) <= index) active = part;
+        parts.forEach((part) => part.classList.toggle("on", part === active));
+      },
+      onend: () => {
+        mark("heard", lesson, term);
+        idle();
+      },
+      onfail: () => setState("No hay voz en inglés", "fail"),
+    });
   }
 
   bench.addEventListener("click", (event) => {

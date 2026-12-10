@@ -37,6 +37,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       </a>
       <nav class="topnav" aria-label="Principal">
         <a href="#temario" class="only-narrow">Temario</a>
+        <a href="/repasar/">Repasar<span class="due" data-due hidden></span></a>
         <a href="/pictograms/">Dibujos</a>
         <a href="/presentaciones/">Presentaciones</a>
         <a href="/presentaciones/ruta.html">Ruta</a>
@@ -63,7 +64,19 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
     </footer>
     <script>
       import { API, startSync, whoami } from "../scripts/account";
+      import { due } from "../scripts/review";
       import { paint, renderSyllabus } from "../scripts/syllabus";
+      const badge = document.querySelector<HTMLElement>("[data-due]");
+      const paintDue = () => {
+        const words = due().length;
+        if (!badge) return;
+        badge.hidden = words === 0;
+        badge.textContent = String(words);
+        badge.setAttribute("aria-label", `${words} por repasar`);
+      };
+      paintDue();
+      document.addEventListener("free-english:progress", paintDue);
+      document.addEventListener("free-english:review", paintDue);
       const syllabus = document.querySelector<HTMLElement>("[data-syllabus]");
       if (syllabus) void renderSyllabus(syllabus, new URLSearchParams(location.search).get("id") ?? undefined);
       document.addEventListener("free-english:progress", () => paint());
@@ -174,6 +187,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
   .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.125rem; min-height: 2.75rem; }
   .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
   .topnav a { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); }
+  .topnav .due { margin-left: 0.4em; padding: 0.1em 0.5em; border-radius: var(--radius-pill); background: var(--signal); color: var(--signal-ink); font-variant-numeric: tabular-nums; }
   .brand .by { display: none; margin-left: var(--space-2); }
   @media (min-width: 30rem) { .brand .by { display: inline; } }
 

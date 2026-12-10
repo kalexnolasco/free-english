@@ -3,7 +3,7 @@
 How free-english fits together: the pieces of the monorepo, what each one owns and depends on, and how a lesson
 travels from a Markdown file to a learner's phone. For whoever needs the whole picture before touching one part.
 
-> **Owner:** maintainer · **Last reviewed:** 2026-12-03
+> **Owner:** maintainer · **Last reviewed:** 2026-12-10
 
 ## Context and scope
 
@@ -249,5 +249,6 @@ is not deployed yet.
 | Accounts | own server: FastAPI + PostgreSQL, GitHub / Google / e-mail link (decided) | built, local only |
 | API server | Hetzner (decided): `deploy/` ready and tried locally | server not created yet |
 | Verification mail | which SMTP account sends it | none |
+| Review sync | keep the reviews only in the browser, or copy them to the account | only in the browser (`scripts/review.ts`) |
 | Premium practice | agents with LangGraph, OpenRouter, Stripe (decided 2026-12-03) | built, local only: fake model, Stripe not configured |
 | Agent model and prices | which OpenRouter model, the premium price, the limits | `openai/gpt-4o-mini` as a placeholder, no price yet |
