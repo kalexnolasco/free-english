@@ -1,7 +1,9 @@
-// Offline support. The site's own pages and assets: pre-cache the shell, then stale-while-revalidate.
+// Offline support. Pages: network first, because a page names its
+// styles and scripts by hash and an old one would ask for files a new deploy has removed. Other files of the site:
+// stale-while-revalidate.
 // The course from the API (lessons, plan, drawings): network first so a new lesson shows at once, the last answer
 // when offline. The API's origin comes in the registration URL (?api=…). Bump VERSION to drop old caches.
-const VERSION = "v7";
+const VERSION = "v8";
 const CACHE = `free-english-${VERSION}`;
 const SHELL = ["/", "/leccion/", "/repasar/", "/manifest.webmanifest", "/icon.svg"];
 const API = new URL(self.location.href).searchParams.get("api") || "";
@@ -40,16 +42,28 @@ self.addEventListener("fetch", (event) => {
   }
 
   if (url.origin !== self.location.origin) return;
+  if (request.mode === "navigate") {
+    event.respondWith(
+      caches.open(CACHE).then((cache) =>
+        fetch(request)
+          .then((response) => {
+            if (response.ok) cache.put(url.pathname, response.clone()); // /leccion/?id=… is one page whatever the id
+            return response;
+          })
+          .catch(async () => (await cache.match(url.pathname)) ?? (await cache.match("/")) ?? Response.error()),
+      ),
+    );
+    return;
+  }
   event.respondWith(
     caches.open(CACHE).then(async (cache) => {
-      // /leccion/?id=… is one page whatever the id: any cached copy will do offline.
-      const cached = (await cache.match(request)) ?? (url.pathname === "/leccion/" ? await cache.match("/leccion/") : undefined);
+      const cached = await cache.match(request);
       const network = fetch(request)
         .then((response) => {
           if (response.ok) cache.put(request, response.clone());
           return response;
         })
-        .catch(() => cached ?? cache.match("/"));
+        .catch(() => cached ?? Response.error());
       return cached ?? network;
     }),
   );

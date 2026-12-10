@@ -79,5 +79,6 @@ import Base from "../../layouts/Base.astro";
   [data-lesson-page] :global(.notes blockquote) { margin: var(--space-6) 0; padding: var(--space-3) var(--space-4); background: var(--accent-soft); border-radius: var(--radius); }
   [data-lesson-page] :global(.notes blockquote p) { margin: 0; }
   [data-lesson-page] :global(.next) { margin: var(--space-8) 0 0; }
+  [data-lesson-page] :global(.next .pill) { white-space: normal; text-align: center; padding-block: var(--space-2); } /* a long title must not widen a phone */
   [data-lesson-page] :global(.license) { margin: var(--space-12) 0 0; }
 </style>

@@ -12,7 +12,7 @@ updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: monthly }
-    groups: { web: { patterns: ["*"] } }
+    groups: { web: { patterns: ["*"], update-types: [minor, patch] } } # a major version comes alone: it can break the build
     ignore:
       # Capacitor 9 needs Node 24; move both together, by hand
       - dependency-name: "@capacitor/*"

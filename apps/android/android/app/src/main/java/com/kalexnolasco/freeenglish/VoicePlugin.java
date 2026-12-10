@@ -1,5 +1,7 @@
 package com.kalexnolasco.freeenglish;
 
+import android.content.ActivityNotFoundException;
+import android.content.Intent;
 import android.os.Bundle;
 import android.speech.tts.TextToSpeech;
 import android.speech.tts.UtteranceProgressListener;
@@ -28,7 +30,21 @@ public class VoicePlugin extends Plugin {
 
     @Override
     public void load() {
-        tts = new TextToSpeech(getContext(), status -> ready = status == TextToSpeech.SUCCESS);
+        start(() -> {});
+    }
+
+    /** Connect to the phone's voice, then act. Also how a voice installed while the app was open is found. */
+    private void start(Runnable then) {
+        if (tts != null) tts.shutdown();
+        ready = false;
+        tts = new TextToSpeech(getContext(), status -> {
+            ready = status == TextToSpeech.SUCCESS;
+            if (ready) listen();
+            then.run();
+        });
+    }
+
+    private void listen() {
         tts.setOnUtteranceProgressListener(
             new UtteranceProgressListener() {
                 @Override
@@ -67,6 +83,23 @@ public class VoicePlugin extends Plugin {
 
     @PluginMethod
     public void speak(PluginCall call) {
+        if (ready) say(call);
+        else start(() -> say(call));
+    }
+
+    /** Android's own text-to-speech settings, to install an English voice. */
+    @PluginMethod
+    public void settings(PluginCall call) {
+        try {
+            getActivity().startActivity(new Intent("com.android.settings.TTS_SETTINGS"));
+            ready = false; // whatever is installed there is picked up on the next phrase
+            call.resolve();
+        } catch (ActivityNotFoundException missing) {
+            call.reject("this phone has no text-to-speech settings", "NO_SETTINGS");
+        }
+    }
+
+    private void say(PluginCall call) {
         String id = call.getString("id", "");
         String text = call.getString("text", "");
         if (!ready || tts.setLanguage(Locale.forLanguageTag(call.getString("lang", "en-US"))) < TextToSpeech.LANG_AVAILABLE) {

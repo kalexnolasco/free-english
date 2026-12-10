@@ -3,7 +3,7 @@
 // and the device's own voice (voice.ts) otherwise. Styles: styles/lesson.css.
 import { fig, h, picto, type Lesson } from "./course";
 import { count, has, mark } from "./progress";
-import { hush, say } from "./voice";
+import { hush, noVoice, say } from "./voice";
 
 /** The bench's DOM for one lesson; call setupBench on it once it is in the page. */
 export function renderBench(lesson: Lesson, heading: "h1" | "h2" = "h1"): HTMLElement {
@@ -196,7 +196,10 @@ export function setupBench(bench: HTMLElement): void {
       text,
       lang: ACCENTS[accent].lang,
       slow,
-      onstart: () => setState(slow ? "Sonando, despacio" : "Sonando", "live"),
+      onstart: () => {
+        bench.querySelector(".no-voice")?.remove();
+        setState(slow ? "Sonando, despacio" : "Sonando", "live");
+      },
       onat: (index) => {
         let active: HTMLElement | undefined;
         for (const part of parts) if (Number(part.dataset.start) <= index) active = part;
@@ -206,7 +209,10 @@ export function setupBench(bench: HTMLElement): void {
         mark("heard", lesson, term);
         idle();
       },
-      onfail: () => setState("No hay voz en inglés", "fail"),
+      onfail: () => {
+        setState("Sin voz", "fail");
+        if (!bench.querySelector(".no-voice")) bench.querySelector(".controls")?.after(noVoice());
+      },
     });
   }
 

@@ -1,5 +1,6 @@
 // The voice for a phrase with no recorded clip: the phone's own one in the Android app (VoicePlugin.java, because
 // Android's WebView has no Web Speech API) and the browser's everywhere else.
+import { h } from "./course";
 
 export interface Say {
   text: string;
@@ -16,6 +17,7 @@ export interface Say {
 interface NativeVoice {
   speak(options: { id: string; text: string; lang: string; rate: number }): Promise<void>;
   stop(): Promise<void>;
+  settings(): Promise<void>;
   addListener(event: "start" | "range", listener: (data: { id: string; start?: number }) => void): unknown;
 }
 
@@ -59,4 +61,17 @@ export function say(what: Say): void {
   utterance.onend = now(what.onend);
   utterance.onerror = now(what.onfail);
   synth.speak(utterance);
+}
+
+/** What to show where a phrase could not be said: in the app, with the way to install a voice. */
+export function noVoice(): HTMLElement {
+  const note = h("p", { class: "no-voice", role: "status" }, native ? "Tu móvil no tiene voz en inglés. " : "Este navegador no tiene voz en inglés.");
+  if (native) {
+    const button = h("button", { type: "button", class: "pill" }, "Instalar la voz");
+    button.addEventListener("click", () => {
+      native.settings().catch(() => (note.textContent = "Busca «síntesis de voz» en los ajustes de tu móvil e instala el inglés."));
+    });
+    note.append(button);
+  }
+  return note;
 }

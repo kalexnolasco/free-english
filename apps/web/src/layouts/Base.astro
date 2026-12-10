@@ -11,6 +11,14 @@ interface Props {
 const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin conexión." } = Astro.props;
 // The Android app with no API: the course alone, nothing to sign in to or pay for.
 const courseOnly = Boolean(import.meta.env.PUBLIC_APP) && !import.meta.env.PUBLIC_API_URL;
+// On a phone these are the bar at the bottom, in reach of the thumb; on a wide screen, the links at the top.
+const path = Astro.url.pathname;
+const tabs = [
+  { href: "/", text: "Inicio", here: path === "/", icon: "M3 11 12 4l9 7M6 9v11h12V9" },
+  { href: "#temario", text: "Temario", here: false, icon: "M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01" },
+  { href: "/repasar/", text: "Repasar", here: path.startsWith("/repasar"), icon: "M4 12a8 8 0 0 1 14-5l2 2M20 4v5h-5M20 12a8 8 0 0 1-14 5l-2-2M4 20v-5h5" },
+  { href: "/pictograms/", text: "Dibujos", here: path.startsWith("/pictograms"), icon: "M4 5h16v14H4zM4 16l5-5 4 4 3-3 4 4M15.5 9h.01" },
+];
 const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
 ---
 
@@ -38,15 +46,23 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
         <span class="label by">por kalexnolasco</span>
       </a>
       <nav class="topnav" aria-label="Principal">
-        <a href="#temario" class="only-narrow">Temario</a>
-        <a href="/repasar/">Repasar<span class="due" data-due hidden></span></a>
-        <a href="/pictograms/">Dibujos</a>
+        <a href="/repasar/" class="only-wide">Repasar<span class="due" data-due hidden></span></a>
+        <a href="/pictograms/" class="only-wide">Dibujos</a>
         <a href="/presentaciones/">Presentaciones</a>
         <a href="/presentaciones/ruta.html">Ruta</a>
         {accounts && <a href="/practicar/">Practicar</a>}
         {accounts && <a href="/cuenta/" data-account-link>Entrar</a>}
       </nav>
     </header>
+    <nav class="tabbar" aria-label="Secciones">
+      {tabs.map((tab) => (
+        <a href={tab.href} aria-current={tab.here ? "page" : undefined}>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={tab.icon} /></svg>
+          <span>{tab.text}</span>
+          {tab.text === "Repasar" && <span class="due" data-due hidden />}
+        </a>
+      ))}
+    </nav>
     <div class="shell">
       <main id="contenido">
         <slot />
@@ -68,13 +84,14 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       import { API, startSync, whoami } from "../scripts/account";
       import { due } from "../scripts/review";
       import { paint, renderSyllabus } from "../scripts/syllabus";
-      const badge = document.querySelector<HTMLElement>("[data-due]");
+      const badges = document.querySelectorAll<HTMLElement>("[data-due]");
       const paintDue = () => {
         const words = due().length;
-        if (!badge) return;
-        badge.hidden = words === 0;
-        badge.textContent = String(words);
-        badge.setAttribute("aria-label", `${words} por repasar`);
+        badges.forEach((badge) => {
+          badge.hidden = words === 0;
+          badge.textContent = String(words);
+          badge.setAttribute("aria-label", `${words} por repasar`);
+        });
       };
       paintDue();
       document.addEventListener("free-english:progress", paintDue);
@@ -189,7 +206,15 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
   .brand { white-space: nowrap; display: inline-flex; align-items: center; gap: var(--space-2); color: var(--ink); text-decoration: none; font-weight: 650; letter-spacing: -0.02em; font-size: 1.125rem; min-height: 2.75rem; }
   .topnav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
   .topnav a { font-family: var(--font-mono); font-size: 0.75rem; color: var(--ink); }
-  .topnav .due { margin-left: 0.4em; padding: 0.1em 0.5em; border-radius: var(--radius-pill); background: var(--signal); color: var(--signal-ink); font-variant-numeric: tabular-nums; }
+  .due { margin-left: 0.4em; padding: 0.1em 0.5em; border-radius: var(--radius-pill); background: var(--signal); color: var(--signal-ink); font-variant-numeric: tabular-nums; }
+  .tabbar { position: fixed; inset: auto 0 0; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: var(--bg); border-top: 1px solid var(--ink); padding-bottom: env(safe-area-inset-bottom, 0); }
+  .tabbar a { position: relative; display: grid; justify-items: center; align-content: center; gap: 2px; min-height: 3.5rem; color: var(--text-muted); text-decoration: none; font-family: var(--font-mono); font-size: var(--text-label); }
+  .tabbar a[aria-current="page"] { color: var(--ink); box-shadow: inset 0 3px 0 var(--accent); }
+  .tabbar .due { position: absolute; top: 0.3rem; left: calc(50% + 0.4rem); font-size: 0.625rem; line-height: 1.5; }
+  body { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
+  /* Typing: the bar would sit on top of the keyboard. */
+  body:has(input:not([type="radio"]):focus, textarea:focus) .tabbar { display: none; }
+  .only-wide { display: none; }
   .brand .by { display: none; margin-left: var(--space-2); }
   @media (min-width: 30rem) { .brand .by { display: inline; } }
 
@@ -202,7 +227,9 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
   .foot .motto { color: var(--ink); font-size: var(--text-xl); font-weight: 650; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: var(--space-3); }
 
   @media (min-width: 62rem) {
-    .only-narrow { display: none; }
+    .only-wide { display: inline; }
+    .tabbar { display: none; }
+    body { padding-bottom: 0; }
     .shell { grid-template-columns: var(--sidebar) minmax(0, 1fr); }
     .side {
       grid-column: 1;

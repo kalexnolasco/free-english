@@ -17,7 +17,7 @@ import Base from "../../layouts/Base.astro";
   import { review } from "../../scripts/fsrs";
   import { lastLesson } from "../../scripts/last";
   import { due, isEmpty, nextDue, rate, until, type Due } from "../../scripts/review";
-  import { hush, say } from "../../scripts/voice";
+  import { hush, noVoice, say } from "../../scripts/voice";
 
   type Job = Due & { item: Item; audio: Lesson["audio"] };
 
@@ -41,8 +41,8 @@ import Base from "../../layouts/Base.astro";
 
   function listen(job: Job, text: string, status: HTMLElement) {
     quiet();
-    status.textContent = "";
-    const voice = () => say({ text, lang: "en-US", onfail: () => (status.textContent = "No hay voz en inglés en este dispositivo.") });
+    status.replaceChildren();
+    const voice = () => say({ text, lang: "en-US", onfail: () => status.replaceChildren(noVoice()) });
     const src = job.audio.us?.[text];
     if (!src) return voice();
     const clip = new Audio(`/${src}`);
@@ -56,7 +56,7 @@ import Base from "../../layouts/Base.astro";
     const job = queue[0];
     if (!job) return finish();
     const { item } = job;
-    const status = h("p", { class: "status", role: "status" });
+    const status = h("div", { class: "status" });
     const answer = h(
       "div",
       { class: "answer", hidden: true },
@@ -190,7 +190,7 @@ import Base from "../../layouts/Base.astro";
   [data-review] :global(.term:focus) { outline: none; }
   [data-review] :global(.example) { margin: 0; font-weight: 550; }
   [data-review] :global(.muted) { color: var(--text-muted); }
-  [data-review] :global(.status) { margin: var(--space-2) 0 var(--space-4); font-size: var(--text-sm); color: var(--danger); }
+  [data-review] :global(.status) { margin: var(--space-2) 0 var(--space-4); }
   [data-review] :global(.ways) { display: flex; flex-wrap: wrap; gap: var(--space-2); }
   [data-review] :global(.ratings) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-2); }
   [data-review] :global(.rating) { display: grid; gap: 2px; justify-items: center; min-height: 3.5rem; padding: var(--space-2); border: 1px solid var(--ink); border-radius: var(--radius); background: transparent; font-weight: 600; cursor: pointer; transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out); }
