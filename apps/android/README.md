@@ -45,6 +45,7 @@ You need Java 21 and the Android SDK (`ANDROID_HOME`, default `~/Android/Sdk`, w
 bash tools/app/build.sh            # signed release APK in apps/android/dist/
 bash tools/app/build.sh bundle     # signed .aab, what Google Play asks for
 bash tools/app/build.sh debug      # debug APK, installable with the debug key
+uv run python tools/app/emulator_test.py   # use the release APK on a running emulator with real touches, 16 checks
 adb install -r apps/android/dist/free-english-0.1.0-release.apk
 ```
 

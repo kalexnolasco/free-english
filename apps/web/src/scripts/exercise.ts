@@ -51,6 +51,7 @@ export function renderExercise(exercise: Exercise, lesson: string, number: numbe
       say("Correcto.", "pass");
       reveal.hidden = true;
       mark("passed", lesson, exercise.id);
+      if (field instanceof HTMLInputElement) field.blur(); // puts the phone's keyboard away
     } else {
       say("Todavía no. Prueba otra vez.", "fail");
       reveal.hidden = false;

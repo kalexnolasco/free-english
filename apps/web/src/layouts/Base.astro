@@ -84,6 +84,15 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       import { API, startSync, whoami } from "../scripts/account";
       import { due } from "../scripts/review";
       import { paint, renderSyllabus } from "../scripts/syllabus";
+      // A phone set to letters nearly twice as big: the tabs' names do not fit, so they keep only the drawing.
+      if (parseFloat(getComputedStyle(document.documentElement).fontSize) > 27) document.documentElement.classList.add("huge-letters");
+      // The phone's keyboard was put away: leave the field, so that the tabs come back.
+      let tall = innerHeight;
+      addEventListener("resize", () => {
+        const field = document.activeElement;
+        if (innerHeight > tall && field instanceof HTMLInputElement) field.blur();
+        tall = innerHeight;
+      });
       const badges = document.querySelectorAll<HTMLElement>("[data-due]");
       const paintDue = () => {
         const words = due().length;
@@ -163,6 +172,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
     cursor: pointer;
     transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 160ms var(--ease-out);
   }
+  .pill { max-width: 100%; white-space: normal; } /* with huge letters, a button takes two lines before it widens the page */
   .pill:hover { background: var(--ink); color: var(--bg); }
   .pill:active { transform: scale(0.97); }
   .pill[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
@@ -214,7 +224,10 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
   body { padding-bottom: calc(3.5rem + env(safe-area-inset-bottom, 0px)); }
   /* Typing: the bar would sit on top of the keyboard. */
   body:has(input:not([type="radio"]):focus, textarea:focus) .tabbar { display: none; }
+  .shell, .foot, .topbar { overflow-x: clip; } /* nothing may widen a phone: the bars would move off it */
+  .huge-letters .tabbar a > span:not(.due) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .only-wide { display: none; }
+  @media (max-width: 25rem) { .topbar { column-gap: var(--space-2); } .brand { font-size: 0.9375rem; } .topnav { column-gap: var(--space-2); } .topnav a { font-size: 0.6875rem; } } /* one row at 360px */
   .brand .by { display: none; margin-left: var(--space-2); }
   @media (min-width: 30rem) { .brand .by { display: inline; } }
 
