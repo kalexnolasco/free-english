@@ -1,9 +1,24 @@
 ---
 import Base from "../../layouts/Base.astro";
+const courseOnly = Boolean(import.meta.env.PUBLIC_APP) && !import.meta.env.PUBLIC_API_URL; // the same text as PRIVACY.md
 ---
 
 <Base title="Privacidad" description="Qué datos guarda free english, para qué y cómo borrarlos.">
-  <article class="prose">
+  {courseOnly && (
+    <article class="prose">
+      <h1>Privacidad</h1>
+      <p>Esta app no recoge, envía ni comparte ningún dato tuyo. No tiene anuncios, cuentas ni rastreo.</p>
+      <h2>Qué se guarda en tu móvil</h2>
+      <p>Tu progreso: las palabras que has escuchado, las pruebas que has superado, tus repasos y la última lección que abriste. Se queda en el móvil. Si tienes activada la copia de seguridad de Android, Google puede incluirlo en tu copia.</p>
+      <h2>La voz</h2>
+      <p>Las frases sin audio las lee la voz instalada en tu móvil. La app le pasa solo la frase del curso.</p>
+      <h2>Cómo borrarlo</h2>
+      <p>Borra los datos de la app en los ajustes de Android, o desinstálala.</p>
+      <h2>Quién la hace</h2>
+      <p>kalexnolasco. Para cualquier duda, escribe al correo que aparece en la ficha de la app en Google Play.</p>
+    </article>
+  )}
+  {!courseOnly && <article class="prose">
     <h1>Privacidad</h1>
     <p>
       El curso de free english es gratis y libre para todos. No hay publicidad ni rastreo. Lo único de pago es practicar
@@ -54,7 +69,7 @@ import Base from "../../layouts/Base.astro";
 
     <h2>Quién lo gestiona</h2>
     <p>free english es un proyecto personal y abierto de kalexnolasco. El código está en GitHub.</p>
-  </article>
+  </article>}
 </Base>
 
 <style>

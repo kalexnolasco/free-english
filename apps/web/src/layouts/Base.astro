@@ -9,6 +9,8 @@ interface Props {
   description?: string;
 }
 const { title, description = "Inglés desde cero, gratis y abierto. Funciona sin conexión." } = Astro.props;
+// The Android app with no API: the course alone, nothing to sign in to or pay for.
+const courseOnly = Boolean(import.meta.env.PUBLIC_APP) && !import.meta.env.PUBLIC_API_URL;
 const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
 ---
 
@@ -58,7 +60,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       <p class="label">free english · un proyecto de kalexnolasco</p>
       <p>
         Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El curso es gratis y
-        libre para todos, sin anuncios. La cuenta es opcional; practicar con los agentes es el plan premium.
+        libre para todos, sin anuncios. {!courseOnly && "La cuenta es opcional; practicar con los agentes es el plan premium."}
       </p>
       <p><a href="/privacidad/">Privacidad</a></p>
     </footer>

@@ -29,3 +29,19 @@ def test_changelog_has_a_section_for_the_version():
     changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
     assert "## [Unreleased]" in changelog
     assert f"## [{VERSION}]" in changelog
+
+
+def test_play_store_listing_fits_google_s_rules():
+    listing = ROOT / "apps/android/store/es-ES"
+    for name, limit in {"title": 30, "short_description": 80, "full_description": 4000}.items():
+        text = (listing / f"{name}.txt").read_text(encoding="utf-8").strip()
+        assert 0 < len(text) <= limit, name
+        # Google refuses price words in the name and the short text
+        assert name == "full_description" or not re.search(r"\b(free|gratis)\b", text, re.IGNORECASE), name
+    code = re.search(r"versionCode (\d+)", GRADLE)[1]
+    assert 0 < len((listing / f"changelogs/{code}.txt").read_text(encoding="utf-8").strip()) <= 500
+
+
+def test_the_app_asks_nothing_of_google_fonts():
+    pages = [*(ROOT / "apps/web/public").rglob("*.html"), ROOT / "tools/slides/build.py"]
+    assert [p.name for p in pages if "fonts.g" in p.read_text(encoding="utf-8")] == []

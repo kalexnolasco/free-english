@@ -112,7 +112,7 @@ apps/web/        Astro app; a shell that fetches the course from the API (src/sc
 content/         lessons/<level>/<slug>.md, curriculum.json (the plan), pictograms, audio.json, the content LICENSE
 packages/srs/    FSRS-5 scheduler and its tests
 packages/ui/     tokens.css
-tools/app/       Android app build: course snapshot, icons, build.sh
+tools/app/       Android app build: course snapshot, icons, store graphics, build.sh
 tools/media/     TTS planner/renderer and its tests
 videos/          one folder per video (HTML + GSAP scenes); renders and media are not versioned
 deploy/          production compose, Caddyfile, backup script and the Hetzner guide
@@ -155,7 +155,7 @@ The site is static and lives at https://english.kalexnolasco.com. Every push to 
 `kalexnolasco.github.io`. The lesson audio under `apps/web/public/audio` is versioned so the site can play it.
 
 The Android app is built with `bash tools/app/build.sh` (the APK lands in `apps/android/dist/`); the guide is
-[apps/android/README.md](apps/android/README.md). It carries a copy of the course, so a new lesson reaches the app
+[apps/android/README.md](apps/android/README.md), and [store/GUIA.md](apps/android/store/GUIA.md) for Google Play. It carries a copy of the course, so a new lesson reaches the app
 with a new APK. Pushing a tag `vX.Y.Z` publishes a GitHub release with the APK
 (`.github/workflows/release.yml`; the steps are in [CONTRIBUTING.md](CONTRIBUTING.md#changelog-and-releases)).
 

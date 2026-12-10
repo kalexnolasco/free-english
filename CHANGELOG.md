@@ -26,7 +26,8 @@ The first version: the whole course from A1 to B2, on the web and as an Android 
 - **Premium practice:** written practice with four specialised agents (chat, role-play, lesson review, corrector) and
   a coach that points out mistakes in Spanish, with plan limits, a monthly budget and a kill switch; Stripe billing.
 - **Android app:** the whole course inside the APK, works with no connection; back gesture, the brand's icons, and the
-  phone's own voice for the phrases with no recorded audio.
+  phone's own voice for the phrases with no recorded audio. It sends nothing anywhere ([PRIVACY.md](PRIVACY.md))
+  and has its Google Play listing ready.
 - **Slides and videos:** an animated slide deck for each A1 lesson and narrated lesson videos.
 - **Production:** one Hetzner server with the API, PostgreSQL, Caddy (HTTPS) and daily backups; the static site on
   GitHub Pages.

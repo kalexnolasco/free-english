@@ -331,8 +331,7 @@ def route(lessons: list[dict], graph: dict, curriculum: list[dict]) -> str:
 ROUTE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>La ruta del curso · free english</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>{css}
 body{{padding:32px 16px 48px}}
 header,.wrap{{max-width:1500px;margin:0 auto}}
@@ -440,8 +439,7 @@ a{color:var(--accent)}
 PAGE = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · free english</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>{css}
 body{{overflow:hidden}}
 .viewport{{position:fixed;inset:0;display:grid;place-items:center}}
@@ -595,8 +593,7 @@ show(parseInt(location.hash.slice(1)||'1',10)-1);
 INDEX = """<!doctype html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Presentaciones · free english</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Martian+Mono:wght@400..600&display=swap" rel="stylesheet">
+<link href="fonts.css" rel="stylesheet">
 <style>{css}
 body{{padding:48px 16px 64px}}
 header,main{{max-width:1100px;margin:0 auto}}

@@ -40,11 +40,18 @@ You need Java 21 and the Android SDK (`ANDROID_HOME`, default `~/Android/Sdk`, w
 
 ```bash
 bash tools/app/build.sh            # signed release APK in apps/android/dist/
+bash tools/app/build.sh bundle     # signed .aab, what Google Play asks for
 bash tools/app/build.sh debug      # debug APK, installable with the debug key
 adb install -r apps/android/dist/free-english-0.1.0-release.apk
 ```
 
 The icons and splash screens come from the web icon: `uv run python tools/app/icons.py` (needs Inkscape).
+
+## Google Play
+
+[store/GUIA.md](store/GUIA.md) (in Spanish, like the listing) is the step-by-step guide: the account, the listing
+(`store/es-ES`: texts, icon, feature graphic, screenshots), every form and the closed test. `uv run python
+tools/app/store.py` redraws the graphics. The app's privacy policy is [PRIVACY.md](../../PRIVACY.md).
 
 ## Signing key
 
