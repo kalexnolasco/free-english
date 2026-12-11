@@ -20,9 +20,9 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: pnpm/action-setup@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: pnpm
@@ -33,12 +33,12 @@ jobs:
           PUBLIC_API_URL: ${{ vars.PUBLIC_API_URL }}
           PUBLIC_COURSE_URL: ${{ vars.PUBLIC_API_URL == '' && '/curso' || '' }}
       # Until the API is live the site carries its own copy of the course, as the Android app does.
-      - uses: astral-sh/setup-uv@v6
+      - uses: astral-sh/setup-uv@v7
         if: vars.PUBLIC_API_URL == ''
       - name: Course snapshot
         if: vars.PUBLIC_API_URL == ''
         run: uv sync --locked && uv run python tools/app/snapshot.py apps/web/dist/curso
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: apps/web/dist
 
@@ -50,4 +50,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
