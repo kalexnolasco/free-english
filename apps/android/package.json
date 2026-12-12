@@ -7,10 +7,10 @@
     "cap": "cap"
   },
   "dependencies": {
-    "@capacitor/android": "8.3.8",
-    "@capacitor/core": "8.3.8"
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
   },
   "devDependencies": {
-    "@capacitor/cli": "8.3.8"
+    "@capacitor/cli": "8.6.3"
   }
 }
