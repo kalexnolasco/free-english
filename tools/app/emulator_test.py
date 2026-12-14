@@ -3,8 +3,9 @@
     bash tools/app/build.sh release
     uv run python tools/app/emulator_test.py [folder for the screenshots of what fails]
 
-It needs adb and Google's `android` CLI (ANDROID_HOME, default ~/Android/Sdk) and ONE emulator running. It uninstalls
-the app from it first, so it refuses anything that is not an emulator.
+It needs adb and Google's `android` CLI (ANDROID_HOME, default ~/Android/Sdk) and ONE emulator running, or the one
+named in ANDROID_SERIAL (adb's own variable) when several are. Nothing else may use that emulator meanwhile. It
+uninstalls the app from it first, so it refuses anything that is not an emulator.
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ SDK = Path(os.environ.get("ANDROID_HOME", Path.home() / "Android/Sdk"))
 APP = "com.kalexnolasco.freeenglish"
 APK = ROOT / "apps/android/dist/free-english-0.1.0-release.apk"
 SHOTS = Path(sys.argv[1]) if len(sys.argv) > 1 else None
+SERIAL = os.environ.get("ANDROID_SERIAL", "")
 CHECKS: list[Callable[[], None]] = []
 
 
@@ -42,6 +44,8 @@ def shell(command: str) -> str:
 def nodes() -> list[dict]:
     """Everything with a place on the app's screen, from Android's accessibility tree (what TalkBack reads)."""
     command = [SDK / "cmdline-tools/latest/bin/android", "--no-metrics", "layout", "--flat"]
+    if SERIAL:
+        command.append(f"--device={SERIAL}")
     for _ in range(3):
         out = subprocess.run(command, capture_output=True, text=True, timeout=60, check=False).stdout
         start = out.find("[")
@@ -72,11 +76,12 @@ def find(what: str, exact: bool = False) -> dict | None:
     return None
 
 
-def see(*texts: str, wait: float = 6) -> None:
+def see(*texts: str, wait: float = 6, any_of: bool = False) -> None:
     """Every text is on the page. Android only tells what is on the screen, so look first here, then top to bottom."""
 
     def missing(page: str) -> list[str]:
-        return [t for t in texts if t.lower() not in page]
+        lost = [t for t in texts if t.lower() not in page]
+        return [] if any_of and len(lost) < len(texts) else lost
 
     end = time.time() + wait
     page = ""
@@ -94,6 +99,14 @@ def see(*texts: str, wait: float = 6) -> None:
 
 
 def touch(node: dict) -> None:
+    """Tap the middle of a node once it has stopped moving: a touch on a page that still glides only stops it."""
+    for _ in range(6):
+        same = [n for n in nodes() if n["says"] == node["says"] and n.get("class") == node.get("class")]
+        moved = min(same, key=lambda n: abs(n["box"][1] - node["box"][1]), default=node)
+        if moved["box"] == node["box"]:
+            break
+        node = moved
+        time.sleep(0.5)
     x0, y0, x1, y1 = node["box"]
     shell(f"input tap {(x0 + x1) // 2} {(y0 + y1) // 2}")
     time.sleep(2)
@@ -131,7 +144,7 @@ def scroll(up: bool = False, part: float = 0.45) -> None:
     if up:
         a, b = b, a
     shell(f"input swipe {width // 2} {a} {width // 2} {b} 700")
-    time.sleep(0.6)
+    time.sleep(1.6)  # a touch while the page still glides only stops it
 
 
 def to_top() -> None:
@@ -277,6 +290,55 @@ def back_goes_back_and_then_leaves() -> None:
 
 
 @check
+def the_dictation_marks_the_missing_word() -> None:
+    open_app(fresh=True)
+    tap_bar("Temario")
+    tap("Food and drink")
+    _, height = screen()
+    for _ in range(30):  # bring the dictation near the top: its field has no name Android reads
+        label = find("DICTADO", exact=True)
+        if label and label["box"][1] < height * 0.4:
+            break
+        scroll()
+    field = next(n for n in nodes() if n.get("class", "").endswith("EditText") and n["box"][1] > label["box"][1])
+    touch(field)
+    shell("input text zzz")
+    shell("input keyevent 66")
+    see("0 de", "palabras en su sitio")
+
+
+@check
+def the_pieces_go_back_and_forth() -> None:
+    tap("Empezar de nuevo", exact=True)
+    _, height = screen()
+    chips = [
+        n
+        for n in nodes()
+        if n.get("class", "").endswith("Button")
+        and n["box"][1] > height * 0.15
+        and n["says"]
+        and n["says"][0].isalpha()
+        and len(n["says"]) < 20
+        and n["says"] not in {"Empezar de nuevo", "Otra frase", "Comprobar", "Escuchar", "Despacio", "Inicio", "Temario", "Dibujos"}
+    ]
+    assert len(chips) >= 3, [c["says"] for c in chips]
+    for chip in chips:
+        touch(chip)
+    see("Casi", "¡Correcto!", any_of=True)
+
+
+@check
+def the_resources_open_outside() -> None:
+    open_app()
+    tap("Recursos para practicar")
+    see("Recursos para practicar", "VOA Learning English")
+    tap("News in Levels")
+    time.sleep(4)
+    assert not in_front(), "the resource opened inside the app"
+    open_app()
+
+
+@check
 def a_phone_with_no_english_voice_says_how_to_get_one() -> None:
     open_app()
     tap_bar("Temario")
@@ -381,6 +443,8 @@ def two_thousand_random_touches_do_not_crash_it() -> None:
 
 def main() -> int:
     devices = re.findall(r"^(\S+)\tdevice$", adb("devices"), re.MULTILINE)
+    if SERIAL in devices:
+        devices = [SERIAL]
     if len(devices) != 1 or not devices[0].startswith("emulator-"):
         print(f"one running emulator, and nothing else, please (found: {devices or 'none'})")
         return 2

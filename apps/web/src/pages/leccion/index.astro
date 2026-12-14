@@ -14,6 +14,7 @@ import Base from "../../layouts/Base.astro";
   import { renderBench, setupBench } from "../../scripts/bench";
   import { fig, getLesson, h, lessonUrl, unavailable } from "../../scripts/course";
   import { renderExercise } from "../../scripts/exercise";
+  import { renderPractice } from "../../scripts/practice";
   import { remember } from "../../scripts/last";
   import { enroll } from "../../scripts/review";
 
@@ -49,6 +50,8 @@ import Base from "../../layouts/Base.astro";
       lesson.exercises.length > 0
         ? h("section", {}, h("h2", {}, "Banco de pruebas"), ...lesson.exercises.map((exercise, index) => renderExercise(exercise, lesson.id, index + 1)))
         : null,
+      renderPractice(lesson),
+      h("p", { class: "more" }, "¿Quieres más? ", h("a", { href: "/recursos/" }, "Recursos gratis para escuchar, leer y hablar"), "."),
       presentation,
       lesson.next
         ? h("p", { class: "next" }, h("a", { class: "pill primary", href: lessonUrl(lesson.next.id) }, `Siguiente: ${lesson.next.level} · Fig. ${fig(lesson.next.order)} · ${lesson.next.title}`))
@@ -80,5 +83,6 @@ import Base from "../../layouts/Base.astro";
   [data-lesson-page] :global(.notes blockquote p) { margin: 0; }
   [data-lesson-page] :global(.next) { margin: var(--space-8) 0 0; }
   [data-lesson-page] :global(.next .pill) { white-space: normal; text-align: center; padding-block: var(--space-2); } /* a long title must not widen a phone */
+  [data-lesson-page] :global(.more) { margin: var(--space-8) 0 0; }
   [data-lesson-page] :global(.license) { margin: var(--space-12) 0 0; }
 </style>

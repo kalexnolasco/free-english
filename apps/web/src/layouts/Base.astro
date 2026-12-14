@@ -48,6 +48,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       <nav class="topnav" aria-label="Principal">
         <a href="/repasar/" class="only-wide">Repasar<span class="due" data-due hidden></span></a>
         <a href="/pictograms/" class="only-wide">Dibujos</a>
+        <a href="/recursos/" class="only-wide">Recursos</a>
         <a href="/presentaciones/">Presentaciones</a>
         <a href="/presentaciones/ruta.html">Ruta</a>
         {accounts && <a href="/practicar/">Practicar</a>}
@@ -78,7 +79,7 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
         Lecciones con licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es">CC BY-SA 4.0</a>. El curso es gratis y
         libre para todos, sin anuncios. {!courseOnly && "La cuenta es opcional; practicar con los agentes es el plan premium."}
       </p>
-      <p><a href="/privacidad/">Privacidad</a></p>
+      <p><a href="/recursos/">Recursos para practicar</a> · <a href="/privacidad/">Privacidad</a></p>
     </footer>
     <script>
       import { API, startSync, whoami } from "../scripts/account";
@@ -86,12 +87,20 @@ const accounts = Boolean(import.meta.env.PUBLIC_API_URL);
       import { paint, renderSyllabus } from "../scripts/syllabus";
       // A phone set to letters nearly twice as big: the tabs' names do not fit, so they keep only the drawing.
       if (parseFloat(getComputedStyle(document.documentElement).fontSize) > 27) document.documentElement.classList.add("huge-letters");
-      // The phone's keyboard was put away: leave the field, so that the tabs come back.
-      let tall = innerHeight;
+      // The phone's keyboard was put away: leave the field, so that the tabs come back. Only after the keyboard has
+      // really taken room: on a phone with buttons at the bottom the page grows a little when a field is touched.
+      let free = innerHeight;
+      let keyboard = false;
       addEventListener("resize", () => {
         const field = document.activeElement;
-        if (innerHeight > tall && field instanceof HTMLInputElement) field.blur();
-        tall = innerHeight;
+        if (!(field instanceof HTMLInputElement)) {
+          free = innerHeight;
+          keyboard = false;
+        } else if (innerHeight < free - 120) keyboard = true;
+        else if (keyboard && innerHeight > free - 60) {
+          keyboard = false;
+          field.blur();
+        }
       });
       const badges = document.querySelectorAll<HTMLElement>("[data-due]");
       const paintDue = () => {

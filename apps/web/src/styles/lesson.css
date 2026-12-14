@@ -114,6 +114,28 @@
   .test[data-result="pass"] output { color: var(--success); }
   .test[data-result="fail"] output { color: var(--danger); }
 
+/* scripts/practice.ts */
+  .practice { margin-top: var(--space-8); }
+  .practice > .muted { margin: 0 0 var(--space-4); }
+  .drill { border-top: 1px solid var(--ink); padding: var(--space-4) 0 var(--space-6); max-width: var(--measure); }
+  .drill .label { margin: 0 0 var(--space-2); }
+  .drill .how { margin: 0 0 var(--space-3); font-size: var(--text-sm); color: var(--text-muted); }
+  .drill .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin: var(--space-3) 0; }
+  .drill input[type="text"] { width: 100%; min-height: 3rem; padding: 0 var(--space-3); background: var(--bg); border: 1px solid var(--ink); border-radius: var(--radius); font-size: var(--text-lg); font-weight: 550; caret-color: var(--accent); }
+  .drill input[type="text"]::placeholder { color: var(--text-muted); font-weight: 400; }
+  .drill .es { color: var(--text-muted); margin: var(--space-2) 0; }
+  .drill .verdict { font-weight: 650; margin: 0 0 var(--space-2); }
+  .drill[data-result="pass"] .verdict { color: var(--success); }
+  .drill[data-result="fail"] .verdict { color: var(--danger); }
+  .drill .answer { font-size: var(--text-lg); font-weight: 600; margin: 0; }
+  .drill .answer .miss { color: var(--danger); text-decoration: underline wavy; text-underline-offset: 0.2em; }
+  .drill .line { display: flex; flex-wrap: wrap; gap: var(--space-2); min-height: 3.25rem; padding: var(--space-2); border: 1px dashed var(--text-muted); border-radius: var(--radius); margin-bottom: var(--space-3); }
+  .drill[data-result="pass"] .line { border: 1px solid var(--success); background: var(--accent-soft); }
+  .drill .bank { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+  .drill .chip { min-height: 2.75rem; padding: 0 var(--space-3); border: 1px solid var(--ink); border-radius: var(--radius-pill); background: var(--surface); color: var(--ink); font: inherit; font-weight: 550; cursor: pointer; }
+  .drill .line .chip { background: var(--ink); color: var(--bg); }
+  .drill .result .no-voice { margin-top: var(--space-2); }
+
 /* scripts/syllabus.ts */
   .syllabus .count { margin: 0 0 var(--space-6); }
   .syllabus .month + .month { margin-top: var(--space-6); }

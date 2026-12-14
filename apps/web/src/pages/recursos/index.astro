@@ -1,0 +1,98 @@
+---
+// Free places to practise outside the course, by skill and level. Only links: nothing of theirs is copied here, and
+// each one is free to use (some offer an optional account). Checked 2026-12-14; a link that dies is removed.
+import Base from "../../layouts/Base.astro";
+
+interface Resource {
+  name: string;
+  url: string;
+  levels: string;
+  what: string;
+}
+
+const groups: { title: string; tip: string; items: Resource[] }[] = [
+  {
+    title: "Escuchar",
+    tip: "Un poco cada día vale más que mucho un solo día. Escucha primero sin leer y luego con el texto.",
+    items: [
+      { name: "VOA Learning English", url: "https://learningenglish.voanews.com/", levels: "A2–B1", what: "Noticias leídas despacio, con el texto debajo." },
+      { name: "6 Minute English (BBC)", url: "https://www.bbc.co.uk/learningenglish/english/features/6-minute-english", levels: "B1–B2", what: "Dos presentadores hablan seis minutos de un tema. Con la transcripción." },
+      { name: "The English We Speak (BBC)", url: "https://www.bbc.co.uk/learningenglish/english/features/the-english-we-speak", levels: "B1–B2", what: "Una expresión del inglés de la calle en tres minutos." },
+      { name: "Randall's ESL Cyber Listening Lab", url: "https://www.esl-lab.com/", levels: "A1–B2", what: "Conversaciones cortas por nivel, con preguntas para comprobar." },
+    ],
+  },
+  {
+    title: "Leer",
+    tip: "Elige textos en los que entiendas casi todo: así se aprende sin cansarse.",
+    items: [
+      { name: "News in Levels", url: "https://www.newsinlevels.com/", levels: "A1–B1", what: "La misma noticia escrita en tres niveles, con audio." },
+      { name: "Breaking News English", url: "https://breakingnewsenglish.com/", levels: "A1–B2", what: "Noticias en siete niveles, con ejercicios." },
+      { name: "ESL Fast", url: "https://www.eslfast.com/", levels: "A1–A2", what: "Cientos de historias muy cortas y sencillas, con audio." },
+      { name: "LearnEnglish (British Council)", url: "https://learnenglish.britishcouncil.org/", levels: "A1–B2", what: "Lecturas, audios y gramática ordenados por nivel." },
+    ],
+  },
+  {
+    title: "Escribir",
+    tip: "Escribe cinco frases sobre tu día. Corregidas, son las que mejor se te quedan.",
+    items: [
+      { name: "Write & Improve (Cambridge)", url: "https://writeandimprove.com/", levels: "A1–B2", what: "Escribes un texto y te marca qué mejorar. Gratis, con cuenta." },
+    ],
+  },
+  {
+    title: "Pronunciar y buscar palabras",
+    tip: "Cuando una palabra no te sale, escúchala dicha por personas de verdad.",
+    items: [
+      { name: "YouGlish", url: "https://youglish.com/", levels: "Todos", what: "Escribe una palabra y la oyes en cientos de vídeos reales." },
+      { name: "Cambridge Dictionary", url: "https://dictionary.cambridge.org/es/diccionario/ingles-espanol/", levels: "Todos", what: "Diccionario inglés–español con la pronunciación británica y americana." },
+      { name: "WordReference", url: "https://www.wordreference.com/es/en/translation.asp", levels: "Todos", what: "Diccionario y un foro con dudas reales de hispanohablantes." },
+    ],
+  },
+  {
+    title: "Practicar jugando y hablando",
+    tip: "Hablar con otra persona, aunque sea poco, es el paso que más se nota.",
+    items: [
+      { name: "LyricsTraining", url: "https://lyricstraining.com/", levels: "A2–B2", what: "Canciones con huecos en la letra para completar al oído." },
+      { name: "Tandem", url: "https://www.tandem.net/", levels: "A2–B2", what: "Intercambio de idiomas: tú enseñas español y te enseñan inglés. Con cuenta." },
+    ],
+  },
+];
+---
+
+<Base title="Recursos" description="Sitios gratis para practicar inglés fuera del curso: escuchar, leer, escribir y pronunciar, por nivel.">
+  <article class="resources">
+    <h1>Recursos para practicar</h1>
+    <p class="lead">
+      La práctica hace al maestro. Estos sitios son gratis y de calidad, y están ordenados por lo que quieres practicar.
+      Se abren fuera de la app.
+    </p>
+    {groups.map((group) => (
+      <section>
+        <h2>{group.title}</h2>
+        <p class="tip">{group.tip}</p>
+        <ul>
+          {group.items.map((item) => (
+            <li>
+              <a href={item.url} rel="noopener" target="_blank">{item.name}</a>
+              <span class="label">{item.levels}</span>
+              <p>{item.what}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="muted note">Ninguno de estos sitios es nuestro. Algunos tienen anuncios o piden una cuenta para ciertas partes.</p>
+  </article>
+</Base>
+
+<style>
+  .resources { max-width: var(--measure); }
+  .lead { font-size: var(--text-lg); color: var(--text-muted); margin: 0 0 var(--space-8); }
+  section + section { margin-top: var(--space-8); }
+  h2 { margin: 0 0 var(--space-1); }
+  .tip { margin: 0 0 var(--space-3); color: var(--text-muted); font-size: var(--text-sm); }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { display: grid; grid-template-columns: 1fr auto; gap: var(--space-1) var(--space-3); align-items: baseline; padding: var(--space-3) 0; border-top: 1px solid var(--border); }
+  li a { font-weight: 650; color: var(--ink); }
+  li p { grid-column: 1 / -1; margin: 0; font-size: var(--text-sm); color: var(--text-muted); }
+  .note { margin-top: var(--space-8); font-size: var(--text-sm); }
+</style>

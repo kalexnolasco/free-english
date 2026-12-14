@@ -21,6 +21,8 @@ The first version: the whole course from A1 to B2, on the web and as an Android 
   lessons come from the API, so a new lesson needs no rebuild.
 - **Spaced repetition:** a review page («Repasar») that brings each word back just before it is forgotten (FSRS-5);
   it runs in the browser, with no account and no connection. The home page offers the lesson left half-way.
+- **Free practice:** every lesson ends with a dictation and its phrases in pieces to put in order, as often as
+  you like; a «Recursos» page links free sites to listen, read, write and speak, by level.
 - **Accounts (optional, free):** sign in with GitHub, Google or an e-mail link to keep progress on every device;
   export and delete everything at any time.
 - **Premium practice:** written practice with four specialised agents (chat, role-play, lesson review, corrector) and
