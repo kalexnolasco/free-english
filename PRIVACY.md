@@ -14,7 +14,7 @@ English version [below](#privacy-policy-of-the-android-app).
 - **Enlaces:** si abres un enlace externo, se abre en tu navegador y se aplica la política de ese sitio.
 - **Cuánto tiempo y cómo borrarlo:** el progreso dura hasta que borres los datos de la app en los ajustes de Android
   o la desinstales.
-- **Contacto:** el correo que aparece en la ficha de la app en Google Play.
+- **Contacto:** abre una [incidencia en GitHub](https://github.com/kalexnolasco/free-english/issues).
 
 Si esto cambia algún día, esta página lo dirá antes de que la versión nueva se publique.
 
@@ -30,4 +30,4 @@ This policy covers the English-learning Android app by **kalexnolasco** (`com.ka
   course's phrase.
 - **Links:** external links open in your browser, under that site's policy.
 - **Retention and deletion:** your progress stays until you clear the app's data or uninstall it.
-- **Contact:** the e-mail address on the app's Google Play page.
+- **Contact:** open an [issue on GitHub](https://github.com/kalexnolasco/free-english/issues).

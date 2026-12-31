@@ -11,7 +11,8 @@ course anyone can read, improve and reuse.
 > **Owner:** maintainer · **Last reviewed:** 2026-12-10
 
 > [!NOTE]
-> Version 0.1.0, not released yet: the whole A1–B2 course works on the web and in the Android app; accounts and
+> Version 0.1.0: the whole A1–B2 course works on the web, at [english.kalexnolasco.com](https://english.kalexnolasco.com),
+> and in the Android app ([download the APK](https://github.com/kalexnolasco/free-english/releases/latest)); accounts and
 > premium practice wait for the API to go live. "free-english" is a provisional name, and the code licence is
 > provisionally MIT. What changed in each version: [CHANGELOG.md](CHANGELOG.md).
 

@@ -1,5 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
+import { version } from "../../package.json";
+// The site offers the Android app; the app itself (PUBLIC_APP) does not offer to download itself.
+const inApp = Boolean(import.meta.env.PUBLIC_APP);
+const apk = `https://github.com/kalexnolasco/free-english/releases/download/v${version}/free-english-${version}-release.apk`;
 ---
 
 <Base title="Inglés desde cero">
@@ -45,6 +49,17 @@ import Base from "../layouts/Base.astro";
       curso, <a href="/recursos/">sitios gratis para escuchar, leer, escribir y hablar</a>, ordenados por nivel.
     </p>
   </section>
+
+  {!inApp && (
+    <section class="prose how" id="android">
+      <h2>Llévalo en el móvil</h2>
+      <p>
+        La app de Android, «Inglés pieza a pieza», trae el curso entero dentro: funciona sin internet, sin cuenta y sin
+        anuncios. Al instalarla, Android te pedirá permiso para instalar apps desde el navegador.
+      </p>
+      <p><a class="pill primary" href={apk}>Descargar para Android (12 MB)</a></p>
+    </section>
+  )}
 </Base>
 
 <script>

@@ -6,7 +6,7 @@ What changes for learners and contributors in each version of free english. The 
 
 ## [Unreleased]
 
-## [0.1.0] - not released yet
+## [0.1.0] - 2026-12-31
 
 The first version: the whole course from A1 to B2, on the web and as an Android app.
 

@@ -73,8 +73,11 @@ There is one version for the whole app, [SemVer](https://semver.org/): `pyprojec
 
 `.github/workflows/release.yml` checks the tag against the version, runs the tests, builds the APK and publishes a
 GitHub release with the APK, its SHA-256 and the CHANGELOG section. It signs the APK with the repository secrets
-`ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PASSWORD` (the same key as `apps/android/README.md`); without them the APK
-is unsigned and the release says so.
+`ANDROID_KEYSTORE_BASE64` and `ANDROID_KEY_PASSWORD` (the same key as `apps/android/README.md`); without them it
+only checks the build and publishes nothing. The maintainer then publishes the APK signed on their machine
+(`bash tools/app/build.sh release`), which also creates the tag:
+`gh release create vX.Y.Z apps/android/dist/free-english-X.Y.Z-release.apk --target <commit> --title "free english X.Y.Z"`.
+The home page links to that file by its name, so publish it before the site.
 
 ## Licences
 
