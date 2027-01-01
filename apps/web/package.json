@@ -12,7 +12,7 @@
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
-    "@fontsource-variable/martian-mono": "^5.3.1",
+    "@fontsource-variable/martian-mono": "^6.0.2",
     "@free-english/ui": "workspace:*",
     "astro": "^5.13.0"
   },

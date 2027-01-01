@@ -27,8 +27,8 @@ importers:
         specifier: ^5.3.1
         version: 5.3.1
       '@fontsource-variable/martian-mono':
-        specifier: ^5.3.1
-        version: 5.3.1
+        specifier: ^6.0.2
+        version: 6.0.2
       '@free-english/ui':
         specifier: workspace:*
         version: link:../../packages/ui
@@ -468,8 +468,8 @@ packages:
   '@fontsource-variable/bricolage-grotesque@5.3.1':
     resolution: {integrity: sha512-fa9c5GsthD47je1Lx62e/n5/fFnVwnpi5pzVgWGeCwhuNuJF6Bcw8Uoocj+QdJwxeER1QyiOF4rMlc4kuEGVhQ==}
 
-  '@fontsource-variable/martian-mono@5.3.1':
-    resolution: {integrity: sha512-9SNMM0/LeboU5IAey0nbKeiM6jkdEsC3vFb9SURbWggcotSB26lvtLIPDKS8V5a43epWabJZalZCUVhjvYsaqA==}
+  '@fontsource-variable/martian-mono@6.0.2':
+    resolution: {integrity: sha512-ch5HpZ3BIAAxg6IOJYUD5di6KfloA15HppLGjx0HaQLbPZ8TF21yaIxvWXdwuRzhKA/s/XO2sTY4jdFRxDFPZQ==}
 
   '@img/colour@1.1.0':
     resolution: {integrity: sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ==}
@@ -2657,7 +2657,7 @@ snapshots:
 
   '@fontsource-variable/bricolage-grotesque@5.3.1': {}
 
-  '@fontsource-variable/martian-mono@5.3.1': {}
+  '@fontsource-variable/martian-mono@6.0.2': {}
 
   '@img/colour@1.1.0':
     optional: true
