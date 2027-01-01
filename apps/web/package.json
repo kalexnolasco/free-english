@@ -14,7 +14,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.1",
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@free-english/ui": "workspace:*",
-    "astro": "^5.13.0"
+    "astro": "^7.5.4"
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
